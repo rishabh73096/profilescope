@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, FileText, SpellCheck, Wrench } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileText, Gauge, SpellCheck, Wrench } from "lucide-react";
 import { MotionButton, MotionReveal } from "@/components/ui/MotionPrimitives";
 
 const HIGHLIGHTS = [
@@ -36,8 +36,9 @@ export function ResumeFixerSection() {
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
             Upload your PDF or paste your resume text to get a 20+ year hiring
-            lead audit — with exact spelling corrections, section-wise fixes,
-            and copy-ready bullet rewrites.
+            lead audit — with overall &amp; section-wise percentage ratings,
+            ATS score check, exact spelling fixes, and copy-ready bullet
+            rewrites.
           </p>
 
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -50,11 +51,21 @@ export function ResumeFixerSection() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </MotionButton>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
-              <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-text)]" />
-              <span>1 free audit · No login needed for first check</span>
-            </span>
+            <MotionButton>
+              <Link
+                href="/dashboard/ats"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
+              >
+                <Gauge className="h-4 w-4 text-[var(--accent-text)]" />
+                <span>Check ATS Score %</span>
+              </Link>
+            </MotionButton>
           </div>
+
+          <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)]">
+            <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-text)]" />
+            <span>1 free audit · No login needed for first check</span>
+          </p>
         </MotionReveal>
 
         <MotionReveal

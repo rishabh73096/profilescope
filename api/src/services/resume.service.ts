@@ -27,15 +27,18 @@ STRICT RULES:
 - Return ONLY valid JSON matching this exact structure:
 {
   "overallVerdict": {
+    "overallScore": 0-100 integer representing honest overall resume quality percentage,
     "summary": "string",
     "targetRoleAlignment": "string",
     "strengths": ["string"],
     "topThreeFixes": ["string"]
   },
   "atsCheck": {
+    "atsScore": 0-100 integer representing ATS compatibility and keyword match percentage,
     "readabilitySummary": "string",
     "missingSections": ["string"],
     "keywordGaps": ["string"],
+    "matchedKeywords": ["string"],
     "formattingIssues": ["string"]
   },
   "spellingAndGrammarFixes": [
@@ -50,6 +53,7 @@ STRICT RULES:
     {
       "section": "string",
       "status": "Strong | Needs Improvement | Missing | Weak",
+      "score": 0-100 integer rating percentage for this specific section (0 if Missing),
       "issues": ["string"],
       "fixes": ["string"]
     }
@@ -122,6 +126,7 @@ export class ResumeService {
     sourceType: "pdf" | "text";
     targetRole?: string;
     experienceLevel?: string;
+    jobDescription?: string;
     authenticated: boolean;
   }): Promise<ResumeAnalysisResponse> {
     const trimmed = input.resumeText.trim();
@@ -138,6 +143,7 @@ export class ResumeService {
       {
         targetRole: input.targetRole || "Software / Full-Stack Engineer",
         experienceLevel: input.experienceLevel || "Not specified",
+        jobDescription: input.jobDescription?.slice(0, 6000) || null,
         resumeText: compactText,
         truncated: trimmed.length > 24000,
       },

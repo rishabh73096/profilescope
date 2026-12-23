@@ -4,6 +4,7 @@ export const resumeAnalyzeBodySchema = z.object({
   resumeText: z.string().trim().max(40000).optional(),
   targetRole: z.string().trim().max(120).optional(),
   experienceLevel: z.string().trim().max(80).optional(),
+  jobDescription: z.string().trim().max(15000).optional(),
   consentConfirmed: z
     .union([z.boolean(), z.string()])
     .transform((v) => v === true || v === "true")
@@ -14,15 +15,18 @@ export const resumeAnalyzeBodySchema = z.object({
 
 export const resumeAiOutputSchema = z.object({
   overallVerdict: z.object({
+    overallScore: z.number().min(0).max(100).default(70),
     summary: z.string().min(1),
     targetRoleAlignment: z.string().min(1),
     strengths: z.array(z.string()).default([]),
     topThreeFixes: z.array(z.string()).default([]),
   }),
   atsCheck: z.object({
+    atsScore: z.number().min(0).max(100).default(70),
     readabilitySummary: z.string().min(1),
     missingSections: z.array(z.string()).default([]),
     keywordGaps: z.array(z.string()).default([]),
+    matchedKeywords: z.array(z.string()).default([]),
     formattingIssues: z.array(z.string()).default([]),
   }),
   spellingAndGrammarFixes: z
@@ -40,6 +44,7 @@ export const resumeAiOutputSchema = z.object({
       z.object({
         section: z.string().min(1),
         status: z.enum(["Strong", "Needs Improvement", "Missing", "Weak"]),
+        score: z.number().min(0).max(100).default(65),
         issues: z.array(z.string()).default([]),
         fixes: z.array(z.string()).default([]),
       }),

@@ -13,8 +13,8 @@ import {
   Layers,
   Loader2,
   RefreshCw,
+  ScanSearch,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import {
@@ -167,7 +167,7 @@ export function AiAnalysisDashboard({ profileId }: AiAnalysisDashboardProps) {
         </Link>
 
         <div className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center">
-          <Sparkles className="mx-auto h-8 w-8 text-[var(--accent-text)]" />
+          <ScanSearch className="mx-auto h-8 w-8 text-[var(--accent-text)]" />
           <h1 className="mt-4 text-lg font-semibold text-[var(--text-primary)]">
             No Profile Data Loaded for AI Analysis
           </h1>
@@ -334,7 +334,7 @@ export function AiAnalysisDashboard({ profileId }: AiAnalysisDashboardProps) {
       {/* 1. AI Professional Overview */}
       <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
         <div className="flex items-center gap-2 text-xs font-mono tracking-wider text-[var(--accent-text)] uppercase">
-          <Sparkles className="h-4 w-4" />
+          <ScanSearch className="h-4 w-4" />
           <span>1. AI Professional Overview</span>
         </div>
 

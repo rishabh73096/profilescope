@@ -10,7 +10,7 @@ import {
   GraduationCap,
   MapPin,
   RotateCcw,
-  Sparkles,
+  ScanSearch,
 } from "lucide-react";
 import { LinkedInIcon } from "@/components/profile/PlatformIcons";
 import { saveAnalysisInputToSession } from "@/lib/analysis/api";
@@ -78,7 +78,7 @@ export function LinkedInProfileView({
             onClick={handleAnalyzeWithAi}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-mint)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-ink)] hover:opacity-90 cursor-pointer"
           >
-            <Sparkles className="h-3.5 w-3.5" />
+            <ScanSearch className="h-3.5 w-3.5" />
             <span>Generate AI Analysis</span>
           </button>
           <button

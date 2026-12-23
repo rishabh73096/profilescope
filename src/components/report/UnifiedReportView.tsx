@@ -15,10 +15,10 @@ import {
   ExternalLink,
   FolderGit2,
   GraduationCap,
+  ListChecks,
   Loader2,
   MapPin,
   ShieldCheck,
-  Sparkles,
   Star,
   GitFork,
   XCircle,
@@ -785,7 +785,7 @@ export function UnifiedReportView({ profileId }: UnifiedReportViewProps) {
         {/* 7 & 8. AI Insights & Career Recommendations */}
         <section id="report-ai-insights" className="scroll-mt-20 space-y-6">
           <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]">
-            <Sparkles className="h-4 w-4 text-[var(--accent-text)]" />
+            <ListChecks className="h-4 w-4 text-[var(--accent-text)]" />
             <span>AI-Powered Insights & Career Recommendations</span>
           </h2>
 

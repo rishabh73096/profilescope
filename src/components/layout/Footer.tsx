@@ -40,6 +40,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/dashboard/ats" className="hover:text-[var(--text-primary)]">
+                  ATS Score Checker
+                </Link>
+              </li>
+              <li>
                 <Link href="/dashboard/compare" className="hover:text-[var(--text-primary)]">
                   Compare Profiles
                 </Link>

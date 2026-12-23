@@ -76,6 +76,7 @@ export async function analyzeResume(
       sourceType,
       targetRole: parsedBody.data.targetRole,
       experienceLevel: parsedBody.data.experienceLevel,
+      jobDescription: parsedBody.data.jobDescription,
       authenticated,
     });
 

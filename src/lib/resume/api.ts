@@ -42,6 +42,7 @@ export async function analyzeResumeRequest(input: {
   resumeText?: string;
   targetRole?: string;
   experienceLevel?: string;
+  jobDescription?: string;
   consentConfirmed: boolean;
 }): Promise<ResumeAnalysisResponse> {
   let response: Response;
@@ -52,6 +53,9 @@ export async function analyzeResumeRequest(input: {
       if (input.targetRole) formData.append("targetRole", input.targetRole);
       if (input.experienceLevel) {
         formData.append("experienceLevel", input.experienceLevel);
+      }
+      if (input.jobDescription) {
+        formData.append("jobDescription", input.jobDescription);
       }
       formData.append("consentConfirmed", String(input.consentConfirmed));
 
@@ -73,6 +77,7 @@ export async function analyzeResumeRequest(input: {
           resumeText: input.resumeText || "",
           targetRole: input.targetRole || undefined,
           experienceLevel: input.experienceLevel || undefined,
+          jobDescription: input.jobDescription || undefined,
           consentConfirmed: input.consentConfirmed,
         }),
         signal: AbortSignal.timeout(35000),

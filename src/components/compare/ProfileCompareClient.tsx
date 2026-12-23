@@ -9,10 +9,10 @@ import {
   Bookmark,
   Check,
   GitCompare,
+  ListChecks,
   Loader2,
   Minus,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import {
   Bar,
@@ -595,7 +595,7 @@ export function ProfileCompareClient() {
           {/* AI Comparison Insights */}
           <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
             <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--text-primary)]">
-              <Sparkles className="h-4 w-4 text-[var(--accent-text)]" />
+              <ListChecks className="h-4 w-4 text-[var(--accent-text)]" />
               <span>AI Comparison Insights</span>
             </h2>
 

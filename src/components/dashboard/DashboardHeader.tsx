@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, ExternalLink, FileText, RefreshCw, Sparkles } from "lucide-react";
+import { Download, ExternalLink, FileText, RefreshCw, ScanSearch } from "lucide-react";
 import { GitHubIcon } from "@/components/profile/PlatformIcons";
 import { cn } from "@/lib/utils";
 
@@ -99,7 +99,7 @@ export function DashboardHeader({
               onClick={onAnalyzeWithAi}
               className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--accent-mint)] px-3 text-xs font-semibold text-[var(--accent-ink)] transition-colors hover:opacity-90 cursor-pointer"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <ScanSearch className="h-3.5 w-3.5" />
               <span>AI Analysis</span>
             </button>
           ) : null}

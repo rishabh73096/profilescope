@@ -8,6 +8,7 @@ export interface ResumeSpellingFix {
 export interface ResumeSectionAudit {
   section: string;
   status: "Strong" | "Needs Improvement" | "Missing" | "Weak";
+  score: number;
   issues: string[];
   fixes: string[];
 }
@@ -27,15 +28,18 @@ export interface ResumeActionItem {
 
 export interface ResumeAnalysisOutput {
   overallVerdict: {
+    overallScore: number;
     summary: string;
     targetRoleAlignment: string;
     strengths: string[];
     topThreeFixes: string[];
   };
   atsCheck: {
+    atsScore: number;
     readabilitySummary: string;
     missingSections: string[];
     keywordGaps: string[];
+    matchedKeywords: string[];
     formattingIssues: string[];
   };
   spellingAndGrammarFixes: ResumeSpellingFix[];

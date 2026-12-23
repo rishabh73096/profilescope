@@ -12,6 +12,7 @@ function createMockResumeProvider(): AiProvider {
     async generateStructuredJson() {
       return JSON.stringify({
         overallVerdict: {
+          overallScore: 74,
           summary:
             "Solid full-stack foundation with Next.js and Node.js, but bullet points lack measurable outcomes and the skills section is unsorted.",
           targetRoleAlignment:
@@ -26,10 +27,12 @@ function createMockResumeProvider(): AiProvider {
           ],
         },
         atsCheck: {
+          atsScore: 78,
           readabilitySummary:
             "Single-column text is ATS-friendly, though section headers should be standardized.",
           missingSections: ["Projects Live Links"],
           keywordGaps: ["Automated Testing (Jest/Vitest)", "CI/CD"],
+          matchedKeywords: ["TypeScript", "Next.js", "Node.js", "MongoDB"],
           formattingIssues: ["Inconsistent verb tense across 2025 roles."],
         },
         spellingAndGrammarFixes: [
@@ -44,6 +47,7 @@ function createMockResumeProvider(): AiProvider {
           {
             section: "Experience",
             status: "Needs Improvement",
+            score: 68,
             issues: ["Bullets describe duties rather than engineering impact."],
             fixes: [
               "Start every bullet with a strong action verb and state the technical scope and outcome.",

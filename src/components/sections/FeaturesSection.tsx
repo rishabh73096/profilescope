@@ -5,7 +5,7 @@ import {
   FolderGit2,
   GitCompare,
   History,
-  Sparkles,
+  BadgeCheck,
 } from "lucide-react";
 import { MotionReveal } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -37,7 +37,7 @@ const CAPABILITIES = [
     title: "Skills Backed by Evidence",
     description:
       "Every skill rating cites the exact repositories or roles behind it, with clear confidence levels.",
-    icon: Sparkles,
+    icon: BadgeCheck,
     href: "/features",
     cta: "See methodology",
   },

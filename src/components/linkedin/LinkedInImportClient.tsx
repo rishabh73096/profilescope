@@ -89,14 +89,21 @@ export function LinkedInImportClient({
         </div>
 
         {initialProfileUrl ? (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--accent-text)] bg-[var(--bg-canvas)] px-4 py-3 text-xs">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--accent-text)]/40 bg-[var(--bg-canvas)] px-4 py-3 text-xs">
             <span className="text-[var(--text-secondary)]">
               Detected profile:{" "}
-              <span className="font-mono text-white">
+              <span className="font-mono font-semibold text-[var(--text-primary)]">
                 {initialUsername ? `@${initialUsername}` : initialProfileUrl}
               </span>
             </span>
-            <span className="font-mono text-[var(--text-secondary)]">{initialProfileUrl}</span>
+            <a
+              href={initialProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono font-medium text-[var(--accent-text)] hover:underline"
+            >
+              {initialProfileUrl} ↗
+            </a>
           </div>
         ) : null}
       </header>
@@ -112,14 +119,28 @@ export function LinkedInImportClient({
               className={cn(
                 "flex items-center gap-3 rounded-xl border p-4 text-left transition-colors cursor-pointer",
                 method === "pdf"
-                  ? "border-[var(--accent-text)] bg-[var(--accent-mint)] text-[var(--text-primary)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:text-[var(--text-primary)]",
+                  ? "border-[var(--accent-text)] bg-[var(--accent-mint)] text-[var(--accent-ink)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]",
               )}
             >
-              <FileUp className="h-5 w-5 shrink-0 text-[var(--accent-text)]" />
+              <FileUp
+                className={cn(
+                  "h-5 w-5 shrink-0",
+                  method === "pdf"
+                    ? "text-[var(--accent-ink)]"
+                    : "text-[var(--accent-text)]",
+                )}
+              />
               <div>
                 <p className="text-sm font-semibold">Upload LinkedIn PDF</p>
-                <p className="text-xs text-[var(--text-secondary)]">
+                <p
+                  className={cn(
+                    "text-xs",
+                    method === "pdf"
+                      ? "text-[var(--accent-ink)]/80"
+                      : "text-[var(--text-secondary)]",
+                  )}
+                >
                   Recommended · Save to PDF export
                 </p>
               </div>
@@ -131,14 +152,28 @@ export function LinkedInImportClient({
               className={cn(
                 "flex items-center gap-3 rounded-xl border p-4 text-left transition-colors cursor-pointer",
                 method === "manual"
-                  ? "border-[var(--accent-text)] bg-[var(--accent-mint)] text-[var(--text-primary)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:text-[var(--text-primary)]",
+                  ? "border-[var(--accent-text)] bg-[var(--accent-mint)] text-[var(--accent-ink)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]",
               )}
             >
-              <Keyboard className="h-5 w-5 shrink-0 text-[var(--accent-text)]" />
+              <Keyboard
+                className={cn(
+                  "h-5 w-5 shrink-0",
+                  method === "manual"
+                    ? "text-[var(--accent-ink)]"
+                    : "text-[var(--accent-text)]",
+                )}
+              />
               <div>
                 <p className="text-sm font-semibold">Manual Profile Import</p>
-                <p className="text-xs text-[var(--text-secondary)]">
+                <p
+                  className={cn(
+                    "text-xs",
+                    method === "manual"
+                      ? "text-[var(--accent-ink)]/80"
+                      : "text-[var(--text-secondary)]",
+                  )}
+                >
                   Enter or paste details directly
                 </p>
               </div>
@@ -150,14 +185,28 @@ export function LinkedInImportClient({
               className={cn(
                 "flex items-center gap-3 rounded-xl border p-4 text-left transition-colors cursor-pointer",
                 method === "oauth"
-                  ? "border-[var(--accent-text)] bg-[var(--accent-mint)] text-[var(--text-primary)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-subtle)] hover:text-[var(--text-primary)]",
+                  ? "border-[var(--accent-text)] bg-[var(--accent-mint)] text-[var(--accent-ink)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]",
               )}
             >
-              <Lock className="h-5 w-5 shrink-0 text-[var(--text-secondary)]" />
+              <Lock
+                className={cn(
+                  "h-5 w-5 shrink-0",
+                  method === "oauth"
+                    ? "text-[var(--accent-ink)]"
+                    : "text-[var(--text-secondary)]",
+                )}
+              />
               <div>
                 <p className="text-sm font-semibold">LinkedIn OAuth</p>
-                <p className="text-xs text-[var(--text-secondary)]">
+                <p
+                  className={cn(
+                    "text-xs",
+                    method === "oauth"
+                      ? "text-[var(--accent-ink)]/80"
+                      : "text-[var(--text-secondary)]",
+                  )}
+                >
                   {oauthStatus?.configured
                     ? "Official API connected"
                     : "Requires approved LinkedIn App"}
@@ -182,13 +231,16 @@ export function LinkedInImportClient({
               <div className="space-y-4">
                 <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5">
                   <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-text)]" />
-                  <div className="space-y-2 text-sm text-[var(--text-secondary)]">
+                  <div className="space-y-3 text-sm text-[var(--text-secondary)]">
                     <p className="font-semibold text-[var(--text-primary)]">
-                      Official LinkedIn OAuth Status
+                      {oauthStatus?.configured
+                        ? "Official LinkedIn OAuth Ready"
+                        : "Use LinkedIn PDF Export or Manual Import"}
                     </p>
                     <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                      {oauthStatus?.message ??
-                        "Checking LinkedIn OAuth configuration..."}
+                      {oauthStatus?.configured
+                        ? oauthStatus.message
+                        : "Direct LinkedIn OAuth sign-in is not enabled on this server because LinkedIn restricts API access to approved partner apps. You can still analyze any LinkedIn profile in seconds using LinkedIn's built-in 'Save to PDF' export or manual entry."}
                     </p>
                     {oauthStatus?.configured ? (
                       <a
@@ -198,7 +250,26 @@ export function LinkedInImportClient({
                         <LinkedInIcon className="h-3.5 w-3.5" />
                         <span>Connect with LinkedIn</span>
                       </a>
-                    ) : null}
+                    ) : (
+                      <div className="flex flex-wrap gap-2.5 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => setMethod("pdf")}
+                          className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--accent-mint)] px-4 text-xs font-semibold text-[var(--accent-ink)] hover:opacity-90 cursor-pointer"
+                        >
+                          <FileUp className="h-3.5 w-3.5" />
+                          <span>Upload LinkedIn PDF</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setMethod("manual")}
+                          className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
+                        >
+                          <Keyboard className="h-3.5 w-3.5" />
+                          <span>Enter Details Manually</span>
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

@@ -10,8 +10,8 @@ import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 
 const NAV_LINKS = [
   { label: "Features", href: "/features" },
-  { label: "How It Works", href: "/how-it-works" },
   { label: "Resume Fixer", href: "/dashboard/resume" },
+  { label: "ATS Score", href: "/dashboard/ats" },
   { label: "Compare", href: "/dashboard/compare" },
   { label: "About", href: "/about" },
 ];
