@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, FileText, GitBranch } from "lucide-react";
 import { ProfileUrlInput } from "@/components/profile/ProfileUrlInput";
+import { MotionButton, MotionHover } from "@/components/ui/MotionPrimitives";
 
 export function HeroSection() {
   return (
@@ -29,19 +30,23 @@ export function HeroSection() {
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href="#profile-url-input"
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--accent-mint)] px-4 text-sm font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
-            >
-              <span>Analyze a Profile</span>
-              <ArrowRight className="h-4 w-4" />
-            </a>
-            <Link
-              href="/features"
-              className="inline-flex h-10 items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
-            >
-              Explore Features
-            </Link>
+            <MotionButton>
+              <a
+                href="#profile-url-input"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--accent-mint)] px-4 text-sm font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
+              >
+                <span>Analyze a Profile</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </MotionButton>
+            <MotionButton>
+              <Link
+                href="/features"
+                className="inline-flex h-10 items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-sm font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-elevated)]"
+              >
+                Explore Features
+              </Link>
+            </MotionButton>
           </div>
 
           <div className="mt-7">
@@ -49,8 +54,8 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="lg:col-span-5">
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+        <MotionHover className="lg:col-span-5">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-strong)]">
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[var(--accent-mint)]" />
@@ -110,7 +115,7 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-        </div>
+        </MotionHover>
       </div>
     </section>
   );

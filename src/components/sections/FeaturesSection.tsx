@@ -7,6 +7,7 @@ import {
   History,
   Sparkles,
 } from "lucide-react";
+import { MotionReveal } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const CAPABILITIES = [
@@ -69,10 +70,12 @@ export function FeaturesSection() {
       className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Capabilities"
-          title="Built for clear hiring and technical review."
-        />
+        <MotionReveal>
+          <SectionHeading
+            eyebrow="Capabilities"
+            title="Built for clear hiring and technical review."
+          />
+        </MotionReveal>
 
         <div className="mt-8 divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
           {CAPABILITIES.map((cap) => {

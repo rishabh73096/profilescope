@@ -1,5 +1,6 @@
 import { Check, Info } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/profile/PlatformIcons";
+import { MotionReveal } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const PLATFORMS = [
@@ -38,11 +39,13 @@ export function PlatformsSection() {
       className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Supported Sources"
-          title="GitHub and LinkedIn, side by side."
-          description="Use either source on its own or combine both into one report."
-        />
+        <MotionReveal>
+          <SectionHeading
+            eyebrow="Supported Sources"
+            title="GitHub and LinkedIn, side by side."
+            description="Use either source on its own or combine both into one report."
+          />
+        </MotionReveal>
 
         <div className="mt-8 grid grid-cols-1 divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
           {PLATFORMS.map((platform) => {

@@ -1,3 +1,4 @@
+import { MotionReveal } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const STEPS = [
@@ -25,16 +26,18 @@ export function HowItWorksSection() {
       className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="How It Works"
-          title="Three straightforward steps."
-        />
+        <MotionReveal>
+          <SectionHeading
+            eyebrow="How It Works"
+            title="Three straightforward steps."
+          />
+        </MotionReveal>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <MotionReveal delay={0.06} className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {STEPS.map((step) => (
             <div
               key={step.number}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5"
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5 transition-transform duration-150 hover:-translate-y-0.5"
             >
               <span className="font-mono text-xs font-semibold tracking-widest text-[var(--accent-text)]">
                 {step.number}
@@ -47,7 +50,7 @@ export function HowItWorksSection() {
               </p>
             </div>
           ))}
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );

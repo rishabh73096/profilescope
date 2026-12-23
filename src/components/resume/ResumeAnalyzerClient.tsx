@@ -284,7 +284,7 @@ export function ResumeAnalyzerClient() {
                 value={targetRole}
                 onChange={(e) => setTargetRole(e.target.value)}
                 placeholder="e.g. Full-Stack Engineer, Next.js Developer"
-                className="h-11 sm:h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 sm:px-3 text-base sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
               />
             </div>
             <div>
@@ -300,7 +300,7 @@ export function ResumeAnalyzerClient() {
                 value={experienceLevel}
                 onChange={(e) => setExperienceLevel(e.target.value)}
                 placeholder="e.g. Fresher, 2+ years, Senior"
-                className="h-11 sm:h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 sm:px-3 text-base sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
               />
             </div>
           </div>
@@ -354,7 +354,7 @@ export function ResumeAnalyzerClient() {
                 value={resumeText}
                 onChange={(e) => setResumeText(e.target.value)}
                 placeholder="Paste your full resume text (Summary, Experience, Projects, Skills, Education)..."
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-base sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
+                className="min-h-[140px] w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
               />
             </div>
           )}
@@ -390,7 +390,7 @@ export function ResumeAnalyzerClient() {
             <button
               type="submit"
               disabled={isSubmitting || (!user && loginRequired)}
-              className="inline-flex h-11 sm:h-10 items-center justify-center gap-2 rounded-xl bg-[var(--accent-mint)] px-6 text-sm font-semibold text-[var(--accent-ink)] hover:opacity-90 disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--accent-mint)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:opacity-90 disabled:opacity-50 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
