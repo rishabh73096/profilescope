@@ -16,14 +16,14 @@ function setAuthCookies(
   const isProd = env.nodeEnv === "production";
   res.cookie(ACCESS_COOKIE_NAME, accessToken, {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: isProd ? "none" : "lax",
     secure: isProd,
     maxAge: env.accessTokenTtlSeconds * 1000,
     path: "/",
   });
   res.cookie(REFRESH_COOKIE_NAME, refreshToken, {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: isProd ? "none" : "lax",
     secure: isProd,
     maxAge: env.refreshTokenTtlSeconds * 1000,
     path: "/",
@@ -31,8 +31,15 @@ function setAuthCookies(
 }
 
 function clearAuthCookies(res: Response): void {
-  res.clearCookie(ACCESS_COOKIE_NAME, { path: "/" });
-  res.clearCookie(REFRESH_COOKIE_NAME, { path: "/" });
+  const isProd = env.nodeEnv === "production";
+  const opts = {
+    httpOnly: true,
+    sameSite: (isProd ? "none" : "lax") as "none" | "lax",
+    secure: isProd,
+    path: "/",
+  };
+  res.clearCookie(ACCESS_COOKIE_NAME, opts);
+  res.clearCookie(REFRESH_COOKIE_NAME, opts);
 }
 
 export async function registerUser(

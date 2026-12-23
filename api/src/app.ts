@@ -24,6 +24,7 @@ import { userRouter } from "./routes/user.routes.js";
 
 export function createApp() {
   const app = express();
+  app.set("trust proxy", 1);
 
   const configuredOrigins = env.corsOrigin
     .split(",")
