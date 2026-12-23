@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, Eye, EyeOff, Loader2 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { ProfileScopeLogo } from "@/components/profile/PlatformIcons";
+import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 import { AuthApiError, registerUser } from "@/lib/auth/api";
 
 function RegisterForm() {
@@ -56,7 +56,20 @@ function RegisterForm() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16 sm:px-6">
+    <div className="w-full max-w-md">
+      <div className="mb-6 flex items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2.5 text-[var(--text-primary)] hover:opacity-85"
+        >
+          <ProfileScopeLogo />
+          <span className="text-base font-semibold tracking-tight">
+            ProfileScope
+          </span>
+        </Link>
+        <ThemeSwitcher />
+      </div>
+
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
         <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
           Create your ProfileScope account
@@ -116,7 +129,8 @@ function RegisterForm() {
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pr-10 pl-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
+                placeholder="At least 8 characters"
+                className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pr-10 pl-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
               />
               <button
                 type="button"
@@ -146,7 +160,8 @@ function RegisterForm() {
               autoComplete="new-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
+              placeholder="Re-enter your password"
+              className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
             />
           </div>
 
@@ -189,20 +204,16 @@ function RegisterForm() {
 
 export default function RegisterPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
-      <Navbar />
-      <main className="flex-1">
-        <Suspense
-          fallback={
-            <div className="py-24 text-center text-sm text-[var(--text-secondary)]">
-              Loading registration...
-            </div>
-          }
-        >
-          <RegisterForm />
-        </Suspense>
-      </main>
-      <Footer />
-    </div>
+    <main className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] px-4 py-12">
+      <Suspense
+        fallback={
+          <div className="text-center text-sm text-[var(--text-secondary)]">
+            Loading registration...
+          </div>
+        }
+      >
+        <RegisterForm />
+      </Suspense>
+    </main>
   );
 }

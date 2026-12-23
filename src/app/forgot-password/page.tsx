@@ -3,8 +3,8 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { ProfileScopeLogo } from "@/components/profile/PlatformIcons";
+import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 import { AuthApiError, requestPasswordReset } from "@/lib/auth/api";
 
 export default function ForgotPasswordPage() {
@@ -36,11 +36,22 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
-      <Navbar />
-      <main className="flex-1">
-        <div className="mx-auto max-w-md px-4 py-16 sm:px-6">
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
+    <main className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] px-4 py-12">
+      <div className="w-full max-w-md">
+        <div className="mb-6 flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 text-[var(--text-primary)] hover:opacity-85"
+          >
+            <ProfileScopeLogo />
+            <span className="text-base font-semibold tracking-tight">
+              ProfileScope
+            </span>
+          </Link>
+          <ThemeSwitcher />
+        </div>
+
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
             <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
               Reset your password
             </h1>
@@ -112,10 +123,8 @@ export default function ForgotPasswordPage() {
                 Back to sign in
               </Link>
             </p>
-          </div>
         </div>
-      </main>
-      <Footer />
-    </div>
+      </div>
+    </main>
   );
 }

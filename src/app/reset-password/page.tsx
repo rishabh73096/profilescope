@@ -3,9 +3,9 @@
 import { Suspense, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2 } from "lucide-react";
+import { ProfileScopeLogo } from "@/components/profile/PlatformIcons";
+import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 import { AuthApiError, resetPassword } from "@/lib/auth/api";
 
 function ResetPasswordForm() {
@@ -14,6 +14,7 @@ function ResetPasswordForm() {
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -49,7 +50,20 @@ function ResetPasswordForm() {
   };
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16 sm:px-6">
+    <div className="w-full max-w-md">
+      <div className="mb-6 flex items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2.5 text-[var(--text-primary)] hover:opacity-85"
+        >
+          <ProfileScopeLogo />
+          <span className="text-base font-semibold tracking-tight">
+            ProfileScope
+          </span>
+        </Link>
+        <ThemeSwitcher />
+      </div>
+
       <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
         <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
           Set new password
@@ -74,22 +88,38 @@ function ResetPasswordForm() {
               <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
                 New Password
               </label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)]"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="At least 8 characters"
+                  className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pr-10 pl-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((p) => !p)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
             </div>
             <div>
               <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
                 Confirm New Password
               </label>
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)]"
+                placeholder="Re-enter your new password"
+                className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
               />
             </div>
 
@@ -126,20 +156,16 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
-      <Navbar />
-      <main className="flex-1">
-        <Suspense
-          fallback={
-            <div className="py-24 text-center text-sm text-[var(--text-secondary)]">
-              Loading...
-            </div>
-          }
-        >
-          <ResetPasswordForm />
-        </Suspense>
-      </main>
-      <Footer />
-    </div>
+    <main className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] px-4 py-12">
+      <Suspense
+        fallback={
+          <div className="text-center text-sm text-[var(--text-secondary)]">
+            Loading...
+          </div>
+        }
+      >
+        <ResetPasswordForm />
+      </Suspense>
+    </main>
   );
 }

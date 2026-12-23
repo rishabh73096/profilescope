@@ -37,10 +37,8 @@ yarn-error.log*
 .pnpm-debug.log*
 *.log
 
-# env files (keep .env.example templates tracked)
+# env files
 .env*
-!.env.example
-!api/.env.example
 
 # vercel
 .vercel
