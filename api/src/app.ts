@@ -24,10 +24,36 @@ import { userRouter } from "./routes/user.routes.js";
 export function createApp() {
   const app = express();
 
-  app.use(helmet());
+  const configuredOrigins = env.corsOrigin
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean);
+
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: "cross-origin" },
+    }),
+  );
   app.use(
     cors({
-      origin: env.corsOrigin,
+      origin(origin, callback) {
+        if (!origin) {
+          callback(null, true);
+          return;
+        }
+        if (configuredOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+        if (
+          env.nodeEnv !== "production" &&
+          /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+        ) {
+          callback(null, true);
+          return;
+        }
+        callback(null, false);
+      },
       credentials: true,
       methods: ["GET", "POST", "PATCH", "DELETE"],
     }),

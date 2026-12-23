@@ -67,7 +67,7 @@ export async function fetchGitHubProfileAnalysis(
       );
     }
     throw new GitHubApiClientError(
-      "Could not connect to the ProfileScope API server. Ensure the backend is running on port 4000.",
+      `Could not connect to the ProfileScope API server (${API_BASE_URL}). Ensure the backend is running.`,
       "NETWORK_ERROR",
       503,
     );
