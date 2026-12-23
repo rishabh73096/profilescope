@@ -7,6 +7,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { PlatformsSection } from "@/components/sections/PlatformsSection";
 import { PrivacySection } from "@/components/sections/PrivacySection";
+import { ResumeFixerSection } from "@/components/sections/ResumeFixerSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { seoConfig } from "@/lib/seo/config";
 import { PROFILESCOPE_FAQS } from "@/lib/seo/faqData";
@@ -45,6 +46,7 @@ export default function Home() {
         <HeroSection />
         <PlatformsSection />
         <FeaturesSection />
+        <ResumeFixerSection />
         <HowItWorksSection />
         <PrivacySection />
         <FaqSection />
