@@ -232,7 +232,7 @@ export default function UserDashboardPage() {
                           await loadDashboardData();
                         }}
                         aria-label={`Delete ${p.displayName}`}
-                        className="p-1.5 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                        className="p-1.5 text-[var(--text-muted)] hover:text-red-600 dark:text-red-400 cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -290,7 +290,7 @@ export default function UserDashboardPage() {
                             await loadDashboardData();
                           }}
                           aria-label={`Delete report ${r.title}`}
-                          className="p-1.5 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                          className="p-1.5 text-[var(--text-muted)] hover:text-red-600 dark:text-red-400 cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -345,7 +345,7 @@ export default function UserDashboardPage() {
                               await loadDashboardData();
                             }}
                             aria-label="Delete PDF record"
-                            className="p-1.5 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                            className="p-1.5 text-[var(--text-muted)] hover:text-red-600 dark:text-red-400 cursor-pointer"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -386,7 +386,7 @@ export default function UserDashboardPage() {
                             await loadDashboardData();
                           }}
                           aria-label="Delete comparison"
-                          className="p-1.5 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                          className="p-1.5 text-[var(--text-muted)] hover:text-red-600 dark:text-red-400 cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>

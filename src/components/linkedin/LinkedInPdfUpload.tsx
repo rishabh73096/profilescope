@@ -136,7 +136,7 @@ export function LinkedInPdfUpload({
         </button>
 
         {file ? (
-          <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[var(--accent-text)] bg-[var(--accent-mint)] px-3 py-1.5 text-xs text-blue-200">
+          <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[var(--accent-text)] bg-[var(--accent-mint)] px-3 py-1.5 text-xs text-[var(--accent-ink)]">
             <FileText className="h-3.5 w-3.5 text-[var(--accent-text)]" />
             <span>{file.name}</span>
             <span className="font-mono text-[11px] text-[var(--text-secondary)]">
@@ -167,9 +167,9 @@ export function LinkedInPdfUpload({
       {error ? (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-200"
+          className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-300"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
           <span>{error}</span>
         </div>
       ) : null}
@@ -177,7 +177,7 @@ export function LinkedInPdfUpload({
       {statusMessage && !error ? (
         <div
           role="status"
-          className="flex items-center gap-2.5 rounded-xl border border-[var(--accent-text)] bg-[var(--accent-mint)] px-4 py-3 text-xs text-blue-200"
+          className="flex items-center gap-2.5 rounded-xl border border-[var(--accent-text)] bg-[var(--accent-mint)] px-4 py-3 text-xs text-[var(--accent-ink)]"
         >
           {isUploading ? (
             <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--accent-text)]" />

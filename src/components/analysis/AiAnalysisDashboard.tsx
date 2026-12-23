@@ -50,11 +50,11 @@ const PROCESSING_STAGES = [
 function getAssessmentBadgeStyle(label: SkillAssessmentLabel): string {
   switch (label) {
     case "Strong Evidence":
-      return "border-emerald-500/35 bg-emerald-500/10 text-emerald-300";
+      return "border-emerald-500/35 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300";
     case "Moderate Evidence":
       return "border-[var(--accent-text)] bg-[var(--accent-mint)] text-[var(--accent-text)]";
     case "Limited Evidence":
-      return "border-amber-500/35 bg-amber-500/10 text-amber-300";
+      return "border-amber-500/35 bg-amber-500/10 text-amber-800 dark:text-amber-300";
     default:
       return "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]";
   }
@@ -63,7 +63,7 @@ function getAssessmentBadgeStyle(label: SkillAssessmentLabel): string {
 function getConfidenceBadgeStyle(level: ConfidenceLevel): string {
   switch (level) {
     case "High":
-      return "text-emerald-300";
+      return "text-emerald-800 dark:text-emerald-300";
     case "Medium":
       return "text-[var(--accent-text)]";
     default:
@@ -236,7 +236,7 @@ export function AiAnalysisDashboard({ profileId }: AiAnalysisDashboardProps) {
 
         <div className="mt-6 rounded-2xl border border-red-500/30 bg-[var(--bg-surface)] p-6 sm:p-8">
           <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
             <div>
               <h1 className="text-lg font-semibold text-[var(--text-primary)]">
                 AI Analysis Unavailable
@@ -720,7 +720,7 @@ export function AiAnalysisDashboard({ profileId }: AiAnalysisDashboardProps) {
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
-            <p className="font-semibold text-emerald-300">Verified Sources</p>
+            <p className="font-semibold text-emerald-800 dark:text-emerald-300">Verified Sources</p>
             <ul className="mt-1.5 space-y-1 text-[var(--text-secondary)]">
               {result.evidenceAndSources.verifiedSources.length > 0 ? (
                 result.evidenceAndSources.verifiedSources.map((s) => (
@@ -744,7 +744,7 @@ export function AiAnalysisDashboard({ profileId }: AiAnalysisDashboardProps) {
             </ul>
           </div>
           <div>
-            <p className="font-semibold text-amber-300">
+            <p className="font-semibold text-amber-800 dark:text-amber-300">
               Missing / Unavailable Data
             </p>
             <ul className="mt-1.5 space-y-1 text-[var(--text-secondary)]">

@@ -175,13 +175,13 @@ export default function AccountSettingsPage() {
             </div>
 
             {profileErr ? (
-              <p className="flex items-center gap-1.5 text-xs text-red-300">
+              <p className="flex items-center gap-1.5 text-xs text-red-700 dark:text-red-300">
                 <AlertCircle className="h-3.5 w-3.5" />
                 {profileErr}
               </p>
             ) : null}
             {profileMsg ? (
-              <p className="flex items-center gap-1.5 text-xs text-emerald-300">
+              <p className="flex items-center gap-1.5 text-xs text-emerald-800 dark:text-emerald-300">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 {profileMsg}
               </p>
@@ -225,10 +225,10 @@ export default function AccountSettingsPage() {
             />
 
             {pwErr ? (
-              <p className="text-xs text-red-300">{pwErr}</p>
+              <p className="text-xs text-red-700 dark:text-red-300">{pwErr}</p>
             ) : null}
             {pwMsg ? (
-              <p className="text-xs text-emerald-300">{pwMsg}</p>
+              <p className="text-xs text-emerald-800 dark:text-emerald-300">{pwMsg}</p>
             ) : null}
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -266,7 +266,7 @@ export default function AccountSettingsPage() {
 
         {/* Privacy & Account Deletion */}
         <section className="rounded-2xl border border-red-500/30 bg-[var(--bg-surface)] p-6">
-          <h2 className="text-base font-semibold text-red-300">
+          <h2 className="text-base font-semibold text-red-700 dark:text-red-300">
             Delete Account & Data
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -293,7 +293,7 @@ export default function AccountSettingsPage() {
             </button>
           </div>
           {deleteErr ? (
-            <p className="mt-2 text-xs text-red-300">{deleteErr}</p>
+            <p className="mt-2 text-xs text-red-700 dark:text-red-300">{deleteErr}</p>
           ) : null}
         </section>
       </main>

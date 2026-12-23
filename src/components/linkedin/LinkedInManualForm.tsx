@@ -302,7 +302,7 @@ export function LinkedInManualForm({
                     setExperiences((prev) => prev.filter((_, i) => i !== idx))
                   }
                   aria-label="Remove experience"
-                  className="p-2 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                  className="p-2 text-[var(--text-muted)] hover:text-red-600 dark:text-red-400 cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -398,9 +398,9 @@ export function LinkedInManualForm({
       {error ? (
         <div
           role="alert"
-          className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-200"
+          className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-700 dark:text-red-300"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
           <span>{error}</span>
         </div>
       ) : null}

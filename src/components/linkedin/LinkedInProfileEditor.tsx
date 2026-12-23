@@ -131,7 +131,7 @@ export function LinkedInProfileEditor({
       </div>
 
       {profile.meta.warnings.length > 0 ? (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-800 dark:text-amber-300">
           <p className="font-medium">Extraction Notes:</p>
           <ul className="mt-1.5 space-y-1">
             {profile.meta.warnings.map((w) => (
@@ -328,7 +328,7 @@ export function LinkedInProfileEditor({
                         }))
                       }
                       aria-label="Remove experience"
-                      className="p-1.5 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                      className="p-1.5 text-[var(--text-muted)] hover:text-red-600 dark:text-red-400 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -437,7 +437,7 @@ export function LinkedInProfileEditor({
                     }))
                   }
                   aria-label="Remove education"
-                  className="p-1.5 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                  className="p-1.5 text-[var(--text-muted)] hover:text-red-600 dark:text-red-400 cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

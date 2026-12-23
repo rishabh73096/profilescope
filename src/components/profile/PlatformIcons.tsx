@@ -18,14 +18,24 @@ export function ProfileScopeLogo({ className }: { className?: string }) {
         stroke="#2B3930"
         strokeWidth="1.5"
       />
-      <circle cx="14.5" cy="14.5" r="6" stroke="#B8F36B" strokeWidth="2" />
+      {/* Scope ring & handle */}
+      <circle cx="14.5" cy="14.5" r="7.5" stroke="#B8F36B" strokeWidth="1.75" />
       <path
-        d="M19.2 19.2L24 24"
-        stroke="#E9F0E9"
+        d="M20.2 20.2L24.8 24.8"
+        stroke="#B8F36B"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
-      <circle cx="14.5" cy="14.5" r="1.8" fill="#B8F36B" />
+      {/* LinkedIn profile + GitHub branch nodes inside lens */}
+      <path
+        d="M12.2 11.2V17.8M12.2 15.2C12.2 13.4 16.8 13.4 16.8 11.8"
+        stroke="#E9F0E9"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <circle cx="12.2" cy="11.2" r="1.4" fill="#B8F36B" />
+      <circle cx="16.8" cy="11.8" r="1.4" fill="#E9F0E9" />
+      <circle cx="12.2" cy="17.8" r="1.4" fill="#E9F0E9" />
     </svg>
   );
 }

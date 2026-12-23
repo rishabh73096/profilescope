@@ -151,7 +151,7 @@ export function DashboardLayout({ username }: DashboardLayoutProps) {
 
           <div className="mt-6 rounded-2xl border border-red-500/30 bg-[var(--bg-surface)] p-6 sm:p-8">
             <div className="flex items-start gap-3">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
               <div>
                 <h1 className="text-lg font-semibold text-[var(--text-primary)]">
                   Unable to load GitHub dashboard
@@ -215,7 +215,7 @@ export function DashboardLayout({ username }: DashboardLayoutProps) {
           {error ? (
             <div
               role="alert"
-              className="flex items-center gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200"
+              className="flex items-center gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-medium text-amber-800 dark:text-amber-300"
             >
               <AlertCircle className="h-4 w-4 shrink-0 text-amber-400" />
               <span>{error}</span>
@@ -240,9 +240,9 @@ export function DashboardLayout({ username }: DashboardLayoutProps) {
           <DeveloperInsightsSection insights={insights} />
 
           {data.meta.dataAvailability.warnings.length > 0 ? (
-            <section className="rounded-xl border border-amber-500/20 bg-[var(--bg-surface)] p-4 text-xs text-amber-300">
+            <section className="rounded-xl border border-amber-500/20 bg-[var(--bg-surface)] p-4 text-xs text-amber-800 dark:text-amber-300">
               <p className="font-medium">API Availability Notices</p>
-              <ul className="mt-2 space-y-1 text-amber-200/80">
+              <ul className="mt-2 space-y-1 text-amber-800 dark:text-amber-200/80">
                 {data.meta.dataAvailability.warnings.map((warning) => (
                   <li key={warning}>• {warning}</li>
                 ))}

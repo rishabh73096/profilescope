@@ -229,7 +229,7 @@ export function UnifiedReportView({ profileId }: UnifiedReportViewProps) {
 
         <div className="mt-6 rounded-2xl border border-red-500/30 bg-[var(--bg-surface)] p-6 sm:p-8">
           <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
             <div>
               <h1 className="text-lg font-semibold text-[var(--text-primary)]">
                 Unified Report Unavailable
@@ -339,7 +339,7 @@ export function UnifiedReportView({ profileId }: UnifiedReportViewProps) {
       {saveNotice ? (
         <div
           role="status"
-          className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-200"
+          className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-800 dark:text-emerald-300"
         >
           <span className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
@@ -354,9 +354,9 @@ export function UnifiedReportView({ profileId }: UnifiedReportViewProps) {
       {pdfError ? (
         <div
           role="alert"
-          className="mt-4 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-xs text-red-200"
+          className="mt-4 flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-700 dark:text-red-300"
         >
-          <AlertCircle className="h-4 w-4 shrink-0 text-red-400" />
+          <AlertCircle className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
           <span>{pdfError}</span>
         </div>
       ) : null}
@@ -796,7 +796,7 @@ export function UnifiedReportView({ profileId }: UnifiedReportViewProps) {
           ) : (
             <div id="report-career" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-                <h3 className="text-sm font-semibold text-emerald-300">
+                <h3 className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
                   Strengths
                 </h3>
                 <ul className="mt-3 space-y-3 text-xs text-[var(--text-secondary)]">
@@ -810,7 +810,7 @@ export function UnifiedReportView({ profileId }: UnifiedReportViewProps) {
               </div>
 
               <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-                <h3 className="text-sm font-semibold text-amber-300">
+                <h3 className="text-sm font-semibold text-amber-800 dark:text-amber-300">
                   Improvement Areas
                 </h3>
                 <ul className="mt-3 space-y-3 text-xs text-[var(--text-secondary)]">

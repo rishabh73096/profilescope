@@ -90,7 +90,7 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
 
         <div className="mt-6 rounded-2xl border border-red-500/30 bg-[var(--bg-surface)] p-6 sm:p-8">
           <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
+            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
             <div>
               <h1 className="text-lg font-semibold text-[var(--text-primary)]">
                 Unable to load GitHub profile
@@ -312,7 +312,7 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
                     </a>
 
                     {repo.archived ? (
-                      <span className="shrink-0 rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                      <span className="shrink-0 rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-800 dark:text-amber-300">
                         Archived
                       </span>
                     ) : null}
@@ -361,7 +361,7 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
         </div>
 
         {meta.dataAvailability.warnings.length > 0 ? (
-          <ul className="mt-3 space-y-1 border-t border-[var(--border-subtle)] pt-3 text-amber-300">
+          <ul className="mt-3 space-y-1 border-t border-[var(--border-subtle)] pt-3 text-amber-800 dark:text-amber-300">
             {meta.dataAvailability.warnings.map((warning) => (
               <li key={warning}>• {warning}</li>
             ))}
