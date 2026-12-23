@@ -1,49 +1,50 @@
 "use client";
 
-import { Monitor, Moon, Sun } from "lucide-react";
-import { useTheme, type ThemePreference } from "@/components/theme/ThemeProvider";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { cn } from "@/lib/utils";
 
-const OPTIONS: { id: ThemePreference; label: string; icon: typeof Sun }[] = [
-  { id: "light", label: "Light", icon: Sun },
-  { id: "dark", label: "Dark", icon: Moon },
-  { id: "system", label: "System", icon: Monitor },
-];
-
 export function ThemeSwitcher({ className }: { className?: string }) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+
+  const handleToggle = () => {
+    setTheme(isDark ? "light" : "dark");
+  };
 
   return (
-    <div
-      role="group"
-      aria-label="Theme preference"
+    <button
+      type="button"
+      onClick={handleToggle}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={cn(
-        "inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5",
+        "inline-flex items-center gap-0.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 cursor-pointer",
         className,
       )}
     >
-      {OPTIONS.map((option) => {
-        const Icon = option.icon;
-        const active = theme === option.id;
-        return (
-          <button
-            key={option.id}
-            type="button"
-            onClick={() => setTheme(option.id)}
-            aria-label={`Use ${option.label} theme`}
-            aria-pressed={active}
-            title={`${option.label} theme`}
-            className={cn(
-              "inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors cursor-pointer",
-              active
-                ? "bg-[var(--accent-mint)] text-[var(--accent-ink)]"
-                : "text-[var(--text-muted)] hover:text-[var(--text-primary)]",
-            )}
-          >
-            <Icon className="h-3.5 w-3.5" />
-          </button>
-        );
-      })}
-    </div>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors",
+          !isDark
+            ? "bg-[var(--accent-mint)] text-[var(--accent-ink)]"
+            : "text-[var(--text-muted)]",
+        )}
+      >
+        <Sun className="h-3.5 w-3.5" />
+      </span>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors",
+          isDark
+            ? "bg-[var(--accent-mint)] text-[var(--accent-ink)]"
+            : "text-[var(--text-muted)]",
+        )}
+      >
+        <Moon className="h-3.5 w-3.5" />
+      </span>
+    </button >
   );
 }
