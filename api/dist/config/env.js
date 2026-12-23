@@ -19,4 +19,7 @@ export const env = {
     linkedinClientId: process.env.LINKEDIN_CLIENT_ID?.trim() || "",
     linkedinClientSecret: process.env.LINKEDIN_CLIENT_SECRET?.trim() || "",
     linkedinRedirectUri: process.env.LINKEDIN_REDIRECT_URI?.trim() || "",
+    geminiApiKey: process.env.GEMINI_API_KEY?.trim() || "",
+    geminiModel: process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash",
+    aiApiTimeoutMs: parsePositiveInt(process.env.AI_API_TIMEOUT_MS, 25000),
 };

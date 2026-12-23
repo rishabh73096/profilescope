@@ -10,4 +10,7 @@ export declare const env: {
     linkedinClientId: string;
     linkedinClientSecret: string;
     linkedinRedirectUri: string;
+    geminiApiKey: string;
+    geminiModel: string;
+    aiApiTimeoutMs: number;
 };

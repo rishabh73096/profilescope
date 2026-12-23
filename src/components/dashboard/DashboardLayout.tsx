@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AlertCircle, ArrowLeft, Loader2 } from "lucide-react";
+import { saveAnalysisInputToSession } from "@/lib/analysis/api";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { ProfileHeader } from "@/components/dashboard/ProfileHeader";
@@ -32,6 +34,7 @@ interface DashboardLayoutProps {
 }
 
 export function DashboardLayout({ username }: DashboardLayoutProps) {
+  const router = useRouter();
   const [data, setData] = useState<NormalizedGitHubAnalysis | null>(() => {
     const cached = loadGitHubPreviewFromSession(username);
     // Only reuse session data if it includes forks (M3 dashboard dataset)
@@ -196,6 +199,16 @@ export function DashboardLayout({ username }: DashboardLayoutProps) {
           cached={data.meta.cached}
           isRefreshing={isRefreshing}
           onRefresh={handleRefresh}
+          onAnalyzeWithAi={() => {
+            const profileId = `github-${data.profile.username.toLowerCase()}`;
+            saveAnalysisInputToSession(profileId, { github: data });
+            router.push(`/dashboard/analysis/${encodeURIComponent(profileId)}`);
+          }}
+          onViewReport={() => {
+            const profileId = `github-${data.profile.username.toLowerCase()}`;
+            saveAnalysisInputToSession(profileId, { github: data });
+            router.push(`/dashboard/report/${encodeURIComponent(profileId)}`);
+          }}
         />
 
         <main className="mx-auto w-full max-w-6xl flex-1 space-y-12 px-4 py-8 sm:px-6 lg:px-8">

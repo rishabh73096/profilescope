@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, ExternalLink, RefreshCw } from "lucide-react";
+import { Download, ExternalLink, FileText, RefreshCw, Sparkles } from "lucide-react";
 import { GitHubIcon } from "@/components/profile/PlatformIcons";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,8 @@ interface DashboardHeaderProps {
   cached: boolean;
   isRefreshing: boolean;
   onRefresh: () => void;
+  onAnalyzeWithAi?: () => void;
+  onViewReport?: () => void;
 }
 
 export function DashboardHeader({
@@ -21,6 +23,8 @@ export function DashboardHeader({
   cached,
   isRefreshing,
   onRefresh,
+  onAnalyzeWithAi,
+  onViewReport,
 }: DashboardHeaderProps) {
   const [exportNotice, setExportNotice] = useState(false);
 
@@ -77,6 +81,28 @@ export function DashboardHeader({
             />
             <span>{isRefreshing ? "Refreshing..." : "Refresh Data"}</span>
           </button>
+
+          {onViewReport ? (
+            <button
+              type="button"
+              onClick={onViewReport}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#111827] px-3 text-xs font-medium text-slate-200 transition-colors hover:border-white/[0.2] hover:text-white cursor-pointer"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span>Unified Report</span>
+            </button>
+          ) : null}
+
+          {onAnalyzeWithAi ? (
+            <button
+              type="button"
+              onClick={onAnalyzeWithAi}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#3B82F6] px-3 text-xs font-medium text-white shadow-sm shadow-[#3B82F6]/20 transition-colors hover:bg-[#2563EB] cursor-pointer"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>AI Analysis</span>
+            </button>
+          ) : null}
 
           <button
             type="button"

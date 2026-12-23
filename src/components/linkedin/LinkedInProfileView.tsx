@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import {
   Award,
   Briefcase,
@@ -9,8 +10,10 @@ import {
   GraduationCap,
   MapPin,
   RotateCcw,
+  Sparkles,
 } from "lucide-react";
 import { LinkedInIcon } from "@/components/profile/PlatformIcons";
+import { saveAnalysisInputToSession } from "@/lib/analysis/api";
 import { calculateTotalExperienceLabel } from "@/lib/linkedin/api";
 import type { NormalizedLinkedInProfile } from "@/types/linkedin";
 
@@ -31,9 +34,30 @@ export function LinkedInProfileView({
   onEdit,
   onReset,
 }: LinkedInProfileViewProps) {
+  const router = useRouter();
   const { basic, experience, education, skills, certifications, additional, meta } =
     profile;
   const totalExperience = calculateTotalExperienceLabel(experience);
+
+  const handleAnalyzeWithAi = () => {
+    const slug = (basic.fullName || "profile")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "profile";
+    const profileId = `linkedin-${slug}`;
+    saveAnalysisInputToSession(profileId, { linkedin: profile });
+    router.push(`/dashboard/analysis/${encodeURIComponent(profileId)}`);
+  };
+
+  const handleViewReport = () => {
+    const slug = (basic.fullName || "profile")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "profile";
+    const profileId = `linkedin-${slug}`;
+    saveAnalysisInputToSession(profileId, { linkedin: profile });
+    router.push(`/dashboard/report/${encodeURIComponent(profileId)}`);
+  };
 
   return (
     <div className="space-y-6">
@@ -48,7 +72,22 @@ export function LinkedInProfileView({
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleAnalyzeWithAi}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#3B82F6] px-3.5 py-1.5 text-xs font-medium text-white shadow-sm shadow-[#3B82F6]/20 hover:bg-[#2563EB] cursor-pointer"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>Generate AI Analysis</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleViewReport}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-white/[0.2] cursor-pointer"
+          >
+            <span>Unified Report</span>
+          </button>
           <button
             type="button"
             onClick={onEdit}

@@ -4,8 +4,10 @@ import helmet from "helmet";
 import { env } from "./config/env.js";
 import { errorMiddleware, notFoundMiddleware, } from "./middleware/error.middleware.js";
 import { rateLimitMiddleware } from "./middleware/rate-limit.middleware.js";
+import { analysisRouter } from "./routes/analysis.routes.js";
 import { githubRouter } from "./routes/github.routes.js";
 import { linkedinRouter } from "./routes/linkedin.routes.js";
+import { reportRouter } from "./routes/report.routes.js";
 export function createApp() {
     const app = express();
     app.use(helmet());
@@ -26,6 +28,8 @@ export function createApp() {
     });
     app.use("/api/github", githubRouter);
     app.use("/api/linkedin", linkedinRouter);
+    app.use("/api/analysis", analysisRouter);
+    app.use("/api/report", reportRouter);
     app.use(notFoundMiddleware);
     app.use(errorMiddleware);
     return app;

@@ -234,12 +234,6 @@ export declare const normalizedLinkedInProfileSchema: z.ZodObject<{
         warnings?: string[] | undefined;
     }>;
 }, "strip", z.ZodTypeAny, {
-    meta: {
-        source: "linkedin_oauth" | "pdf_upload" | "manual_input";
-        importedAt: string;
-        consentConfirmed: boolean;
-        warnings: string[];
-    };
     basic: {
         location: string | null;
         fullName: string | null;
@@ -285,13 +279,13 @@ export declare const normalizedLinkedInProfileSchema: z.ZodObject<{
         awards: string[];
         recommendations: string[];
     };
-}, {
     meta: {
         source: "linkedin_oauth" | "pdf_upload" | "manual_input";
         importedAt: string;
         consentConfirmed: boolean;
-        warnings?: string[] | undefined;
+        warnings: string[];
     };
+}, {
     basic: {
         location?: string | null | undefined;
         fullName?: string | null | undefined;
@@ -301,6 +295,12 @@ export declare const normalizedLinkedInProfileSchema: z.ZodObject<{
         about?: string | null | undefined;
         currentCompany?: string | null | undefined;
         currentPosition?: string | null | undefined;
+    };
+    meta: {
+        source: "linkedin_oauth" | "pdf_upload" | "manual_input";
+        importedAt: string;
+        consentConfirmed: boolean;
+        warnings?: string[] | undefined;
     };
     experience?: {
         jobTitle?: string | null | undefined;
