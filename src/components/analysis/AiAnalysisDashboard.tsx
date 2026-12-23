@@ -648,25 +648,49 @@ export function AiAnalysisDashboard({ profileId }: AiAnalysisDashboardProps) {
         </section>
 
         <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
-          <h2 className="text-base font-semibold text-[var(--text-primary)]">
-            6. Improvement Areas
-          </h2>
-          <ul className="mt-4 space-y-4">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <h2 className="text-base font-semibold text-[var(--text-primary)]">
+              6. Critical Gaps &amp; How to Fix Them
+            </h2>
+            <span className="text-xs font-medium text-[var(--text-muted)]">
+              {result.improvementAreas.length} actionable points
+            </span>
+          </div>
+          <ol className="mt-4 space-y-4">
             {result.improvementAreas.map((item, idx) => (
               <li
                 key={idx}
                 className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
               >
-                <p className="text-sm font-semibold text-[var(--text-primary)]">
-                  {item.area}
-                </p>
-                <p className="mt-1 text-xs text-[var(--text-secondary)]">{item.reasoning}</p>
-                <p className="mt-2 text-xs text-[var(--accent-text)]">
-                  Suggested step: {item.suggestedAction}
-                </p>
+                <div className="flex items-start gap-3">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--bg-elevated)] font-mono text-xs font-semibold text-[var(--accent-text)]">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0 flex-1 space-y-2.5">
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">
+                      {item.area}
+                    </p>
+                    <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                        Gap / Why It Matters
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                        {item.reasoning}
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-[var(--accent-text)]/25 bg-[var(--accent-mint)]/15 px-3 py-2">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+                        How to Fix
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[var(--text-primary)]">
+                        {item.suggestedAction}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </section>
       </div>
 

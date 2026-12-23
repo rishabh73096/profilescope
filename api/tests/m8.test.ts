@@ -59,11 +59,11 @@ describe("M8 AuthService & Security", () => {
       email: "alice@example.com",
       password: "StrongPassword123",
     });
-    const refreshed = auth.refreshSession(loggedIn.refreshToken);
+    const refreshed = await auth.refreshSession(loggedIn.refreshToken);
     assert.equal(refreshed.user.id, reg.user.id);
 
     // Old refresh token is now revoked
-    assert.throws(
+    await assert.rejects(
       () => auth.refreshSession(loggedIn.refreshToken),
       (err: unknown) =>
         err instanceof AppError &&
@@ -72,8 +72,8 @@ describe("M8 AuthService & Security", () => {
     );
 
     // Logout revokes new refresh token
-    auth.logout(refreshed.refreshToken);
-    assert.throws(
+    await auth.logout(refreshed.refreshToken);
+    await assert.rejects(
       () => auth.refreshSession(refreshed.refreshToken),
       (err: unknown) =>
         err instanceof AppError &&
@@ -153,13 +153,13 @@ describe("M8 Persistence & Ownership Enforcement", () => {
     });
 
     // User A saves GitHub-only, LinkedIn-only, and combined profiles
-    const savedProfileA = persistence.saveProfile(userA.user.id, {
+    const savedProfileA = await persistence.saveProfile(userA.user.id, {
       displayName: "Octocat",
       githubUrl: "https://github.com/octocat",
       availablePlatforms: ["github"],
     });
     // Saving same GitHub URL again updates instead of duplicating
-    const savedProfileADedupe = persistence.saveProfile(userA.user.id, {
+    const savedProfileADedupe = await persistence.saveProfile(userA.user.id, {
       displayName: "Octocat Updated",
       githubUrl: "https://github.com/octocat",
       availablePlatforms: ["github"],
@@ -215,7 +215,7 @@ describe("M8 Persistence & Ownership Enforcement", () => {
       },
     });
 
-    const savedReportA = persistence.saveReport(userA.user.id, {
+    const savedReportA = await persistence.saveReport(userA.user.id, {
       savedProfileId: savedProfileA.id,
       title: "Octocat Report",
       profileName: "Octocat",
@@ -223,7 +223,7 @@ describe("M8 Persistence & Ownership Enforcement", () => {
       reportPayload: unified,
     });
 
-    const savedCompA = persistence.saveComparison(userA.user.id, {
+    const savedCompA = await persistence.saveComparison(userA.user.id, {
       profileALabel: "Alice",
       profileBLabel: "Bob",
       comparisonPayload: { comparedAt: "2026-12-23T12:00:00Z" },
@@ -237,11 +237,11 @@ describe("M8 Persistence & Ownership Enforcement", () => {
     assert.equal(pdfBuffer.subarray(0, 5).toString("ascii"), "%PDF-");
 
     // User B CANNOT access, download, or delete any of User A's records
-    assert.throws(
+    await assert.rejects(
       () => persistence.getSavedProfile(userB.user.id, savedProfileA.id),
       (err: unknown) => err instanceof AppError && err.statusCode === 404,
     );
-    assert.throws(
+    await assert.rejects(
       () => persistence.getSavedReport(userB.user.id, savedReportA.id),
       (err: unknown) => err instanceof AppError && err.statusCode === 404,
     );
@@ -249,20 +249,20 @@ describe("M8 Persistence & Ownership Enforcement", () => {
       () => persistence.exportSavedReportPdf(userB.user.id, savedReportA.id),
       (err: unknown) => err instanceof AppError && err.statusCode === 404,
     );
-    assert.throws(
+    await assert.rejects(
       () => persistence.deleteSavedComparison(userB.user.id, savedCompA.id),
       (err: unknown) => err instanceof AppError && err.statusCode === 404,
     );
 
     // User A activity recorded
-    const activity = persistence.listUserActivity(userA.user.id);
+    const activity = await persistence.listUserActivity(userA.user.id);
     assert.ok(activity.length >= 4);
 
     // Deleting User A cascades all records
-    auth.deleteAccount(userA.user.id);
-    assert.equal(persistence.listSavedProfiles(userA.user.id).total, 0);
-    assert.equal(persistence.listSavedReports(userA.user.id).total, 0);
-    assert.equal(persistence.listSavedComparisons(userA.user.id).total, 0);
+    await auth.deleteAccount(userA.user.id);
+    assert.equal((await persistence.listSavedProfiles(userA.user.id)).total, 0);
+    assert.equal((await persistence.listSavedReports(userA.user.id)).total, 0);
+    assert.equal((await persistence.listSavedComparisons(userA.user.id)).total, 0);
   });
 });
 

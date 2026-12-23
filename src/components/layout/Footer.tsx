@@ -35,6 +35,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/dashboard/resume" className="hover:text-[var(--text-primary)]">
+                  Resume Analyzer &amp; Fixer
+                </Link>
+              </li>
+              <li>
                 <Link href="/dashboard/compare" className="hover:text-[var(--text-primary)]">
                   Compare Profiles
                 </Link>

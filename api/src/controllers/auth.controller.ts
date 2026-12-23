@@ -63,20 +63,30 @@ export async function loginUser(
   }
 }
 
-export function logoutUser(req: Request, res: Response): void {
-  const refreshToken = req.cookies?.[REFRESH_COOKIE_NAME] as string | undefined;
-  authService.logout(refreshToken);
-  clearAuthCookies(res);
-  sendSuccess(res, { loggedOut: true });
-}
-
-export function logoutAllSessions(
+export async function logoutUser(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    authService.logoutAll(req.user!.id);
+    const refreshToken = req.cookies?.[REFRESH_COOKIE_NAME] as
+      | string
+      | undefined;
+    await authService.logout(refreshToken);
+    clearAuthCookies(res);
+    sendSuccess(res, { loggedOut: true });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function logoutAllSessions(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    await authService.logoutAll(req.user!.id);
     clearAuthCookies(res);
     sendSuccess(res, { loggedOutAll: true });
   } catch (error) {
@@ -84,14 +94,16 @@ export function logoutAllSessions(
   }
 }
 
-export function refreshUserSession(
+export async function refreshUserSession(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    const refreshToken = req.cookies?.[REFRESH_COOKIE_NAME] as string | undefined;
-    const result = authService.refreshSession(refreshToken);
+    const refreshToken = req.cookies?.[REFRESH_COOKIE_NAME] as
+      | string
+      | undefined;
+    const result = await authService.refreshSession(refreshToken);
     setAuthCookies(res, result.accessToken, result.refreshToken);
     sendSuccess(res, { user: result.user });
   } catch (error) {
@@ -125,22 +137,26 @@ export async function resetPassword(
   }
 }
 
-export function getMe(req: Request, res: Response, next: NextFunction): void {
+export async function getMe(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
-    const user = authService.getUserById(req.user!.id);
+    const user = await authService.getUserById(req.user!.id);
     sendSuccess(res, { user });
   } catch (error) {
     next(error);
   }
 }
 
-export function updateMe(
+export async function updateMe(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    const user = authService.updateProfile(req.user!.id, req.body);
+    const user = await authService.updateProfile(req.user!.id, req.body);
     sendSuccess(res, { user });
   } catch (error) {
     next(error);
@@ -160,9 +176,13 @@ export async function changeMyPassword(
   }
 }
 
-export function deleteMe(req: Request, res: Response, next: NextFunction): void {
+export async function deleteMe(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
   try {
-    authService.deleteAccount(req.user!.id);
+    await authService.deleteAccount(req.user!.id);
     clearAuthCookies(res);
     sendSuccess(res, { deleted: true });
   } catch (error) {
@@ -170,13 +190,13 @@ export function deleteMe(req: Request, res: Response, next: NextFunction): void 
   }
 }
 
-export function getMyActivity(
+export async function getMyActivity(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    const items = persistenceService.listUserActivity(req.user!.id);
+    const items = await persistenceService.listUserActivity(req.user!.id);
     sendSuccess(res, { items });
   } catch (error) {
     next(error);

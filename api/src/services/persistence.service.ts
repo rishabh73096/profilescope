@@ -1,7 +1,12 @@
 import crypto from "node:crypto";
-import type Database from "better-sqlite3";
 import { z } from "zod";
-import { db as defaultDb, type SqliteDatabase } from "../db/database.js";
+import type { SqliteDatabase } from "../db/database.js";
+import {
+  createStore,
+  defaultStore,
+  type DbStore,
+  type SavedProfileRecord,
+} from "../db/store.js";
 import type { AiProfileAnalysisResponse } from "../types/analysis.types.js";
 import type { CompareProfilesResponse } from "../types/compare.types.js";
 import type { UnifiedReportResponse } from "../types/report.types.js";
@@ -43,36 +48,51 @@ const saveComparisonSchema = z.object({
   sourceAvailability: z.record(z.string(), z.unknown()).optional().default({}),
 });
 
-export class PersistenceService {
-  private readonly database: Database.Database;
+function isDbStore(value: DbStore | SqliteDatabase): value is DbStore {
+  return typeof (value as DbStore).findUserByEmail === "function";
+}
 
-  constructor(database: SqliteDatabase = defaultDb) {
-    this.database = database;
+function toSavedProfileDto(row: SavedProfileRecord) {
+  return {
+    id: row.id,
+    displayName: row.displayName,
+    githubUrl: row.githubUrl,
+    linkedinUrl: row.linkedinUrl,
+    availablePlatforms: row.availablePlatforms,
+    avatarUrl: row.avatarUrl,
+    summary: row.summary,
+    importSourceMeta: row.importSourceMeta,
+    createdAt: row.createdAt,
+    lastAnalyzedAt: row.lastAnalyzedAt,
+    latestReportId: row.latestReportId,
+  };
+}
+
+export class PersistenceService {
+  private readonly store: DbStore;
+
+  constructor(storeOrDb: DbStore | SqliteDatabase = defaultStore) {
+    this.store = isDbStore(storeOrDb) ? storeOrDb : createStore(storeOrDb);
   }
 
-  private logActivity(
+  private async logActivity(
     userId: string,
     actionType: string,
     entityId: string | null,
     description: string,
-  ): void {
-    this.database
-      .prepare(
-        `INSERT INTO user_activity (id, user_id, action_type, entity_id, description, created_at)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-      )
-      .run(
-        crypto.randomUUID(),
-        userId,
-        actionType,
-        entityId,
-        description,
-        new Date().toISOString(),
-      );
+  ): Promise<void> {
+    await this.store.insertUserActivity({
+      id: crypto.randomUUID(),
+      userId,
+      actionType,
+      entityId,
+      description,
+      createdAt: new Date().toISOString(),
+    });
   }
 
   // === SAVED PROFILES ===
-  public saveProfile(userId: string, rawBody: unknown) {
+  public async saveProfile(userId: string, rawBody: unknown) {
     const parsed = saveProfileSchema.safeParse(rawBody);
     if (!parsed.success) {
       throw new AppError(
@@ -89,63 +109,41 @@ export class PersistenceService {
       data.githubUrl || data.linkedinUrl ? "" : data.displayName.toLowerCase(),
     ].join("|");
 
-    const existing = this.database
-      .prepare(
-        "SELECT id FROM saved_profiles WHERE user_id = ? AND dedupe_key = ?",
-      )
-      .get(userId, dedupeKey) as { id: string } | undefined;
-
+    const existing = await this.store.findSavedProfileByDedupe(userId, dedupeKey);
     const now = new Date().toISOString();
 
     if (existing) {
-      this.database
-        .prepare(
-          `UPDATE saved_profiles
-           SET display_name = ?, available_platforms_json = ?, avatar_url = ?, summary = ?,
-               import_source_meta_json = ?, last_analyzed_at = ?, latest_report_id = COALESCE(?, latest_report_id)
-           WHERE id = ? AND user_id = ?`,
-        )
-        .run(
-          data.displayName,
-          JSON.stringify(data.availablePlatforms),
-          data.avatarUrl ?? null,
-          data.summary ?? null,
-          JSON.stringify(data.importSourceMeta),
-          now,
-          data.latestReportId ?? null,
-          existing.id,
-          userId,
-        );
+      await this.store.updateSavedProfileByDedupe(userId, existing.id, {
+        displayName: data.displayName,
+        availablePlatforms: data.availablePlatforms,
+        avatarUrl: data.avatarUrl ?? null,
+        summary: data.summary ?? null,
+        importSourceMeta: data.importSourceMeta,
+        lastAnalyzedAt: now,
+        latestReportId: data.latestReportId ?? null,
+      });
 
       return this.getSavedProfile(userId, existing.id);
     }
 
     const id = crypto.randomUUID();
-    this.database
-      .prepare(
-        `INSERT INTO saved_profiles (
-           id, user_id, display_name, github_url, linkedin_url,
-           available_platforms_json, avatar_url, summary, import_source_meta_json,
-           dedupe_key, created_at, last_analyzed_at, latest_report_id
-         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      )
-      .run(
-        id,
-        userId,
-        data.displayName,
-        data.githubUrl ?? null,
-        data.linkedinUrl ?? null,
-        JSON.stringify(data.availablePlatforms),
-        data.avatarUrl ?? null,
-        data.summary ?? null,
-        JSON.stringify(data.importSourceMeta),
-        dedupeKey,
-        now,
-        now,
-        data.latestReportId ?? null,
-      );
+    await this.store.insertSavedProfile({
+      id,
+      userId,
+      displayName: data.displayName,
+      githubUrl: data.githubUrl ?? null,
+      linkedinUrl: data.linkedinUrl ?? null,
+      availablePlatforms: data.availablePlatforms,
+      avatarUrl: data.avatarUrl ?? null,
+      summary: data.summary ?? null,
+      importSourceMeta: data.importSourceMeta,
+      dedupeKey,
+      createdAt: now,
+      lastAnalyzedAt: now,
+      latestReportId: data.latestReportId ?? null,
+    });
 
-    this.logActivity(
+    await this.logActivity(
       userId,
       "profile_saved",
       id,
@@ -155,39 +153,33 @@ export class PersistenceService {
     return this.getSavedProfile(userId, id);
   }
 
-  public listSavedProfiles(userId: string, page = 1, perPage = 20) {
-    const offset = (page - 1) * perPage;
-    const rows = this.database
-      .prepare(
-        `SELECT * FROM saved_profiles WHERE user_id = ? ORDER BY last_analyzed_at DESC LIMIT ? OFFSET ?`,
-      )
-      .all(userId, perPage, offset) as Record<string, unknown>[];
-    const total = (
-      this.database
-        .prepare("SELECT COUNT(*) as count FROM saved_profiles WHERE user_id = ?")
-        .get(userId) as { count: number }
-    ).count;
-
+  public async listSavedProfiles(userId: string, page = 1, perPage = 20) {
+    const { items, total } = await this.store.listSavedProfiles(
+      userId,
+      page,
+      perPage,
+    );
     return {
-      items: rows.map((r) => this.mapProfileRow(r)),
+      items: items.map(toSavedProfileDto),
       total,
       page,
       perPage,
     };
   }
 
-  public getSavedProfile(userId: string, profileId: string) {
-    const row = this.database
-      .prepare("SELECT * FROM saved_profiles WHERE id = ? AND user_id = ?")
-      .get(profileId, userId) as Record<string, unknown> | undefined;
-
+  public async getSavedProfile(userId: string, profileId: string) {
+    const row = await this.store.findSavedProfileById(userId, profileId);
     if (!row) {
       throw new AppError(404, "SAVED_PROFILE_NOT_FOUND", "Saved profile not found.");
     }
-    return this.mapProfileRow(row);
+    return toSavedProfileDto(row);
   }
 
-  public updateSavedProfile(userId: string, profileId: string, rawBody: unknown) {
+  public async updateSavedProfile(
+    userId: string,
+    profileId: string,
+    rawBody: unknown,
+  ) {
     const parsed = updateSavedProfileSchema.safeParse(rawBody);
     if (!parsed.success) {
       throw new AppError(
@@ -197,57 +189,32 @@ export class PersistenceService {
       );
     }
 
-    const existing = this.getSavedProfile(userId, profileId);
-    this.database
-      .prepare(
-        `UPDATE saved_profiles
-         SET display_name = ?, summary = ?, latest_report_id = ?
-         WHERE id = ? AND user_id = ?`,
-      )
-      .run(
-        parsed.data.displayName ?? existing.displayName,
+    const existing = await this.getSavedProfile(userId, profileId);
+    await this.store.updateSavedProfile(userId, profileId, {
+      displayName: parsed.data.displayName ?? existing.displayName,
+      summary:
         parsed.data.summary !== undefined ? parsed.data.summary : existing.summary,
+      latestReportId:
         parsed.data.latestReportId !== undefined
           ? parsed.data.latestReportId
           : existing.latestReportId,
-        profileId,
-        userId,
-      );
+    });
 
     return this.getSavedProfile(userId, profileId);
   }
 
-  public deleteSavedProfile(userId: string, profileId: string): void {
-    const res = this.database
-      .prepare("DELETE FROM saved_profiles WHERE id = ? AND user_id = ?")
-      .run(profileId, userId);
-    if (res.changes === 0) {
+  public async deleteSavedProfile(
+    userId: string,
+    profileId: string,
+  ): Promise<void> {
+    const deleted = await this.store.deleteSavedProfile(userId, profileId);
+    if (!deleted) {
       throw new AppError(404, "SAVED_PROFILE_NOT_FOUND", "Saved profile not found.");
     }
   }
 
-  private mapProfileRow(row: Record<string, unknown>) {
-    return {
-      id: String(row.id),
-      displayName: String(row.display_name),
-      githubUrl: (row.github_url as string | null) ?? null,
-      linkedinUrl: (row.linkedin_url as string | null) ?? null,
-      availablePlatforms: JSON.parse(
-        String(row.available_platforms_json || "[]"),
-      ) as string[],
-      avatarUrl: (row.avatar_url as string | null) ?? null,
-      summary: (row.summary as string | null) ?? null,
-      importSourceMeta: JSON.parse(
-        String(row.import_source_meta_json || "{}"),
-      ) as Record<string, unknown>,
-      createdAt: String(row.created_at),
-      lastAnalyzedAt: String(row.last_analyzed_at),
-      latestReportId: (row.latest_report_id as string | null) ?? null,
-    };
-  }
-
   // === SAVED REPORTS ===
-  public saveReport(userId: string, rawBody: unknown) {
+  public async saveReport(userId: string, rawBody: unknown) {
     const parsed = saveReportSchema.safeParse(rawBody);
     if (!parsed.success) {
       throw new AppError(
@@ -261,67 +228,53 @@ export class PersistenceService {
     const id = crypto.randomUUID();
     const now = new Date().toISOString();
 
-    this.database
-      .prepare(
-        `INSERT INTO saved_reports (
-           id, user_id, saved_profile_id, title, profile_name, report_type,
-           report_payload_json, ai_analysis_json, source_refs_json,
-           analysis_version, status, created_at, updated_at
-         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'completed', ?, ?)`,
-      )
-      .run(
-        id,
-        userId,
-        d.savedProfileId ?? null,
-        d.title,
-        d.profileName,
-        d.reportType,
-        JSON.stringify(d.reportPayload),
-        d.aiAnalysis ? JSON.stringify(d.aiAnalysis) : null,
-        JSON.stringify(d.sourceRefs),
-        d.analysisVersion,
-        now,
-        now,
-      );
+    await this.store.insertSavedReport({
+      id,
+      userId,
+      savedProfileId: d.savedProfileId ?? null,
+      title: d.title,
+      profileName: d.profileName,
+      reportType: d.reportType,
+      reportPayload: d.reportPayload,
+      aiAnalysis: d.aiAnalysis ?? null,
+      sourceRefs: d.sourceRefs,
+      analysisVersion: d.analysisVersion,
+      status: "completed",
+      createdAt: now,
+      updatedAt: now,
+    });
 
     if (d.savedProfileId) {
-      this.database
-        .prepare(
-          "UPDATE saved_profiles SET latest_report_id = ?, last_analyzed_at = ? WHERE id = ? AND user_id = ?",
-        )
-        .run(id, now, d.savedProfileId, userId);
+      await this.store.touchSavedProfileLatestReport(
+        userId,
+        d.savedProfileId,
+        id,
+        now,
+      );
     }
 
-    this.logActivity(userId, "report_saved", id, `Saved report: ${d.title}`);
+    await this.logActivity(userId, "report_saved", id, `Saved report: ${d.title}`);
     return this.getSavedReport(userId, id);
   }
 
-  public listSavedReports(userId: string, page = 1, perPage = 20) {
-    const offset = (page - 1) * perPage;
-    const rows = this.database
-      .prepare(
-        `SELECT id, saved_profile_id, title, profile_name, report_type, source_refs_json, analysis_version, status, created_at, updated_at
-         FROM saved_reports WHERE user_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?`,
-      )
-      .all(userId, perPage, offset) as Record<string, unknown>[];
-    const total = (
-      this.database
-        .prepare("SELECT COUNT(*) as count FROM saved_reports WHERE user_id = ?")
-        .get(userId) as { count: number }
-    ).count;
-
+  public async listSavedReports(userId: string, page = 1, perPage = 20) {
+    const { items, total } = await this.store.listSavedReports(
+      userId,
+      page,
+      perPage,
+    );
     return {
-      items: rows.map((r) => ({
-        id: String(r.id),
-        savedProfileId: (r.saved_profile_id as string | null) ?? null,
-        title: String(r.title),
-        profileName: String(r.profile_name),
-        reportType: String(r.report_type),
-        sourceRefs: JSON.parse(String(r.source_refs_json || "[]")) as string[],
-        analysisVersion: String(r.analysis_version),
-        status: String(r.status),
-        createdAt: String(r.created_at),
-        updatedAt: String(r.updated_at),
+      items: items.map((r) => ({
+        id: r.id,
+        savedProfileId: r.savedProfileId,
+        title: r.title,
+        profileName: r.profileName,
+        reportType: r.reportType,
+        sourceRefs: r.sourceRefs,
+        analysisVersion: r.analysisVersion,
+        status: r.status,
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
       })),
       total,
       page,
@@ -329,46 +282,40 @@ export class PersistenceService {
     };
   }
 
-  public getSavedReport(userId: string, reportId: string) {
-    const row = this.database
-      .prepare("SELECT * FROM saved_reports WHERE id = ? AND user_id = ?")
-      .get(reportId, userId) as Record<string, unknown> | undefined;
-
+  public async getSavedReport(userId: string, reportId: string) {
+    const row = await this.store.findSavedReportById(userId, reportId);
     if (!row) {
       throw new AppError(404, "SAVED_REPORT_NOT_FOUND", "Saved report not found.");
     }
 
     return {
-      id: String(row.id),
-      savedProfileId: (row.saved_profile_id as string | null) ?? null,
-      title: String(row.title),
-      profileName: String(row.profile_name),
-      reportType: String(row.report_type),
-      reportPayload: JSON.parse(
-        String(row.report_payload_json),
-      ) as UnifiedReportResponse,
-      aiAnalysis: row.ai_analysis_json
-        ? (JSON.parse(String(row.ai_analysis_json)) as AiProfileAnalysisResponse)
-        : null,
-      sourceRefs: JSON.parse(String(row.source_refs_json || "[]")) as string[],
-      analysisVersion: String(row.analysis_version),
-      status: String(row.status),
-      createdAt: String(row.created_at),
-      updatedAt: String(row.updated_at),
+      id: row.id,
+      savedProfileId: row.savedProfileId,
+      title: row.title,
+      profileName: row.profileName,
+      reportType: row.reportType,
+      reportPayload: row.reportPayload as UnifiedReportResponse,
+      aiAnalysis: (row.aiAnalysis as AiProfileAnalysisResponse | null) ?? null,
+      sourceRefs: row.sourceRefs,
+      analysisVersion: row.analysisVersion,
+      status: row.status,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt,
     };
   }
 
-  public deleteSavedReport(userId: string, reportId: string): void {
-    const res = this.database
-      .prepare("DELETE FROM saved_reports WHERE id = ? AND user_id = ?")
-      .run(reportId, userId);
-    if (res.changes === 0) {
+  public async deleteSavedReport(
+    userId: string,
+    reportId: string,
+  ): Promise<void> {
+    const deleted = await this.store.deleteSavedReport(userId, reportId);
+    if (!deleted) {
       throw new AppError(404, "SAVED_REPORT_NOT_FOUND", "Saved report not found.");
     }
   }
 
   public async exportSavedReportPdf(userId: string, reportId: string) {
-    const reportRecord = this.getSavedReport(userId, reportId);
+    const reportRecord = await this.getSavedReport(userId, reportId);
     const pdfBuffer = await pdfReportService.generateReportPdfBuffer(
       reportRecord.reportPayload,
     );
@@ -376,21 +323,16 @@ export class PersistenceService {
 
     const exportId = crypto.randomUUID();
     const now = new Date().toISOString();
-    this.database
-      .prepare(
-        `INSERT INTO pdf_exports (id, user_id, saved_report_id, filename, profile_name, created_at)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-      )
-      .run(
-        exportId,
-        userId,
-        reportId,
-        filename,
-        reportRecord.profileName,
-        now,
-      );
+    await this.store.insertPdfExport({
+      id: exportId,
+      userId,
+      savedReportId: reportId,
+      filename,
+      profileName: reportRecord.profileName,
+      createdAt: now,
+    });
 
-    this.logActivity(
+    await this.logActivity(
       userId,
       "pdf_generated",
       exportId,
@@ -400,33 +342,26 @@ export class PersistenceService {
     return { pdfBuffer, filename };
   }
 
-  public listPdfExports(userId: string, page = 1, perPage = 20) {
-    const offset = (page - 1) * perPage;
-    const rows = this.database
-      .prepare(
-        `SELECT * FROM pdf_exports WHERE user_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?`,
-      )
-      .all(userId, perPage, offset) as Record<string, unknown>[];
+  public async listPdfExports(userId: string, page = 1, perPage = 20) {
+    const rows = await this.store.listPdfExports(userId, page, perPage);
     return rows.map((r) => ({
-      id: String(r.id),
-      savedReportId: String(r.saved_report_id),
-      filename: String(r.filename),
-      profileName: String(r.profile_name),
-      createdAt: String(r.created_at),
+      id: r.id,
+      savedReportId: r.savedReportId,
+      filename: r.filename,
+      profileName: r.profileName,
+      createdAt: r.createdAt,
     }));
   }
 
-  public deletePdfExport(userId: string, pdfId: string): void {
-    const res = this.database
-      .prepare("DELETE FROM pdf_exports WHERE id = ? AND user_id = ?")
-      .run(pdfId, userId);
-    if (res.changes === 0) {
+  public async deletePdfExport(userId: string, pdfId: string): Promise<void> {
+    const deleted = await this.store.deletePdfExport(userId, pdfId);
+    if (!deleted) {
       throw new AppError(404, "PDF_EXPORT_NOT_FOUND", "PDF export record not found.");
     }
   }
 
   // === SAVED COMPARISONS ===
-  public saveComparison(userId: string, rawBody: unknown) {
+  public async saveComparison(userId: string, rawBody: unknown) {
     const parsed = saveComparisonSchema.safeParse(rawBody);
     if (!parsed.success) {
       throw new AppError(
@@ -440,24 +375,18 @@ export class PersistenceService {
     const id = crypto.randomUUID();
     const now = new Date().toISOString();
 
-    this.database
-      .prepare(
-        `INSERT INTO saved_comparisons (
-           id, user_id, profile_a_label, profile_b_label,
-           comparison_payload_json, source_availability_json, status, created_at
-         ) VALUES (?, ?, ?, ?, ?, ?, 'completed', ?)`,
-      )
-      .run(
-        id,
-        userId,
-        d.profileALabel,
-        d.profileBLabel,
-        JSON.stringify(d.comparisonPayload),
-        JSON.stringify(d.sourceAvailability),
-        now,
-      );
+    await this.store.insertSavedComparison({
+      id,
+      userId,
+      profileALabel: d.profileALabel,
+      profileBLabel: d.profileBLabel,
+      comparisonPayload: d.comparisonPayload,
+      sourceAvailability: d.sourceAvailability,
+      status: "completed",
+      createdAt: now,
+    });
 
-    this.logActivity(
+    await this.logActivity(
       userId,
       "comparison_saved",
       id,
@@ -467,30 +396,20 @@ export class PersistenceService {
     return this.getSavedComparison(userId, id);
   }
 
-  public listSavedComparisons(userId: string, page = 1, perPage = 20) {
-    const offset = (page - 1) * perPage;
-    const rows = this.database
-      .prepare(
-        `SELECT id, profile_a_label, profile_b_label, source_availability_json, status, created_at
-         FROM saved_comparisons WHERE user_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?`,
-      )
-      .all(userId, perPage, offset) as Record<string, unknown>[];
-    const total = (
-      this.database
-        .prepare("SELECT COUNT(*) as count FROM saved_comparisons WHERE user_id = ?")
-        .get(userId) as { count: number }
-    ).count;
-
+  public async listSavedComparisons(userId: string, page = 1, perPage = 20) {
+    const { items, total } = await this.store.listSavedComparisons(
+      userId,
+      page,
+      perPage,
+    );
     return {
-      items: rows.map((r) => ({
-        id: String(r.id),
-        profileALabel: String(r.profile_a_label),
-        profileBLabel: String(r.profile_b_label),
-        sourceAvailability: JSON.parse(
-          String(r.source_availability_json || "{}"),
-        ) as Record<string, unknown>,
-        status: String(r.status),
-        createdAt: String(r.created_at),
+      items: items.map((r) => ({
+        id: r.id,
+        profileALabel: r.profileALabel,
+        profileBLabel: r.profileBLabel,
+        sourceAvailability: r.sourceAvailability,
+        status: r.status,
+        createdAt: r.createdAt,
       })),
       total,
       page,
@@ -498,11 +417,8 @@ export class PersistenceService {
     };
   }
 
-  public getSavedComparison(userId: string, comparisonId: string) {
-    const row = this.database
-      .prepare("SELECT * FROM saved_comparisons WHERE id = ? AND user_id = ?")
-      .get(comparisonId, userId) as Record<string, unknown> | undefined;
-
+  public async getSavedComparison(userId: string, comparisonId: string) {
+    const row = await this.store.findSavedComparisonById(userId, comparisonId);
     if (!row) {
       throw new AppError(
         404,
@@ -512,25 +428,22 @@ export class PersistenceService {
     }
 
     return {
-      id: String(row.id),
-      profileALabel: String(row.profile_a_label),
-      profileBLabel: String(row.profile_b_label),
-      comparisonPayload: JSON.parse(
-        String(row.comparison_payload_json),
-      ) as CompareProfilesResponse,
-      sourceAvailability: JSON.parse(
-        String(row.source_availability_json || "{}"),
-      ) as Record<string, unknown>,
-      status: String(row.status),
-      createdAt: String(row.created_at),
+      id: row.id,
+      profileALabel: row.profileALabel,
+      profileBLabel: row.profileBLabel,
+      comparisonPayload: row.comparisonPayload as CompareProfilesResponse,
+      sourceAvailability: row.sourceAvailability,
+      status: row.status,
+      createdAt: row.createdAt,
     };
   }
 
-  public deleteSavedComparison(userId: string, comparisonId: string): void {
-    const res = this.database
-      .prepare("DELETE FROM saved_comparisons WHERE id = ? AND user_id = ?")
-      .run(comparisonId, userId);
-    if (res.changes === 0) {
+  public async deleteSavedComparison(
+    userId: string,
+    comparisonId: string,
+  ): Promise<void> {
+    const deleted = await this.store.deleteSavedComparison(userId, comparisonId);
+    if (!deleted) {
       throw new AppError(
         404,
         "SAVED_COMPARISON_NOT_FOUND",
@@ -540,19 +453,14 @@ export class PersistenceService {
   }
 
   // === USER ACTIVITY & DASHBOARD STATS ===
-  public listUserActivity(userId: string, limit = 20) {
-    const rows = this.database
-      .prepare(
-        `SELECT * FROM user_activity WHERE user_id = ? ORDER BY created_at DESC LIMIT ?`,
-      )
-      .all(userId, limit) as Record<string, unknown>[];
-
+  public async listUserActivity(userId: string, limit = 20) {
+    const rows = await this.store.listUserActivity(userId, limit);
     return rows.map((r) => ({
-      id: String(r.id),
-      actionType: String(r.action_type),
-      entityId: (r.entity_id as string | null) ?? null,
-      description: String(r.description),
-      createdAt: String(r.created_at),
+      id: r.id,
+      actionType: r.actionType,
+      entityId: r.entityId,
+      description: r.description,
+      createdAt: r.createdAt,
     }));
   }
 }

@@ -16,14 +16,14 @@ function getParamId(req: Request): string {
 }
 
 // === SAVED PROFILES ===
-export function listSavedProfiles(
+export async function listSavedProfiles(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
     const { page, perPage } = parsePagination(req);
-    const data = persistenceService.listSavedProfiles(
+    const data = await persistenceService.listSavedProfiles(
       req.user!.id,
       page,
       perPage,
@@ -34,26 +34,26 @@ export function listSavedProfiles(
   }
 }
 
-export function createSavedProfile(
+export async function createSavedProfile(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    const profile = persistenceService.saveProfile(req.user!.id, req.body);
+    const profile = await persistenceService.saveProfile(req.user!.id, req.body);
     sendSuccess(res, profile, 201);
   } catch (error) {
     next(error);
   }
 }
 
-export function getSavedProfile(
+export async function getSavedProfile(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    const profile = persistenceService.getSavedProfile(
+    const profile = await persistenceService.getSavedProfile(
       req.user!.id,
       getParamId(req),
     );
@@ -63,13 +63,13 @@ export function getSavedProfile(
   }
 }
 
-export function updateSavedProfile(
+export async function updateSavedProfile(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    const profile = persistenceService.updateSavedProfile(
+    const profile = await persistenceService.updateSavedProfile(
       req.user!.id,
       getParamId(req),
       req.body,
@@ -80,13 +80,13 @@ export function updateSavedProfile(
   }
 }
 
-export function deleteSavedProfile(
+export async function deleteSavedProfile(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    persistenceService.deleteSavedProfile(req.user!.id, getParamId(req));
+    await persistenceService.deleteSavedProfile(req.user!.id, getParamId(req));
     sendSuccess(res, { deleted: true });
   } catch (error) {
     next(error);
@@ -94,14 +94,14 @@ export function deleteSavedProfile(
 }
 
 // === SAVED REPORTS & PDF HISTORY ===
-export function listSavedReports(
+export async function listSavedReports(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
     const { page, perPage } = parsePagination(req);
-    const data = persistenceService.listSavedReports(
+    const data = await persistenceService.listSavedReports(
       req.user!.id,
       page,
       perPage,
@@ -112,26 +112,26 @@ export function listSavedReports(
   }
 }
 
-export function createSavedReport(
+export async function createSavedReport(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    const report = persistenceService.saveReport(req.user!.id, req.body);
+    const report = await persistenceService.saveReport(req.user!.id, req.body);
     sendSuccess(res, report, 201);
   } catch (error) {
     next(error);
   }
 }
 
-export function getSavedReport(
+export async function getSavedReport(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    const report = persistenceService.getSavedReport(
+    const report = await persistenceService.getSavedReport(
       req.user!.id,
       getParamId(req),
     );
@@ -141,13 +141,13 @@ export function getSavedReport(
   }
 }
 
-export function deleteSavedReport(
+export async function deleteSavedReport(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    persistenceService.deleteSavedReport(req.user!.id, getParamId(req));
+    await persistenceService.deleteSavedReport(req.user!.id, getParamId(req));
     sendSuccess(res, { deleted: true });
   } catch (error) {
     next(error);
@@ -176,14 +176,14 @@ export async function downloadSavedReportPdf(
   }
 }
 
-export function listPdfExports(
+export async function listPdfExports(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
     const { page, perPage } = parsePagination(req);
-    const items = persistenceService.listPdfExports(
+    const items = await persistenceService.listPdfExports(
       req.user!.id,
       page,
       perPage,
@@ -194,13 +194,13 @@ export function listPdfExports(
   }
 }
 
-export function deletePdfExport(
+export async function deletePdfExport(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    persistenceService.deletePdfExport(req.user!.id, getParamId(req));
+    await persistenceService.deletePdfExport(req.user!.id, getParamId(req));
     sendSuccess(res, { deleted: true });
   } catch (error) {
     next(error);
@@ -208,14 +208,14 @@ export function deletePdfExport(
 }
 
 // === SAVED COMPARISONS ===
-export function listSavedComparisons(
+export async function listSavedComparisons(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
     const { page, perPage } = parsePagination(req);
-    const data = persistenceService.listSavedComparisons(
+    const data = await persistenceService.listSavedComparisons(
       req.user!.id,
       page,
       perPage,
@@ -226,26 +226,26 @@ export function listSavedComparisons(
   }
 }
 
-export function createSavedComparison(
+export async function createSavedComparison(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    const comp = persistenceService.saveComparison(req.user!.id, req.body);
+    const comp = await persistenceService.saveComparison(req.user!.id, req.body);
     sendSuccess(res, comp, 201);
   } catch (error) {
     next(error);
   }
 }
 
-export function getSavedComparison(
+export async function getSavedComparison(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    const comp = persistenceService.getSavedComparison(
+    const comp = await persistenceService.getSavedComparison(
       req.user!.id,
       getParamId(req),
     );
@@ -255,13 +255,13 @@ export function getSavedComparison(
   }
 }
 
-export function deleteSavedComparison(
+export async function deleteSavedComparison(
   req: Request,
   res: Response,
   next: NextFunction,
-): void {
+): Promise<void> {
   try {
-    persistenceService.deleteSavedComparison(req.user!.id, getParamId(req));
+    await persistenceService.deleteSavedComparison(req.user!.id, getParamId(req));
     sendSuccess(res, { deleted: true });
   } catch (error) {
     next(error);

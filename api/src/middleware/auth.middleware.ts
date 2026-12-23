@@ -1,7 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
-import { db as defaultDb, type SqliteDatabase } from "../db/database.js";
+import type { SqliteDatabase } from "../db/database.js";
+import { createStore, defaultStore, type DbStore } from "../db/store.js";
 import { AppError } from "../utils/api-response.js";
 
 export interface AuthenticatedUser {
@@ -19,12 +20,20 @@ declare module "express-serve-static-core" {
 export const ACCESS_COOKIE_NAME = "ps_access_token";
 export const REFRESH_COOKIE_NAME = "ps_refresh_token";
 
-export function createRequireAuth(database: SqliteDatabase = defaultDb) {
-  return function requireAuth(
+function isDbStore(value: DbStore | SqliteDatabase): value is DbStore {
+  return typeof (value as DbStore).findUserById === "function";
+}
+
+export function createRequireAuth(
+  storeOrDb: DbStore | SqliteDatabase = defaultStore,
+) {
+  const store = isDbStore(storeOrDb) ? storeOrDb : createStore(storeOrDb);
+
+  return async function requireAuth(
     req: Request,
     _res: Response,
     next: NextFunction,
-  ): void {
+  ): Promise<void> {
     const cookieToken = req.cookies?.[ACCESS_COOKIE_NAME] as string | undefined;
     const authHeader = req.headers.authorization;
     const bearerToken =
@@ -70,30 +79,71 @@ export function createRequireAuth(database: SqliteDatabase = defaultDb) {
       return;
     }
 
-    const row = database
-      .prepare(
-        "SELECT id, email, name, account_status FROM users WHERE id = ?",
-      )
-      .get(decoded.sub) as
-      | { id: string; email: string; name: string; account_status: string }
-      | undefined;
+    try {
+      const row = await store.findUserById(decoded.sub);
+      if (!row || row.accountStatus !== "active") {
+        next(
+          new AppError(
+            401,
+            "AUTH_USER_NOT_FOUND",
+            "Authenticated account no longer exists or is inactive.",
+          ),
+        );
+        return;
+      }
 
-    if (!row || row.account_status !== "active") {
-      next(
-        new AppError(
-          401,
-          "AUTH_USER_NOT_FOUND",
-          "Authenticated account no longer exists or is inactive.",
-        ),
-      );
+      req.user = {
+        id: row.id,
+        email: row.email,
+        name: row.name,
+      };
+      next();
+    } catch (error) {
+      next(error);
+    }
+  };
+}
+
+export function createOptionalAuth(
+  storeOrDb: DbStore | SqliteDatabase = defaultStore,
+) {
+  const store = isDbStore(storeOrDb) ? storeOrDb : createStore(storeOrDb);
+
+  return async function optionalAuth(
+    req: Request,
+    _res: Response,
+    next: NextFunction,
+  ): Promise<void> {
+    const cookieToken = req.cookies?.[ACCESS_COOKIE_NAME] as string | undefined;
+    const authHeader = req.headers.authorization;
+    const bearerToken =
+      authHeader && authHeader.startsWith("Bearer ")
+        ? authHeader.slice(7).trim()
+        : undefined;
+
+    const token = cookieToken || bearerToken;
+    if (!token) {
+      next();
       return;
     }
 
-    req.user = {
-      id: row.id,
-      email: row.email,
-      name: row.name,
-    };
+    try {
+      const decoded = jwt.verify(token, env.jwtAccessSecret) as {
+        sub?: string;
+      };
+      if (decoded.sub) {
+        const row = await store.findUserById(decoded.sub);
+        if (row && row.accountStatus === "active") {
+          req.user = {
+            id: row.id,
+            email: row.email,
+            name: row.name,
+          };
+        }
+      }
+    } catch {
+      // Ignore invalid/expired optional auth tokens; treat as guest.
+    }
     next();
   };
 }

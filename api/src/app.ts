@@ -19,6 +19,7 @@ import {
   savedReportsRouter,
 } from "./routes/persistence.routes.js";
 import { reportRouter } from "./routes/report.routes.js";
+import { resumeRouter } from "./routes/resume.routes.js";
 import { userRouter } from "./routes/user.routes.js";
 
 export function createApp() {
@@ -76,6 +77,7 @@ export function createApp() {
   app.use("/api/linkedin", linkedinRouter);
   app.use("/api/analysis", analysisRouter);
   app.use("/api/report", reportRouter);
+  app.use("/api/resume", resumeRouter);
   app.use("/api/compare", compareRouter);
   app.use("/api/auth", authRouter);
   app.use("/api/users", userRouter);

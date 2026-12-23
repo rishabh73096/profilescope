@@ -25,6 +25,7 @@ export const env = {
   geminiApiKey: process.env.GEMINI_API_KEY?.trim() || "",
   geminiModel: process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash",
   aiApiTimeoutMs: parsePositiveInt(process.env.AI_API_TIMEOUT_MS, 25000),
+  mongodbUri: process.env.MONGODB_URI?.trim() || "",
   databasePath: process.env.DATABASE_PATH?.trim() || "./data/profilescope.db",
   jwtAccessSecret:
     process.env.JWT_ACCESS_SECRET?.trim() || "dev-access-secret-change-in-prod",

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowLeft, Loader2 } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowRight, Loader2, Sparkles } from "lucide-react";
 import { saveAnalysisInputToSession } from "@/lib/analysis/api";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
@@ -223,6 +223,34 @@ export function DashboardLayout({ username }: DashboardLayoutProps) {
           ) : null}
 
           <ProfileHeader profile={data.profile} />
+
+          <section className="flex flex-col gap-4 rounded-2xl border border-[var(--accent-text)]/35 bg-[var(--bg-surface)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent-text)]">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>AI Profile Audit</span>
+              </div>
+              <h2 className="text-base font-semibold text-[var(--text-primary)] sm:text-lg">
+                Get a 20+ Year Principal Engineer Review
+              </h2>
+              <p className="text-sm text-[var(--text-secondary)]">
+                Go beyond raw GitHub stats — uncover point-by-point profile gaps,
+                engineering weaknesses, and exact steps to fix them.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const profileId = `github-${data.profile.username.toLowerCase()}`;
+                saveAnalysisInputToSession(profileId, { github: data });
+                router.push(`/dashboard/analysis/${encodeURIComponent(profileId)}`);
+              }}
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--accent-mint)] px-5 text-sm font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90 cursor-pointer"
+            >
+              <span>Analyze Gaps &amp; Fixes</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </section>
 
           <OverviewSection metrics={metrics} distribution={distribution} />
 

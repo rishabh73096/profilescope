@@ -1,9 +1,14 @@
 import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
-import type Database from "better-sqlite3";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
-import { db as defaultDb, type SqliteDatabase } from "../db/database.js";
+import type { SqliteDatabase } from "../db/database.js";
+import {
+  createStore,
+  defaultStore,
+  type DbStore,
+  type UserRecord,
+} from "../db/store.js";
 import { AppError } from "../utils/api-response.js";
 import {
   changePasswordSchema,
@@ -27,30 +32,17 @@ export interface PublicUser {
   lastLoginAt: string | null;
 }
 
-interface UserRow {
-  id: string;
-  name: string;
-  email: string;
-  password_hash: string;
-  avatar_url: string | null;
-  email_verified_at: string | null;
-  account_status: string;
-  created_at: string;
-  updated_at: string;
-  last_login_at: string | null;
-}
-
-function toPublicUser(row: UserRow): PublicUser {
+function toPublicUser(row: UserRecord): PublicUser {
   return {
     id: row.id,
     name: row.name,
     email: row.email,
-    avatarUrl: row.avatar_url,
-    emailVerifiedAt: row.email_verified_at,
-    accountStatus: row.account_status,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
-    lastLoginAt: row.last_login_at,
+    avatarUrl: row.avatarUrl,
+    emailVerifiedAt: row.emailVerifiedAt,
+    accountStatus: row.accountStatus,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+    lastLoginAt: row.lastLoginAt,
   };
 }
 
@@ -58,19 +50,26 @@ function hashToken(raw: string): string {
   return crypto.createHash("sha256").update(raw).digest("hex");
 }
 
+function isDbStore(value: DbStore | SqliteDatabase): value is DbStore {
+  return typeof (value as DbStore).findUserByEmail === "function";
+}
+
 export class AuthService {
-  private readonly database: Database.Database;
+  private readonly store: DbStore;
   private readonly mailer: EmailService;
 
-  constructor(database: SqliteDatabase = defaultDb, mailer = defaultEmailService) {
-    this.database = database;
+  constructor(
+    storeOrDb: DbStore | SqliteDatabase = defaultStore,
+    mailer = defaultEmailService,
+  ) {
+    this.store = isDbStore(storeOrDb) ? storeOrDb : createStore(storeOrDb);
     this.mailer = mailer;
   }
 
-  private issueTokenPair(user: PublicUser): {
+  private async issueTokenPair(user: PublicUser): Promise<{
     accessToken: string;
     refreshToken: string;
-  } {
+  }> {
     const accessToken = jwt.sign(
       { sub: user.id, email: user.email },
       env.jwtAccessSecret,
@@ -89,12 +88,14 @@ export class AuthService {
       now.getTime() + env.refreshTokenTtlSeconds * 1000,
     ).toISOString();
 
-    this.database
-      .prepare(
-        `INSERT INTO refresh_tokens (id, user_id, token_hash, expires_at, created_at)
-         VALUES (?, ?, ?, ?, ?)`,
-      )
-      .run(tokenId, user.id, hashToken(refreshToken), expiresAt, now.toISOString());
+    await this.store.insertRefreshToken({
+      id: tokenId,
+      userId: user.id,
+      tokenHash: hashToken(refreshToken),
+      expiresAt,
+      revokedAt: null,
+      createdAt: now.toISOString(),
+    });
 
     return { accessToken, refreshToken };
   }
@@ -115,9 +116,7 @@ export class AuthService {
     }
 
     const { name, email, password } = parsed.data;
-    const existing = this.database
-      .prepare("SELECT id FROM users WHERE email = ?")
-      .get(email) as { id: string } | undefined;
+    const existing = await this.store.findUserByEmail(email);
 
     if (existing) {
       throw new AppError(
@@ -131,18 +130,23 @@ export class AuthService {
     const now = new Date().toISOString();
     const userId = crypto.randomUUID();
 
-    this.database
-      .prepare(
-        `INSERT INTO users (id, name, email, password_hash, account_status, created_at, updated_at, last_login_at)
-         VALUES (?, ?, ?, ?, 'active', ?, ?, ?)`,
-      )
-      .run(userId, name, email, passwordHash, now, now, now);
+    const newUser: UserRecord = {
+      id: userId,
+      name,
+      email,
+      passwordHash,
+      avatarUrl: null,
+      emailVerifiedAt: null,
+      accountStatus: "active",
+      createdAt: now,
+      updatedAt: now,
+      lastLoginAt: now,
+    };
 
-    const row = this.database
-      .prepare("SELECT * FROM users WHERE id = ?")
-      .get(userId) as UserRow;
-    const user = toPublicUser(row);
-    const tokens = this.issueTokenPair(user);
+    await this.store.insertUser(newUser);
+
+    const user = toPublicUser(newUser);
+    const tokens = await this.issueTokenPair(user);
 
     return { user, ...tokens };
   }
@@ -162,11 +166,9 @@ export class AuthService {
     }
 
     const { email, password } = parsed.data;
-    const row = this.database
-      .prepare("SELECT * FROM users WHERE email = ?")
-      .get(email) as UserRow | undefined;
+    const row = await this.store.findUserByEmail(email);
 
-    if (!row || row.account_status !== "active") {
+    if (!row || row.accountStatus !== "active") {
       throw new AppError(
         401,
         "AUTH_INVALID_CREDENTIALS",
@@ -174,7 +176,7 @@ export class AuthService {
       );
     }
 
-    const matches = await bcrypt.compare(password, row.password_hash);
+    const matches = await bcrypt.compare(password, row.passwordHash);
     if (!matches) {
       throw new AppError(
         401,
@@ -184,24 +186,24 @@ export class AuthService {
     }
 
     const now = new Date().toISOString();
-    this.database
-      .prepare("UPDATE users SET last_login_at = ?, updated_at = ? WHERE id = ?")
-      .run(now, now, row.id);
+    await this.store.updateUserLogin(row.id, now);
 
-    const updatedRow = this.database
-      .prepare("SELECT * FROM users WHERE id = ?")
-      .get(row.id) as UserRow;
+    const updatedRow = (await this.store.findUserById(row.id)) ?? {
+      ...row,
+      lastLoginAt: now,
+      updatedAt: now,
+    };
     const user = toPublicUser(updatedRow);
-    const tokens = this.issueTokenPair(user);
+    const tokens = await this.issueTokenPair(user);
 
     return { user, ...tokens };
   }
 
-  public refreshSession(refreshToken: string | undefined): {
+  public async refreshSession(refreshToken: string | undefined): Promise<{
     user: PublicUser;
     accessToken: string;
     refreshToken: string;
-  } {
+  }> {
     if (!refreshToken) {
       throw new AppError(
         401,
@@ -225,24 +227,13 @@ export class AuthService {
     }
 
     const tokenHash = hashToken(refreshToken);
-    const tokenRow = this.database
-      .prepare(
-        "SELECT id, user_id, expires_at, revoked_at FROM refresh_tokens WHERE token_hash = ?",
-      )
-      .get(tokenHash) as
-      | {
-          id: string;
-          user_id: string;
-          expires_at: string;
-          revoked_at: string | null;
-        }
-      | undefined;
+    const tokenRow = await this.store.findRefreshTokenByHash(tokenHash);
 
     if (
       !tokenRow ||
-      tokenRow.revoked_at !== null ||
-      new Date(tokenRow.expires_at).getTime() <= Date.now() ||
-      tokenRow.user_id !== decoded.sub
+      tokenRow.revokedAt !== null ||
+      new Date(tokenRow.expiresAt).getTime() <= Date.now() ||
+      tokenRow.userId !== decoded.sub
     ) {
       throw new AppError(
         401,
@@ -251,37 +242,35 @@ export class AuthService {
       );
     }
 
-    const userRow = this.database
-      .prepare("SELECT * FROM users WHERE id = ?")
-      .get(tokenRow.user_id) as UserRow | undefined;
+    const userRow = await this.store.findUserById(tokenRow.userId);
 
-    if (!userRow || userRow.account_status !== "active") {
+    if (!userRow || userRow.accountStatus !== "active") {
       throw new AppError(401, "AUTH_USER_NOT_FOUND", "User account unavailable.");
     }
 
-    // Rotate refresh token
-    this.database
-      .prepare("UPDATE refresh_tokens SET revoked_at = ? WHERE id = ?")
-      .run(new Date().toISOString(), tokenRow.id);
+    await this.store.revokeRefreshTokenById(
+      tokenRow.id,
+      new Date().toISOString(),
+    );
 
     const user = toPublicUser(userRow);
-    const tokens = this.issueTokenPair(user);
+    const tokens = await this.issueTokenPair(user);
     return { user, ...tokens };
   }
 
-  public logout(refreshToken: string | undefined): void {
+  public async logout(refreshToken: string | undefined): Promise<void> {
     if (!refreshToken) return;
-    this.database
-      .prepare("UPDATE refresh_tokens SET revoked_at = ? WHERE token_hash = ?")
-      .run(new Date().toISOString(), hashToken(refreshToken));
+    await this.store.revokeRefreshTokenByHash(
+      hashToken(refreshToken),
+      new Date().toISOString(),
+    );
   }
 
-  public logoutAll(userId: string): void {
-    this.database
-      .prepare(
-        "UPDATE refresh_tokens SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL",
-      )
-      .run(new Date().toISOString(), userId);
+  public async logoutAll(userId: string): Promise<void> {
+    await this.store.revokeAllUserRefreshTokens(
+      userId,
+      new Date().toISOString(),
+    );
   }
 
   public async requestPasswordReset(rawBody: unknown): Promise<{
@@ -298,13 +287,9 @@ export class AuthService {
       );
     }
 
-    const row = this.database
-      .prepare("SELECT id, email, account_status FROM users WHERE email = ?")
-      .get(parsed.data.email) as
-      | { id: string; email: string; account_status: string }
-      | undefined;
+    const row = await this.store.findUserByEmail(parsed.data.email);
 
-    if (!row || row.account_status !== "active") {
+    if (!row || row.accountStatus !== "active") {
       return {
         emailConfigured: this.mailer.isConfigured(),
         message:
@@ -316,18 +301,14 @@ export class AuthService {
     const now = new Date();
     const expiresAt = new Date(now.getTime() + 30 * 60 * 1000).toISOString();
 
-    this.database
-      .prepare(
-        `INSERT INTO password_reset_tokens (id, user_id, token_hash, expires_at, created_at)
-         VALUES (?, ?, ?, ?, ?)`,
-      )
-      .run(
-        crypto.randomUUID(),
-        row.id,
-        hashToken(rawToken),
-        expiresAt,
-        now.toISOString(),
-      );
+    await this.store.insertPasswordResetToken({
+      id: crypto.randomUUID(),
+      userId: row.id,
+      tokenHash: hashToken(rawToken),
+      expiresAt,
+      usedAt: null,
+      createdAt: now.toISOString(),
+    });
 
     const resetUrl = `${env.corsOrigin}/reset-password?token=${rawToken}`;
     const mailResult = await this.mailer.sendPasswordResetEmail(
@@ -361,23 +342,12 @@ export class AuthService {
     }
 
     const tokenHash = hashToken(parsed.data.token);
-    const tokenRow = this.database
-      .prepare(
-        "SELECT id, user_id, expires_at, used_at FROM password_reset_tokens WHERE token_hash = ?",
-      )
-      .get(tokenHash) as
-      | {
-          id: string;
-          user_id: string;
-          expires_at: string;
-          used_at: string | null;
-        }
-      | undefined;
+    const tokenRow = await this.store.findPasswordResetTokenByHash(tokenHash);
 
     if (
       !tokenRow ||
-      tokenRow.used_at !== null ||
-      new Date(tokenRow.expires_at).getTime() <= Date.now()
+      tokenRow.usedAt !== null ||
+      new Date(tokenRow.expiresAt).getTime() <= Date.now()
     ) {
       throw new AppError(
         400,
@@ -389,35 +359,27 @@ export class AuthService {
     const newHash = await bcrypt.hash(parsed.data.password, 10);
     const now = new Date().toISOString();
 
-    const applyReset = this.database.transaction(() => {
-      this.database
-        .prepare("UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?")
-        .run(newHash, now, tokenRow.user_id);
-      this.database
-        .prepare("UPDATE password_reset_tokens SET used_at = ? WHERE id = ?")
-        .run(now, tokenRow.id);
-      this.database
-        .prepare(
-          "UPDATE refresh_tokens SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL",
-        )
-        .run(now, tokenRow.user_id);
-    });
-
-    applyReset();
+    await this.store.applyPasswordReset(
+      tokenRow.userId,
+      tokenRow.id,
+      newHash,
+      now,
+    );
   }
 
-  public getUserById(userId: string): PublicUser {
-    const row = this.database
-      .prepare("SELECT * FROM users WHERE id = ?")
-      .get(userId) as UserRow | undefined;
+  public async getUserById(userId: string): Promise<PublicUser> {
+    const row = await this.store.findUserById(userId);
 
-    if (!row || row.account_status !== "active") {
+    if (!row || row.accountStatus !== "active") {
       throw new AppError(404, "USER_NOT_FOUND", "User account not found.");
     }
     return toPublicUser(row);
   }
 
-  public updateProfile(userId: string, rawBody: unknown): PublicUser {
+  public async updateProfile(
+    userId: string,
+    rawBody: unknown,
+  ): Promise<PublicUser> {
     const parsed = updateUserProfileSchema.safeParse(rawBody);
     if (!parsed.success) {
       throw new AppError(
@@ -428,11 +390,12 @@ export class AuthService {
     }
 
     const now = new Date().toISOString();
-    this.database
-      .prepare(
-        "UPDATE users SET name = ?, avatar_url = ?, updated_at = ? WHERE id = ?",
-      )
-      .run(parsed.data.name, parsed.data.avatarUrl ?? null, now, userId);
+    await this.store.updateUserProfile(
+      userId,
+      parsed.data.name,
+      parsed.data.avatarUrl ?? null,
+      now,
+    );
 
     return this.getUserById(userId);
   }
@@ -447,16 +410,14 @@ export class AuthService {
       );
     }
 
-    const row = this.database
-      .prepare("SELECT * FROM users WHERE id = ?")
-      .get(userId) as UserRow | undefined;
+    const row = await this.store.findUserById(userId);
     if (!row) {
       throw new AppError(404, "USER_NOT_FOUND", "User account not found.");
     }
 
     const matches = await bcrypt.compare(
       parsed.data.currentPassword,
-      row.password_hash,
+      row.passwordHash,
     );
     if (!matches) {
       throw new AppError(
@@ -468,21 +429,14 @@ export class AuthService {
 
     const newHash = await bcrypt.hash(parsed.data.newPassword, 10);
     const now = new Date().toISOString();
-    this.database
-      .prepare("UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?")
-      .run(newHash, now, userId);
+    await this.store.updateUserPassword(userId, newHash, now);
   }
 
-  public deleteAccount(userId: string): void {
-    const removeAll = this.database.transaction(() => {
-      const result = this.database
-        .prepare("DELETE FROM users WHERE id = ?")
-        .run(userId);
-      if (result.changes === 0) {
-        throw new AppError(404, "USER_NOT_FOUND", "User account not found.");
-      }
-    });
-    removeAll();
+  public async deleteAccount(userId: string): Promise<void> {
+    const deleted = await this.store.deleteUserCascade(userId);
+    if (!deleted) {
+      throw new AppError(404, "USER_NOT_FOUND", "User account not found.");
+    }
   }
 }
 
