@@ -1,3 +1,4 @@
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
@@ -8,9 +9,17 @@ import {
 } from "./middleware/error.middleware.js";
 import { rateLimitMiddleware } from "./middleware/rate-limit.middleware.js";
 import { analysisRouter } from "./routes/analysis.routes.js";
+import { authRouter } from "./routes/auth.routes.js";
+import { compareRouter } from "./routes/compare.routes.js";
 import { githubRouter } from "./routes/github.routes.js";
 import { linkedinRouter } from "./routes/linkedin.routes.js";
+import {
+  savedComparisonsRouter,
+  savedProfilesRouter,
+  savedReportsRouter,
+} from "./routes/persistence.routes.js";
 import { reportRouter } from "./routes/report.routes.js";
+import { userRouter } from "./routes/user.routes.js";
 
 export function createApp() {
   const app = express();
@@ -19,10 +28,12 @@ export function createApp() {
   app.use(
     cors({
       origin: env.corsOrigin,
-      methods: ["GET", "POST"],
+      credentials: true,
+      methods: ["GET", "POST", "PATCH", "DELETE"],
     }),
   );
-  app.use(express.json({ limit: "1mb" }));
+  app.use(cookieParser());
+  app.use(express.json({ limit: "2mb" }));
   app.use(rateLimitMiddleware);
 
   app.get("/health", (_req, res) => {
@@ -39,6 +50,12 @@ export function createApp() {
   app.use("/api/linkedin", linkedinRouter);
   app.use("/api/analysis", analysisRouter);
   app.use("/api/report", reportRouter);
+  app.use("/api/compare", compareRouter);
+  app.use("/api/auth", authRouter);
+  app.use("/api/users", userRouter);
+  app.use("/api/saved-profiles", savedProfilesRouter);
+  app.use("/api/reports", savedReportsRouter);
+  app.use("/api/comparisons", savedComparisonsRouter);
 
   app.use(notFoundMiddleware);
   app.use(errorMiddleware);

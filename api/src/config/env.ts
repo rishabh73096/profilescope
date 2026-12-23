@@ -25,4 +25,19 @@ export const env = {
   geminiApiKey: process.env.GEMINI_API_KEY?.trim() || "",
   geminiModel: process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash",
   aiApiTimeoutMs: parsePositiveInt(process.env.AI_API_TIMEOUT_MS, 25000),
+  databasePath: process.env.DATABASE_PATH?.trim() || "./data/profilescope.db",
+  jwtAccessSecret:
+    process.env.JWT_ACCESS_SECRET?.trim() || "dev-access-secret-change-in-prod",
+  jwtRefreshSecret:
+    process.env.JWT_REFRESH_SECRET?.trim() || "dev-refresh-secret-change-in-prod",
+  accessTokenTtlSeconds: parsePositiveInt(process.env.ACCESS_TOKEN_TTL_SECONDS, 900),
+  refreshTokenTtlSeconds: parsePositiveInt(
+    process.env.REFRESH_TOKEN_TTL_SECONDS,
+    604800,
+  ),
+  smtpHost: process.env.SMTP_HOST?.trim() || "",
+  smtpPort: parsePositiveInt(process.env.SMTP_PORT, 587),
+  smtpUser: process.env.SMTP_USER?.trim() || "",
+  smtpPass: process.env.SMTP_PASS?.trim() || "",
+  smtpFrom: process.env.SMTP_FROM?.trim() || "",
 };

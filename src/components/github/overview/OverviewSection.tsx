@@ -33,10 +33,10 @@ export function OverviewSection({
   return (
     <section id="section-overview" className="scroll-mt-20 space-y-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold text-[#F8FAFC]">
+        <h2 className="text-lg font-semibold text-[var(--text-primary)]">
           Overview Analytics
         </h2>
-        <span className="font-mono text-xs text-slate-400">
+        <span className="font-mono text-xs text-[var(--text-secondary)]">
           Calculated from {metrics.analyzedReposCount} analyzed repositories
         </span>
       </div>
@@ -46,7 +46,7 @@ export function OverviewSection({
         <StatCard
           label="Public Repositories"
           value={metrics.publicRepos}
-          icon={<BookOpen className="h-4 w-4 text-[#3B82F6]" />}
+          icon={<BookOpen className="h-4 w-4 text-[var(--accent-text)]" />}
         />
         <StatCard
           label="Total Stars Received"
@@ -58,48 +58,48 @@ export function OverviewSection({
           label="Total Forks Received"
           value={metrics.totalForks}
           sublabel="Across analyzed repos"
-          icon={<GitFork className="h-4 w-4 text-[#8B5CF6]" />}
+          icon={<GitFork className="h-4 w-4 text-[var(--accent-text)]" />}
         />
         <StatCard
           label="Followers"
           value={metrics.followers}
-          icon={<Users className="h-4 w-4 text-[#3B82F6]" />}
+          icon={<Users className="h-4 w-4 text-[var(--accent-text)]" />}
         />
         <StatCard
           label="Following"
           value={metrics.following}
-          icon={<Users className="h-4 w-4 text-slate-400" />}
+          icon={<Users className="h-4 w-4 text-[var(--text-secondary)]" />}
         />
         <StatCard
           label="Original Repositories"
           value={metrics.originalRepos}
-          icon={<GitBranch className="h-4 w-4 text-[#3B82F6]" />}
+          icon={<GitBranch className="h-4 w-4 text-[var(--accent-text)]" />}
         />
         <StatCard
           label="Forked Repositories"
           value={metrics.forkedRepos}
-          icon={<GitFork className="h-4 w-4 text-[#8B5CF6]" />}
+          icon={<GitFork className="h-4 w-4 text-[var(--accent-text)]" />}
         />
         <StatCard
           label="Archived Repositories"
           value={metrics.archivedRepos}
-          icon={<Archive className="h-4 w-4 text-slate-400" />}
+          icon={<Archive className="h-4 w-4 text-[var(--text-secondary)]" />}
         />
       </div>
 
       {/* Repository Distribution Visualization */}
-      <div className="rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-semibold text-[#F8FAFC]">
+            <h3 className="text-sm font-semibold text-[var(--text-primary)]">
               Repository Distribution
             </h3>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
               Breakdown of active original, forked, and archived repositories
             </p>
           </div>
           {metrics.publicRepos > metrics.analyzedReposCount ? (
-            <span className="font-mono text-[11px] text-slate-400">
+            <span className="font-mono text-[11px] text-[var(--text-secondary)]">
               Showing latest {metrics.analyzedReposCount} of{" "}
               {metrics.publicRepos} public repos
             </span>

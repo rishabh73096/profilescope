@@ -19,12 +19,12 @@ async function GitHubPreviewLoader({
 
 export default function GitHubPreviewPage({ params }: GitHubPreviewPageProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#080B12]">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
       <Navbar />
       <main className="flex-1">
         <Suspense
           fallback={
-            <div className="mx-auto max-w-5xl px-4 py-24 text-center text-sm text-slate-400">
+            <div className="mx-auto max-w-5xl px-4 py-24 text-center text-sm text-[var(--text-secondary)]">
               Loading GitHub profile preview...
             </div>
           }

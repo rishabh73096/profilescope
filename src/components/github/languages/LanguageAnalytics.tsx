@@ -22,31 +22,31 @@ export function LanguageAnalytics({
   return (
     <section id="section-languages" className="scroll-mt-20 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold text-[#F8FAFC]">
+        <h2 className="text-lg font-semibold text-[var(--text-primary)]">
           Language Analytics
         </h2>
-        <span className="font-mono text-xs text-slate-400">
+        <span className="font-mono text-xs text-[var(--text-secondary)]">
           Total measured: {totalBytes.toLocaleString()} bytes
         </span>
       </div>
 
       {stats.length === 0 ? (
-        <div className="rounded-2xl border border-white/[0.08] bg-[#111827]/60 p-8 text-center text-sm text-slate-400">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-secondary)]">
           No valid programming language byte counts were returned for the
           analyzed repositories.
         </div>
       ) : (
         <>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
-              <h3 className="mb-3 text-sm font-semibold text-[#F8FAFC]">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+              <h3 className="mb-3 text-sm font-semibold text-[var(--text-primary)]">
                 Language Distribution
               </h3>
               <LanguageDonutChart data={stats} />
             </div>
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
-              <h3 className="mb-3 text-sm font-semibold text-[#F8FAFC]">
+            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+              <h3 className="mb-3 text-sm font-semibold text-[var(--text-primary)]">
                 Top Languages by Byte Volume
               </h3>
               <RepositoryBarChart
@@ -59,10 +59,10 @@ export function LanguageAnalytics({
           </div>
 
           {/* Language Breakdown Table */}
-          <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#111827]/65">
+          <div className="overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-white/[0.06] text-slate-400">
+                <tr className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
                   <th className="px-4 py-3 font-medium">Language</th>
                   <th className="px-4 py-3 text-right font-medium">
                     Byte Count
@@ -73,10 +73,10 @@ export function LanguageAnalytics({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06]">
+              <tbody className="divide-y divide-[var(--border-subtle)]">
                 {stats.map((lang) => (
                   <tr key={lang.name}>
-                    <td className="px-4 py-3 font-medium text-[#F8FAFC]">
+                    <td className="px-4 py-3 font-medium text-[var(--text-primary)]">
                       <span className="inline-flex items-center gap-2">
                         <span
                           className="h-2.5 w-2.5 rounded-full"
@@ -85,13 +85,13 @@ export function LanguageAnalytics({
                         {lang.name}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right font-mono text-slate-300">
+                    <td className="px-4 py-3 text-right font-mono text-[var(--text-secondary)]">
                       {lang.bytes.toLocaleString()} B
                     </td>
-                    <td className="px-4 py-3 text-right font-mono text-slate-200">
+                    <td className="px-4 py-3 text-right font-mono text-[var(--text-primary)]">
                       {lang.percentage.toFixed(1)}%
                     </td>
-                    <td className="px-4 py-3 text-right font-mono text-slate-400">
+                    <td className="px-4 py-3 text-right font-mono text-[var(--text-secondary)]">
                       {lang.repoCount}
                     </td>
                   </tr>
@@ -100,7 +100,7 @@ export function LanguageAnalytics({
             </table>
           </div>
 
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--text-muted)]">
             Language percentages reflect byte volume across analyzed
             repositories (`languageBytes / totalLanguageBytes × 100`) and do
             not represent developer skill proficiency.

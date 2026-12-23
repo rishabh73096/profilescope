@@ -22,19 +22,21 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "rounded-xl border border-white/[0.08] bg-[#111827]/70 p-4 sm:p-5",
+        "rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5",
         className,
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-slate-400">{label}</span>
-        {icon ? <span className="text-slate-400">{icon}</span> : null}
+        <span className="text-xs font-medium text-[var(--text-secondary)]">
+          {label}
+        </span>
+        {icon ? <span className="text-[var(--text-muted)]">{icon}</span> : null}
       </div>
-      <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+      <p className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums text-[var(--text-primary)]">
         {formattedValue}
       </p>
       {sublabel ? (
-        <p className="mt-1 text-[11px] text-slate-500">{sublabel}</p>
+        <p className="mt-1 text-[11px] text-[var(--text-muted)]">{sublabel}</p>
       ) : null}
     </div>
   );

@@ -13,7 +13,7 @@ interface ProfileHeaderProps {
 
 export function ProfileHeader({ profile }: ProfileHeaderProps) {
   return (
-    <section className="rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
+    <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -22,36 +22,36 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
             alt={`${profile.name || profile.username} avatar`}
             width={80}
             height={80}
-            className="h-20 w-20 shrink-0 rounded-2xl border border-white/[0.12] bg-[#080B12] object-cover"
+            className="h-20 w-20 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] object-cover"
           />
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-2.5">
-              <h2 className="text-xl font-semibold text-[#F8FAFC] sm:text-2xl">
+              <h2 className="text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
                 {profile.name || profile.username}
               </h2>
-              <span className="font-mono text-sm text-slate-400">
+              <span className="font-mono text-sm text-[var(--text-secondary)]">
                 @{profile.username}
               </span>
             </div>
 
             {profile.bio ? (
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
                 {profile.bio}
               </p>
             ) : (
-              <p className="mt-2 text-sm italic text-slate-500">
+              <p className="mt-2 text-sm italic text-[var(--text-muted)]">
                 No public bio provided.
               </p>
             )}
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-secondary)]">
               <span className="inline-flex items-center gap-1.5">
-                <Building2 className="h-3.5 w-3.5 text-slate-500" />
+                <Building2 className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                 {profile.company ?? "No company listed"}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-slate-500" />
+                <MapPin className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                 {profile.location ?? "No location listed"}
               </span>
               {profile.website ? (
@@ -63,19 +63,19 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-blue-300 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[var(--accent-text)] hover:underline"
                 >
                   <Globe className="h-3.5 w-3.5" />
                   <span>{profile.website}</span>
                 </a>
               ) : null}
               <span className="inline-flex items-center gap-1.5">
-                <Users className="h-3.5 w-3.5 text-slate-500" />
-                <strong className="font-mono text-slate-200">
+                <Users className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                <strong className="font-mono text-[var(--text-primary)]">
                   {profile.followers.toLocaleString()}
                 </strong>{" "}
                 followers ·{" "}
-                <strong className="font-mono text-slate-200">
+                <strong className="font-mono text-[var(--text-primary)]">
                   {profile.following.toLocaleString()}
                 </strong>{" "}
                 following
@@ -88,7 +88,7 @@ export function ProfileHeader({ profile }: ProfileHeaderProps) {
           href={profile.profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-white/[0.1] bg-[#080B12] px-3 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-white/[0.2] hover:text-white"
+          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-subtle)] hover:text-[var(--text-primary)]"
         >
           <span>Open on GitHub</span>
           <ExternalLink className="h-3.5 w-3.5" />

@@ -1,0 +1,121 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { AuthApiError, requestPasswordReset } from "@/lib/auth/api";
+
+export default function ForgotPasswordPage() {
+  const [email, setEmail] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{
+    emailConfigured: boolean;
+    message: string;
+  } | null>(null);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setNotice(null);
+    setIsLoading(true);
+    try {
+      const res = await requestPasswordReset(email);
+      setNotice(res);
+    } catch (err) {
+      setError(
+        err instanceof AuthApiError
+          ? err.message
+          : "Unable to process password reset request.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
+      <Navbar />
+      <main className="flex-1">
+        <div className="mx-auto max-w-md px-4 py-16 sm:px-6">
+          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
+            <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
+              Reset your password
+            </h1>
+            <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
+              Enter your account email to request a password reset link.
+            </p>
+
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+              <div>
+                <label
+                  htmlFor="forgot-email"
+                  className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
+                >
+                  Email Address
+                </label>
+                <input
+                  id="forgot-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
+                />
+              </div>
+
+              {error ? (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2.5 text-xs text-red-200"
+                >
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+                  <span>{error}</span>
+                </div>
+              ) : null}
+
+              {notice ? (
+                <div
+                  role="status"
+                  className="flex items-start gap-2 rounded-lg border border-[var(--accent-text)] bg-[var(--accent-mint)] px-3 py-2.5 text-xs text-blue-200"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]" />
+                  <span>{notice.message}</span>
+                </div>
+              ) : null}
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-mint)] text-sm font-semibold text-[var(--accent-ink)] hover:opacity-90 disabled:opacity-50 cursor-pointer"
+              >
+                {isLoading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Submitting...</span>
+                  </>
+                ) : (
+                  <span>Send Reset Instructions</span>
+                )}
+              </button>
+            </form>
+
+            <p className="mt-6 text-center text-xs text-[var(--text-secondary)]">
+              Remembered your password?{" "}
+              <Link
+                href="/login"
+                className="font-medium text-[var(--accent-text)] hover:underline"
+              >
+                Back to sign in
+              </Link>
+            </p>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}

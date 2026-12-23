@@ -1,0 +1,19 @@
+# ProfileScope
+
+> AI-powered professional profile intelligence platform for GitHub developer analytics, authorized LinkedIn profile import, evidence-based technical skill assessment, unified reporting, PDF export, and profile comparison.
+
+## Public Pages
+- Home: /
+- Features: /features
+- How It Works: /how-it-works
+- About: /about
+- Contact: /contact
+- Blog & Resources: /blog
+- Privacy Policy: /privacy-policy
+- Terms of Service: /terms
+
+## Data Sources & Limitations
+- GitHub analysis uses publicly accessible GitHub REST API data (profile metadata, repositories, language byte counts, recent public events).
+- LinkedIn analysis uses user-provided LinkedIn PDF exports, manual profile entry, or official LinkedIn OpenID Connect OAuth where configured. Automated LinkedIn scraping is never used.
+- AI skill assessments are evidence-backed interpretations and do not represent independently verified employment credentials or guaranteed hiring outcomes.
+- Missing data is explicitly reported as unavailable and never fabricated.

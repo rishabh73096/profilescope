@@ -12,7 +12,7 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
   className,
 }: SectionHeadingProps) {
   return (
@@ -24,15 +24,15 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <p className="mb-3 font-mono text-xs font-medium tracking-[0.18em] text-[#3B82F6] uppercase">
+        <p className="mb-2 font-mono text-xs font-medium tracking-[0.14em] text-[var(--accent-text)] uppercase">
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
+      <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
+        <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
           {description}
         </p>
       ) : null}

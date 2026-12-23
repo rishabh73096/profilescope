@@ -64,10 +64,10 @@ export function LinkedInProfileView({
       {/* Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-3 py-1 font-mono text-xs text-blue-300">
+          <span className="rounded-full border border-[var(--accent-text)] bg-[var(--accent-mint)] px-3 py-1 font-mono text-xs text-[var(--accent-text)]">
             Source: {SOURCE_LABELS[meta.source]}
           </span>
-          <span className="font-mono text-xs text-slate-500">
+          <span className="font-mono text-xs text-[var(--text-muted)]">
             Imported {new Date(meta.importedAt).toLocaleString()}
           </span>
         </div>
@@ -76,7 +76,7 @@ export function LinkedInProfileView({
           <button
             type="button"
             onClick={handleAnalyzeWithAi}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#3B82F6] px-3.5 py-1.5 text-xs font-medium text-white shadow-sm shadow-[#3B82F6]/20 hover:bg-[#2563EB] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-mint)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-ink)] hover:opacity-90 cursor-pointer"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>Generate AI Analysis</span>
@@ -84,14 +84,14 @@ export function LinkedInProfileView({
           <button
             type="button"
             onClick={handleViewReport}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-white/[0.2] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-subtle)] cursor-pointer"
           >
             <span>Unified Report</span>
           </button>
           <button
             type="button"
             onClick={onEdit}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#111827] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-white/[0.2] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-subtle)] cursor-pointer"
           >
             <Edit3 className="h-3.5 w-3.5" />
             <span>Edit Data</span>
@@ -99,7 +99,7 @@ export function LinkedInProfileView({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#080B12] px-3 py-1.5 text-xs font-medium text-slate-400 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>New Import</span>
@@ -108,23 +108,23 @@ export function LinkedInProfileView({
       </div>
 
       {/* Level 1: Basic Profile */}
-      <section className="rounded-2xl border border-white/[0.08] bg-[#111827]/75 p-6 sm:p-8">
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/[0.1] bg-[#080B12]">
-              <LinkedInIcon className="h-7 w-7 text-[#3B82F6]" />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+              <LinkedInIcon className="h-7 w-7 text-[var(--accent-text)]" />
             </div>
             <div>
-              <h2 className="text-xl font-semibold text-[#F8FAFC] sm:text-2xl">
+              <h2 className="text-xl font-semibold text-[var(--text-primary)] sm:text-2xl">
                 {basic.fullName ?? "Not available"}
               </h2>
-              <p className="mt-1 text-sm text-slate-300">
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
                 {basic.headline ?? "Headline not available"}
               </p>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-400">
+              <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[var(--text-secondary)]">
                 <span className="inline-flex items-center gap-1.5">
-                  <Building2 className="h-3.5 w-3.5 text-slate-500" />
+                  <Building2 className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                   {basic.currentPosition && basic.currentCompany
                     ? `${basic.currentPosition} at ${basic.currentCompany}`
                     : (basic.currentCompany ??
@@ -132,13 +132,13 @@ export function LinkedInProfileView({
                       "Current role not available")}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-slate-500" />
+                  <MapPin className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                   {basic.location ?? "Location not available"}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Briefcase className="h-3.5 w-3.5 text-slate-500" />
+                  <Briefcase className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                   Experience:{" "}
-                  <strong className="font-mono text-slate-200">
+                  <strong className="font-mono text-[var(--text-primary)]">
                     {totalExperience ?? "Not available"}
                   </strong>
                 </span>
@@ -151,52 +151,52 @@ export function LinkedInProfileView({
               href={basic.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-white/[0.1] bg-[#080B12] px-3 py-2 text-xs font-medium text-slate-200 hover:border-white/[0.2]"
+              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-subtle)]"
             >
               <span>LinkedIn URL</span>
-              <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+              <ExternalLink className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
             </a>
           ) : null}
         </div>
 
-        <div className="mt-6 border-t border-white/[0.06] pt-5">
-          <h3 className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
+        <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
+          <h3 className="text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
             About / Summary
           </h3>
-          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-300">
+          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[var(--text-secondary)]">
             {basic.about ?? "Not available"}
           </p>
         </div>
       </section>
 
       {/* Level 2: Experience */}
-      <section className="rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
-        <h3 className="flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
-          <Briefcase className="h-4 w-4 text-[#3B82F6]" />
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]">
+          <Briefcase className="h-4 w-4 text-[var(--accent-text)]" />
           <span>Professional Experience</span>
         </h3>
 
         {experience.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-400">Not available</p>
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">Not available</p>
         ) : (
-          <div className="mt-4 divide-y divide-white/[0.06]">
+          <div className="mt-4 divide-y divide-[var(--border-subtle)]">
             {experience.map((exp, idx) => (
               <div key={idx} className="py-4 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="text-sm font-semibold text-[#F8FAFC]">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">
                     {exp.jobTitle ?? "Role not available"}
                   </p>
-                  <span className="font-mono text-xs text-slate-400">
+                  <span className="font-mono text-xs text-[var(--text-secondary)]">
                     {exp.startDate ?? "Unknown"} —{" "}
                     {exp.isCurrent ? "Present" : (exp.endDate ?? "Unknown")}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-slate-300">
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                   {exp.companyName ?? "Company not available"}
                   {exp.location ? ` · ${exp.location}` : ""}
                 </p>
                 {exp.description ? (
-                  <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-slate-400">
+                  <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-[var(--text-secondary)]">
                     {exp.description}
                   </p>
                 ) : null}
@@ -208,29 +208,29 @@ export function LinkedInProfileView({
 
       {/* Level 3 & 4: Education, Skills & Certifications */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
-          <h3 className="flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
-            <GraduationCap className="h-4 w-4 text-[#8B5CF6]" />
+        <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+          <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]">
+            <GraduationCap className="h-4 w-4 text-[var(--accent-text)]" />
             <span>Education</span>
           </h3>
           {education.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-400">Not available</p>
+            <p className="mt-3 text-sm text-[var(--text-secondary)]">Not available</p>
           ) : (
             <ul className="mt-4 space-y-3">
               {education.map((edu, idx) => (
                 <li
                   key={idx}
-                  className="rounded-xl border border-white/[0.06] bg-[#080B12]/60 p-4"
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
                 >
-                  <p className="text-sm font-medium text-[#F8FAFC]">
+                  <p className="text-sm font-medium text-[var(--text-primary)]">
                     {edu.institutionName ?? "Institution not available"}
                   </p>
-                  <p className="mt-0.5 text-xs text-slate-400">
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                     {[edu.degree, edu.fieldOfStudy].filter(Boolean).join(", ") ||
                       "Degree details not available"}
                   </p>
                   {edu.startYear || edu.endYear ? (
-                    <p className="mt-1 font-mono text-[11px] text-slate-500">
+                    <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
                       {edu.startYear ?? "?"} – {edu.endYear ?? "Present"}
                     </p>
                   ) : null}
@@ -240,17 +240,17 @@ export function LinkedInProfileView({
           )}
         </section>
 
-        <section className="space-y-6 rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
+        <section className="space-y-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
           <div>
-            <h3 className="text-base font-semibold text-[#F8FAFC]">Skills</h3>
+            <h3 className="text-base font-semibold text-[var(--text-primary)]">Skills</h3>
             {skills.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-400">Not available</p>
+              <p className="mt-2 text-sm text-[var(--text-secondary)]">Not available</p>
             ) : (
               <div className="mt-3 flex flex-wrap gap-2">
                 {skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-lg border border-white/[0.08] bg-[#080B12] px-2.5 py-1 text-xs text-slate-200"
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs text-[var(--text-primary)]"
                   >
                     {skill}
                   </span>
@@ -259,17 +259,17 @@ export function LinkedInProfileView({
             )}
           </div>
 
-          <div className="border-t border-white/[0.06] pt-5">
-            <h3 className="flex items-center gap-2 text-base font-semibold text-[#F8FAFC]">
-              <Award className="h-4 w-4 text-[#3B82F6]" />
+          <div className="border-t border-[var(--border-subtle)] pt-5">
+            <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]">
+              <Award className="h-4 w-4 text-[var(--accent-text)]" />
               <span>Certifications</span>
             </h3>
             {certifications.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-400">Not available</p>
+              <p className="mt-2 text-sm text-[var(--text-secondary)]">Not available</p>
             ) : (
               <ul className="mt-3 space-y-2">
                 {certifications.map((cert, idx) => (
-                  <li key={idx} className="text-xs text-slate-300">
+                  <li key={idx} className="text-xs text-[var(--text-secondary)]">
                     <span className="font-medium text-white">
                       {cert.name ?? "Unnamed certification"}
                     </span>
@@ -286,30 +286,30 @@ export function LinkedInProfileView({
       </div>
 
       {/* Level 5: Additional Information */}
-      <section className="rounded-2xl border border-white/[0.08] bg-[#111827]/60 p-6">
-        <h3 className="text-sm font-semibold text-[#F8FAFC]">
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <h3 className="text-sm font-semibold text-[var(--text-primary)]">
           Additional Information
         </h3>
         <div className="mt-4 grid grid-cols-1 gap-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <span className="text-slate-500">Languages:</span>
-            <p className="mt-1 text-slate-300">
+            <span className="text-[var(--text-muted)]">Languages:</span>
+            <p className="mt-1 text-[var(--text-secondary)]">
               {additional.languages.length > 0
                 ? additional.languages.join(", ")
                 : "Not available"}
             </p>
           </div>
           <div>
-            <span className="text-slate-500">Projects:</span>
-            <p className="mt-1 text-slate-300">
+            <span className="text-[var(--text-muted)]">Projects:</span>
+            <p className="mt-1 text-[var(--text-secondary)]">
               {additional.projects.length > 0
                 ? additional.projects.join(", ")
                 : "Not available"}
             </p>
           </div>
           <div>
-            <span className="text-slate-500">Awards & Honors:</span>
-            <p className="mt-1 text-slate-300">
+            <span className="text-[var(--text-muted)]">Awards & Honors:</span>
+            <p className="mt-1 text-[var(--text-secondary)]">
               {additional.awards.length > 0
                 ? additional.awards.join(", ")
                 : "Not available"}

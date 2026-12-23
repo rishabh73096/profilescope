@@ -1,4 +1,4 @@
-import { CheckCircle2, AlertCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/profile/PlatformIcons";
 import { cn } from "@/lib/utils";
 import type { ProfileDetectionResult } from "@/types/profile";
@@ -16,12 +16,12 @@ export function PlatformIndicator({
     return (
       <div
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-slate-400",
+          "inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]",
           className,
         )}
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-slate-500" />
-        <span>LinkedIn or GitHub</span>
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--text-muted)]" />
+        <span>GitHub or LinkedIn</span>
       </div>
     );
   }
@@ -30,13 +30,13 @@ export function PlatformIndicator({
     return (
       <div
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-md border border-[#3B82F6]/35 bg-[#3B82F6]/12 px-2.5 py-1 text-xs font-medium text-blue-300",
+          "inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]",
           className,
         )}
       >
-        <LinkedInIcon className="h-3.5 w-3.5 text-[#3B82F6]" />
+        <LinkedInIcon className="h-3.5 w-3.5 text-[#0A66C2]" />
         <span>LinkedIn</span>
-        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+        <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-text)]" />
       </div>
     );
   }
@@ -45,13 +45,13 @@ export function PlatformIndicator({
     return (
       <div
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/[0.08] px-2.5 py-1 text-xs font-medium text-slate-100",
+          "inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)]",
           className,
         )}
       >
-        <GitHubIcon className="h-3.5 w-3.5 text-white" />
+        <GitHubIcon className="h-3.5 w-3.5 text-[var(--text-primary)]" />
         <span>GitHub</span>
-        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+        <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-text)]" />
       </div>
     );
   }
@@ -59,11 +59,11 @@ export function PlatformIndicator({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300",
+        "inline-flex items-center gap-1.5 rounded-md border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-600 dark:text-amber-300",
         className,
       )}
     >
-      <AlertCircle className="h-3.5 w-3.5 text-amber-400" />
+      <AlertCircle className="h-3.5 w-3.5" />
       <span>Check URL</span>
     </div>
   );

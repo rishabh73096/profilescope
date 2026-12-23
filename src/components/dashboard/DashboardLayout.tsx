@@ -127,9 +127,9 @@ export function DashboardLayout({ username }: DashboardLayoutProps) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#080B12] px-4 text-center">
-        <Loader2 className="h-8 w-8 animate-spin text-[#3B82F6]" />
-        <p className="mt-4 text-sm text-slate-300">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg-canvas)] px-4 text-center">
+        <Loader2 className="h-8 w-8 animate-spin text-[var(--accent-text)]" />
+        <p className="mt-4 text-sm text-[var(--text-secondary)]">
           Loading GitHub analytics for{" "}
           <span className="font-mono text-white">@{username}</span>...
         </p>
@@ -139,37 +139,37 @@ export function DashboardLayout({ username }: DashboardLayoutProps) {
 
   if (!data || !metrics) {
     return (
-      <div className="min-h-screen bg-[#080B12] px-4 py-16 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-[var(--bg-canvas)] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white"
+            className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Profile Search</span>
           </Link>
 
-          <div className="mt-6 rounded-2xl border border-red-500/30 bg-[#111827]/80 p-6 sm:p-8">
+          <div className="mt-6 rounded-2xl border border-red-500/30 bg-[var(--bg-surface)] p-6 sm:p-8">
             <div className="flex items-start gap-3">
               <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
               <div>
-                <h1 className="text-lg font-semibold text-[#F8FAFC]">
+                <h1 className="text-lg font-semibold text-[var(--text-primary)]">
                   Unable to load GitHub dashboard
                 </h1>
-                <p className="mt-2 text-sm text-slate-300">
+                <p className="mt-2 text-sm text-[var(--text-secondary)]">
                   {error || "No GitHub profile data could be retrieved."}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={handleRefresh}
-                    className="rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-medium text-white hover:bg-[#2563EB] cursor-pointer"
+                    className="rounded-lg bg-[var(--accent-mint)] px-4 py-2 text-xs font-semibold text-[var(--accent-ink)] hover:opacity-90 cursor-pointer"
                   >
                     Retry
                   </button>
                   <Link
                     href="/"
-                    className="rounded-lg border border-white/[0.1] bg-[#080B12] px-4 py-2 text-xs font-medium text-slate-300 hover:text-white"
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   >
                     Return to Search
                   </Link>
@@ -183,7 +183,7 @@ export function DashboardLayout({ username }: DashboardLayoutProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#080B12] lg:flex">
+    <div className="min-h-screen bg-[var(--bg-canvas)] lg:flex">
       <DashboardSidebar
         activeSection={activeSection}
         onSelectSection={setActiveSection}
@@ -240,7 +240,7 @@ export function DashboardLayout({ username }: DashboardLayoutProps) {
           <DeveloperInsightsSection insights={insights} />
 
           {data.meta.dataAvailability.warnings.length > 0 ? (
-            <section className="rounded-xl border border-amber-500/20 bg-[#111827]/50 p-4 text-xs text-amber-300">
+            <section className="rounded-xl border border-amber-500/20 bg-[var(--bg-surface)] p-4 text-xs text-amber-300">
               <p className="font-medium">API Availability Notices</p>
               <ul className="mt-2 space-y-1 text-amber-200/80">
                 {data.meta.dataAvailability.warnings.map((warning) => (

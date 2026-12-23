@@ -4,17 +4,20 @@ const STEPS = [
   {
     number: "01",
     title: "Enter Profile",
-    description: "Paste a LinkedIn or GitHub URL.",
+    description:
+      "Paste a public GitHub URL or start a consented LinkedIn PDF or manual import.",
   },
   {
     number: "02",
     title: "Analyze Information",
-    description: "Explore available profile and project information.",
+    description:
+      "Review repository analytics, language distribution, and normalized career history.",
   },
   {
     number: "03",
     title: "Discover Insights",
-    description: "Understand skills, experience, and technical strengths.",
+    description:
+      "Generate evidence-backed AI skill assessments, unified reports, PDFs, and comparisons.",
   },
 ];
 
@@ -22,37 +25,28 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="border-b border-white/[0.06] bg-[#080B12] py-20 sm:py-24"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Workflow"
+          eyebrow="How ProfileScope Works"
           title="From profile URL to structured clarity."
-          description="A streamlined three-step workflow designed for speed and accuracy."
+          description="A transparent three-step workflow built on official APIs and user-consented data."
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {STEPS.map((step, index) => (
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {STEPS.map((step) => (
             <div
               key={step.number}
-              className="relative rounded-2xl border border-white/[0.08] bg-[#111827]/60 p-7"
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold tracking-widest text-[#3B82F6]">
-                  {step.number}
-                </span>
-                {index < STEPS.length - 1 ? (
-                  <span
-                    aria-hidden="true"
-                    className="hidden h-px w-12 bg-white/[0.1] md:block"
-                  />
-                ) : null}
-              </div>
-
-              <h3 className="mt-5 text-lg font-semibold text-[#F8FAFC]">
+              <span className="font-mono text-xs font-semibold tracking-widest text-[var(--accent-text)]">
+                {step.number}
+              </span>
+              <h3 className="mt-4 text-base font-semibold text-[var(--text-primary)]">
                 {step.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {step.description}
               </p>
             </div>

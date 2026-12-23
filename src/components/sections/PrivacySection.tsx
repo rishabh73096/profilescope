@@ -2,43 +2,43 @@ import { ShieldCheck } from "lucide-react";
 
 const PRINCIPLES = [
   "Only supported and accessible information is analyzed.",
-  "Private profile information is not accessed.",
-  "LinkedIn analysis requires authorized data or user-provided exports.",
-  "GitHub analysis uses accessible public information.",
-  "AI-generated assessments will be distinguished from verified source information.",
+  "Private profile information is never scraped or accessed.",
+  "LinkedIn analysis requires authorized APIs or user-provided imports.",
+  "GitHub analysis uses accessible public REST API information.",
+  "AI-generated assessments are explicitly distinguished from verified source data.",
 ];
 
 export function PrivacySection() {
   return (
     <section
       id="about"
-      className="border-b border-white/[0.06] bg-[#080B12] py-20 sm:py-24"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <p className="mb-3 font-mono text-xs font-medium tracking-[0.18em] text-[#8B5CF6] uppercase">
-              Privacy & Transparency
+            <p className="mb-2 font-mono text-xs font-medium tracking-[0.14em] text-[var(--accent-text)] uppercase">
+              Privacy &amp; Transparency
             </p>
-            <h2 className="text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
+            <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
               Public data. Transparent insights.
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-400">
+            <p className="mt-3 text-base leading-relaxed text-[var(--text-secondary)]">
               ProfileScope is built around clear data boundaries, source
-              attribution, and explicit separation between verified profile
-              records and AI-assisted synthesis.
+              attribution, and explicit separation between retrieved records and
+              AI-assisted interpretation.
             </p>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="divide-y divide-white/[0.06] rounded-2xl border border-white/[0.08] bg-[#111827]/60">
+            <div className="divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
               {PRINCIPLES.map((principle) => (
                 <div
                   key={principle}
-                  className="flex items-start gap-3.5 px-6 py-4.5"
+                  className="flex items-start gap-3 px-5 py-4"
                 >
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#3B82F6]" />
-                  <p className="text-sm leading-relaxed text-slate-200 sm:text-base">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-text)]" />
+                  <p className="text-sm leading-relaxed text-[var(--text-primary)]">
                     {principle}
                   </p>
                 </div>

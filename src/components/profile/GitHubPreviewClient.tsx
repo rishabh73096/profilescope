@@ -68,8 +68,8 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
   if (isLoading) {
     return (
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-center px-4 py-28 text-center sm:px-6 lg:px-8">
-        <Loader2 className="h-8 w-8 animate-spin text-[#3B82F6]" />
-        <p className="mt-4 text-sm text-slate-300">
+        <Loader2 className="h-8 w-8 animate-spin text-[var(--accent-text)]" />
+        <p className="mt-4 text-sm text-[var(--text-secondary)]">
           Fetching public GitHub profile data for{" "}
           <span className="font-mono text-white">@{username}</span>...
         </p>
@@ -82,25 +82,25 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
       <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white"
+          className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to ProfileScope</span>
         </Link>
 
-        <div className="mt-6 rounded-2xl border border-red-500/30 bg-[#111827]/80 p-6 sm:p-8">
+        <div className="mt-6 rounded-2xl border border-red-500/30 bg-[var(--bg-surface)] p-6 sm:p-8">
           <div className="flex items-start gap-3">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
             <div>
-              <h1 className="text-lg font-semibold text-[#F8FAFC]">
+              <h1 className="text-lg font-semibold text-[var(--text-primary)]">
                 Unable to load GitHub profile
               </h1>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {error || "No profile data was returned for this username."}
               </p>
               <Link
                 href="/"
-                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2563EB]"
+                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[var(--accent-mint)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:opacity-90"
               >
                 Try another profile
               </Link>
@@ -122,24 +122,24 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white"
+          className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Analyze another profile</span>
         </Link>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-2.5 py-1 font-mono text-blue-300">
+          <span className="rounded-full border border-[var(--accent-text)] bg-[var(--accent-mint)] px-2.5 py-1 font-mono text-[var(--accent-text)]">
             M2 Raw Data Preview
           </span>
-          <span className="rounded-full border border-white/[0.08] bg-[#111827] px-2.5 py-1 font-mono text-slate-400">
+          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[var(--text-secondary)]">
             {meta.cached ? "Cached response" : "Live GitHub REST API"}
           </span>
         </div>
       </div>
 
       {/* Profile Header Card */}
-      <section className="mt-6 rounded-2xl border border-white/[0.08] bg-[#111827]/75 p-6 sm:p-8">
+      <section className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -147,16 +147,16 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
             alt={`${profile.name || profile.username} GitHub avatar`}
             width={88}
             height={88}
-            className="h-22 w-22 shrink-0 rounded-2xl border border-white/[0.12] bg-[#080B12] object-cover"
+            className="h-22 w-22 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] object-cover"
           />
 
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+                <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
                   {profile.name || profile.username}
                 </h1>
-                <p className="mt-0.5 font-mono text-sm text-slate-400">
+                <p className="mt-0.5 font-mono text-sm text-[var(--text-secondary)]">
                   @{profile.username}
                 </p>
               </div>
@@ -165,32 +165,32 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
                 href={profile.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.1] bg-[#080B12] px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-white/[0.2] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-subtle)] hover:text-[var(--text-primary)]"
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
                 <span>View on GitHub</span>
-                <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                <ExternalLink className="h-3.5 w-3.5 text-[var(--text-secondary)]" />
               </a>
             </div>
 
             {profile.bio ? (
-              <p className="mt-4 text-sm leading-relaxed text-slate-300">
+              <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {profile.bio}
               </p>
             ) : (
-              <p className="mt-4 text-sm italic text-slate-500">
+              <p className="mt-4 text-sm italic text-[var(--text-muted)]">
                 No public bio provided.
               </p>
             )}
 
             {/* Metadata row */}
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-secondary)]">
               <span className="inline-flex items-center gap-1.5">
-                <Building2 className="h-3.5 w-3.5 text-slate-500" />
+                <Building2 className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                 {profile.company ?? "Company not listed"}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-slate-500" />
+                <MapPin className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                 {profile.location ?? "Location not listed"}
               </span>
               {profile.website ? (
@@ -202,7 +202,7 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-blue-300 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[var(--accent-text)] hover:underline"
                 >
                   <Globe className="h-3.5 w-3.5" />
                   <span>{profile.website}</span>
@@ -213,31 +213,31 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
         </div>
 
         {/* Raw counts strip */}
-        <div className="mt-7 grid grid-cols-3 gap-3 border-t border-white/[0.06] pt-6">
-          <div className="rounded-xl border border-white/[0.06] bg-[#080B12]/70 p-4">
-            <div className="flex items-center gap-2 text-xs text-slate-400">
-              <Users className="h-3.5 w-3.5 text-[#3B82F6]" />
+        <div className="mt-7 grid grid-cols-3 gap-3 border-t border-[var(--border-subtle)] pt-6">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+            <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+              <Users className="h-3.5 w-3.5 text-[var(--accent-text)]" />
               <span>Followers</span>
             </div>
-            <p className="mt-1.5 font-mono text-xl font-semibold text-[#F8FAFC]">
+            <p className="mt-1.5 font-mono text-xl font-semibold text-[var(--text-primary)]">
               {profile.followers.toLocaleString()}
             </p>
           </div>
-          <div className="rounded-xl border border-white/[0.06] bg-[#080B12]/70 p-4">
-            <div className="flex items-center gap-2 text-xs text-slate-400">
-              <Users className="h-3.5 w-3.5 text-[#8B5CF6]" />
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+            <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+              <Users className="h-3.5 w-3.5 text-[var(--accent-text)]" />
               <span>Following</span>
             </div>
-            <p className="mt-1.5 font-mono text-xl font-semibold text-[#F8FAFC]">
+            <p className="mt-1.5 font-mono text-xl font-semibold text-[var(--text-primary)]">
               {profile.following.toLocaleString()}
             </p>
           </div>
-          <div className="rounded-xl border border-white/[0.06] bg-[#080B12]/70 p-4">
-            <div className="flex items-center gap-2 text-xs text-slate-400">
-              <BookOpen className="h-3.5 w-3.5 text-[#3B82F6]" />
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+            <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+              <BookOpen className="h-3.5 w-3.5 text-[var(--accent-text)]" />
               <span>Public Repos</span>
             </div>
-            <p className="mt-1.5 font-mono text-xl font-semibold text-[#F8FAFC]">
+            <p className="mt-1.5 font-mono text-xl font-semibold text-[var(--text-primary)]">
               {profile.publicRepos.toLocaleString()}
             </p>
           </div>
@@ -245,12 +245,12 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
       </section>
 
       {/* Raw Language Byte Counts (if available) */}
-      <section className="mt-6 rounded-2xl border border-white/[0.08] bg-[#111827]/60 p-6">
+      <section className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-base font-semibold text-[#F8FAFC]">
+          <h2 className="text-base font-semibold text-[var(--text-primary)]">
             Repository Languages (Raw Byte Counts)
           </h2>
-          <span className="font-mono text-xs text-slate-400">
+          <span className="font-mono text-xs text-[var(--text-secondary)]">
             Status: {meta.dataAvailability.languages}
           </span>
         </div>
@@ -260,17 +260,17 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
             {languageEntries.map(([language, bytes]) => (
               <div
                 key={language}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#080B12] px-3 py-1.5 text-xs"
+                className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs"
               >
-                <span className="font-medium text-slate-200">{language}</span>
-                <span className="font-mono text-slate-400">
+                <span className="font-medium text-[var(--text-primary)]">{language}</span>
+                <span className="font-mono text-[var(--text-secondary)]">
                   {bytes.toLocaleString()} B
                 </span>
               </div>
             ))}
           </div>
         ) : (
-          <p className="mt-3 text-sm text-slate-400">
+          <p className="mt-3 text-sm text-[var(--text-secondary)]">
             No public repository language byte counts available.
           </p>
         )}
@@ -279,17 +279,17 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
       {/* Recent Repositories */}
       <section className="mt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold text-[#F8FAFC]">
+          <h2 className="text-lg font-semibold text-[var(--text-primary)]">
             Recent Public Repositories
           </h2>
-          <p className="font-mono text-xs text-slate-400">
+          <p className="font-mono text-xs text-[var(--text-secondary)]">
             Showing {repositories.length} non-forked repositories (sorted by
             updated)
           </p>
         </div>
 
         {repositories.length === 0 ? (
-          <div className="mt-4 rounded-2xl border border-white/[0.08] bg-[#111827]/60 p-6 text-sm text-slate-400">
+          <div className="mt-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-sm text-[var(--text-secondary)]">
             No public non-forked repositories found on this page.
           </div>
         ) : (
@@ -297,7 +297,7 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
             {repositories.map((repo) => (
               <article
                 key={repo.id}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#111827]/65 p-5 transition-colors hover:border-white/[0.16]"
+                className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-subtle)]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
@@ -305,10 +305,10 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
                       href={repo.htmlUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F8FAFC] hover:text-[#3B82F6]"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent-text)]"
                     >
                       <span className="break-all">{repo.name}</span>
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
                     </a>
 
                     {repo.archived ? (
@@ -318,23 +318,23 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
                     ) : null}
                   </div>
 
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {repo.description ?? "No description provided."}
                   </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-3 text-xs text-slate-400">
+                <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[var(--border-subtle)] pt-3 text-xs text-[var(--text-secondary)]">
                   {repo.language ? (
-                    <span className="font-mono text-slate-300">
+                    <span className="font-mono text-[var(--text-secondary)]">
                       {repo.language}
                     </span>
                   ) : null}
                   <span className="inline-flex items-center gap-1">
-                    <Star className="h-3.5 w-3.5 text-slate-500" />
+                    <Star className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                     {repo.stargazersCount.toLocaleString()}
                   </span>
                   <span className="inline-flex items-center gap-1">
-                    <GitFork className="h-3.5 w-3.5 text-slate-500" />
+                    <GitFork className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                     {repo.forksCount.toLocaleString()}
                   </span>
                 </div>
@@ -345,23 +345,23 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
       </section>
 
       {/* Recent Events & Availability Footer Note */}
-      <section className="mt-6 rounded-2xl border border-white/[0.08] bg-[#111827]/40 p-5 text-xs text-slate-400">
+      <section className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-xs text-[var(--text-secondary)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span>
             Recent public events retrieved:{" "}
-            <strong className="font-mono text-slate-200">
+            <strong className="font-mono text-[var(--text-primary)]">
               {recentEvents.length}
             </strong>{" "}
             (reflects recent accessible activity only, not full contribution
             history)
           </span>
-          <span className="font-mono text-slate-500">
+          <span className="font-mono text-[var(--text-muted)]">
             Fetched: {new Date(meta.fetchedAt).toLocaleString()}
           </span>
         </div>
 
         {meta.dataAvailability.warnings.length > 0 ? (
-          <ul className="mt-3 space-y-1 border-t border-white/[0.06] pt-3 text-amber-300">
+          <ul className="mt-3 space-y-1 border-t border-[var(--border-subtle)] pt-3 text-amber-300">
             {meta.dataAvailability.warnings.map((warning) => (
               <li key={warning}>• {warning}</li>
             ))}

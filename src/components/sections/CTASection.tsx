@@ -14,31 +14,26 @@ export function CTASection() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#080B12] py-20 sm:py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_50%,rgba(59,130,246,0.08),transparent_70%)]"
-      />
-
-      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
-          Ready to explore a profile?
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-          Start with a LinkedIn or GitHub profile and discover a clearer picture
-          of professional experience and technical capabilities.
-        </p>
-
-        <div className="mt-8 flex justify-center">
-          <button
-            type="button"
-            onClick={handleScrollToInput}
-            className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#3B82F6] px-6 text-sm font-medium text-white shadow-lg shadow-[#3B82F6]/20 transition-colors hover:bg-[#2563EB] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
-          >
-            <span>Analyze a Profile</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </button>
+    <section className="bg-[var(--bg-canvas)] py-16 sm:py-20">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+        <div className="max-w-2xl">
+          <h2 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            Ready to explore a profile?
+          </h2>
+          <p className="mt-2 text-base text-[var(--text-secondary)]">
+            Start with a GitHub or LinkedIn profile and discover a clearer
+            picture of professional experience and technical capabilities.
+          </p>
         </div>
+
+        <button
+          type="button"
+          onClick={handleScrollToInput}
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-[var(--accent-mint)] px-5 text-sm font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90 cursor-pointer"
+        >
+          <span>Analyze a Profile</span>
+          <ArrowUpRight className="h-4 w-4" />
+        </button>
       </div>
     </section>
   );

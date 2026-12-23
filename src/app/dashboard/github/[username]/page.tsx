@@ -21,7 +21,7 @@ export default function GitHubDashboardPage({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#080B12] text-sm text-slate-400">
+        <div className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] text-sm text-[var(--text-secondary)]">
           Loading GitHub analytics dashboard...
         </div>
       }

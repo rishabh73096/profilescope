@@ -17,7 +17,7 @@ interface LanguageDonutChartProps {
 export function LanguageDonutChart({ data }: LanguageDonutChartProps) {
   if (data.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-xl border border-dashed border-white/[0.1] bg-[#080B12]/50 p-6 text-center text-sm text-slate-400">
+      <div className="flex h-64 items-center justify-center rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6 text-center text-sm text-[var(--text-secondary)]">
         No repository language byte counts available to chart.
       </div>
     );
@@ -40,7 +40,7 @@ export function LanguageDonutChart({ data }: LanguageDonutChartProps) {
             innerRadius={58}
             outerRadius={88}
             paddingAngle={2}
-            stroke="rgba(8, 11, 18, 0.9)"
+            stroke="var(--bg-surface)"
             strokeWidth={2}
           >
             {data.map((entry) => (
@@ -55,18 +55,18 @@ export function LanguageDonutChart({ data }: LanguageDonutChartProps) {
               return [`${num.toLocaleString()} bytes${pct}`, String(name)];
             }}
             contentStyle={{
-              backgroundColor: "#0F172A",
-              borderColor: "rgba(255,255,255,0.12)",
-              borderRadius: "10px",
-              color: "#F8FAFC",
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-subtle)",
+              borderRadius: "8px",
+              color: "var(--text-primary)",
               fontSize: "12px",
             }}
-            itemStyle={{ color: "#E2E8F0" }}
+            itemStyle={{ color: "var(--text-primary)" }}
           />
           <Legend
             verticalAlign="bottom"
             height={36}
-            wrapperStyle={{ fontSize: "12px", color: "#94A3B8" }}
+            wrapperStyle={{ fontSize: "12px", color: "var(--text-secondary)" }}
           />
         </PieChart>
       </ResponsiveContainer>

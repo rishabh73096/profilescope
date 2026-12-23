@@ -8,24 +8,24 @@ export function ProfileScopeLogo({ className }: { className?: string }) {
       aria-hidden="true"
       className={cn("h-7 w-7 shrink-0", className)}
     >
-      <rect width="32" height="32" rx="8" fill="#0F172A" />
+      <rect width="32" height="32" rx="8" fill="#101713" />
       <rect
         x="0.75"
         y="0.75"
         width="30.5"
         height="30.5"
         rx="7.25"
-        stroke="rgba(255,255,255,0.14)"
+        stroke="#2B3930"
         strokeWidth="1.5"
       />
-      <circle cx="14.5" cy="14.5" r="6" stroke="#3B82F6" strokeWidth="2" />
+      <circle cx="14.5" cy="14.5" r="6" stroke="#B8F36B" strokeWidth="2" />
       <path
         d="M19.2 19.2L24 24"
-        stroke="#8B5CF6"
+        stroke="#E9F0E9"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
-      <circle cx="14.5" cy="14.5" r="1.8" fill="#F8FAFC" />
+      <circle cx="14.5" cy="14.5" r="1.8" fill="#B8F36B" />
     </svg>
   );
 }

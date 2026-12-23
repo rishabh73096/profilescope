@@ -13,13 +13,13 @@ import type {
 } from "@/types/analytics";
 
 const CHART_COLORS = [
-  "#3B82F6",
-  "#8B5CF6",
-  "#06B6D4",
-  "#10B981",
-  "#F59E0B",
-  "#EC4899",
-  "#6366F1",
+  "#2E7D32",
+  "#0284C7",
+  "#0D9488",
+  "#D97706",
+  "#4F46E5",
+  "#DB2777",
+  "#65A30D",
   "#64748B",
 ];
 
@@ -69,8 +69,8 @@ export function computeRepositoryDistribution(
   metrics: OverviewMetrics,
 ): RepositoryDistributionItem[] {
   const items: RepositoryDistributionItem[] = [
-    { name: "Original (Active)", count: metrics.activeOriginalRepos, fill: "#3B82F6" },
-    { name: "Forked", count: metrics.forkedRepos, fill: "#8B5CF6" },
+    { name: "Original (Active)", count: metrics.activeOriginalRepos, fill: "#2E7D32" },
+    { name: "Forked", count: metrics.forkedRepos, fill: "#0284C7" },
     { name: "Archived", count: metrics.archivedRepos, fill: "#64748B" },
   ];
   return items.filter((item) => item.count > 0);

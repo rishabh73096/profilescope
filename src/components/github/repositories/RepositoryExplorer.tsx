@@ -63,18 +63,18 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
   return (
     <section id="section-repositories" className="scroll-mt-20 space-y-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold text-[#F8FAFC]">
+        <h2 className="text-lg font-semibold text-[var(--text-primary)]">
           Repository Explorer
         </h2>
-        <span className="font-mono text-xs text-slate-400">
+        <span className="font-mono text-xs text-[var(--text-secondary)]">
           {filteredRepos.length} of {repositories.length} repositories
         </span>
       </div>
 
       {/* Filters & Search */}
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:grid-cols-2 lg:grid-cols-5">
         <div className="relative sm:col-span-2 lg:col-span-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="search"
             value={search}
@@ -84,7 +84,7 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
             }}
             placeholder="Search name or description..."
             aria-label="Search repositories"
-            className="h-9 w-full rounded-lg border border-white/[0.08] bg-[#080B12] pr-3 pl-9 text-xs text-[#F8FAFC] placeholder:text-slate-500 focus:border-[#3B82F6] focus:outline-none"
+            className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pr-3 pl-9 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-text)] focus:outline-none"
           />
         </div>
 
@@ -95,7 +95,7 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
             resetPage();
           }}
           aria-label="Filter by programming language"
-          className="h-9 rounded-lg border border-white/[0.08] bg-[#080B12] px-3 text-xs text-slate-200 focus:border-[#3B82F6] focus:outline-none"
+          className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
         >
           <option value="all">All languages</option>
           {availableLanguages.map((lang) => (
@@ -112,7 +112,7 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
             resetPage();
           }}
           aria-label="Filter by original or forked"
-          className="h-9 rounded-lg border border-white/[0.08] bg-[#080B12] px-3 text-xs text-slate-200 focus:border-[#3B82F6] focus:outline-none"
+          className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
         >
           <option value="all">All origins</option>
           <option value="original">Original only</option>
@@ -126,7 +126,7 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
             resetPage();
           }}
           aria-label="Filter by archive status"
-          className="h-9 rounded-lg border border-white/[0.08] bg-[#080B12] px-3 text-xs text-slate-200 focus:border-[#3B82F6] focus:outline-none"
+          className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
         >
           <option value="all">All statuses</option>
           <option value="active">Active only</option>
@@ -140,7 +140,7 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
             resetPage();
           }}
           aria-label="Sort repositories"
-          className="h-9 rounded-lg border border-white/[0.08] bg-[#080B12] px-3 text-xs text-slate-200 focus:border-[#3B82F6] focus:outline-none"
+          className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
         >
           <option value="updated">Sort: Recently updated</option>
           <option value="stars">Sort: Most stars</option>
@@ -150,7 +150,7 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
 
       {/* Empty State */}
       {paginatedRepos.length === 0 ? (
-        <div className="rounded-2xl border border-white/[0.08] bg-[#111827]/60 p-8 text-center text-sm text-slate-400">
+        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-secondary)]">
           {repositories.length === 0
             ? "This GitHub profile has no public repositories."
             : "No repositories match the current search or filter criteria."}
@@ -158,10 +158,10 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
       ) : (
         <>
           {/* Desktop Table */}
-          <div className="hidden overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#111827]/65 md:block">
+          <div className="hidden overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] md:block">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-white/[0.06] text-slate-400">
+                <tr className="border-b border-[var(--border-subtle)] text-[var(--text-secondary)]">
                   <th className="px-4 py-3 font-medium">Repository</th>
                   <th className="px-4 py-3 font-medium">Description</th>
                   <th className="px-4 py-3 font-medium">Language</th>
@@ -172,51 +172,51 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
                   <th className="px-4 py-3 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06]">
+              <tbody className="divide-y divide-[var(--border-subtle)]">
                 {paginatedRepos.map((repo) => (
                   <tr
                     key={repo.id}
-                    className="transition-colors hover:bg-white/[0.02]"
+                    className="transition-colors hover:bg-[var(--bg-elevated)]"
                   >
-                    <td className="px-4 py-3.5 font-medium text-[#F8FAFC]">
+                    <td className="px-4 py-3.5 font-medium text-[var(--text-primary)]">
                       <a
                         href={repo.htmlUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 hover:text-[#3B82F6]"
+                        className="inline-flex items-center gap-1.5 hover:text-[var(--accent-text)]"
                       >
                         <span>{repo.name}</span>
-                        <ExternalLink className="h-3 w-3 shrink-0 text-slate-500" />
+                        <ExternalLink className="h-3 w-3 shrink-0 text-[var(--text-muted)]" />
                       </a>
                     </td>
-                    <td className="max-w-xs px-4 py-3.5 text-slate-400">
+                    <td className="max-w-xs px-4 py-3.5 text-[var(--text-secondary)]">
                       <span className="line-clamp-2">
                         {repo.description ?? "No description"}
                       </span>
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-slate-300">
+                    <td className="px-4 py-3.5 font-mono text-[var(--text-secondary)]">
                       {repo.language ?? "—"}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-slate-200">
+                    <td className="px-4 py-3.5 text-right font-mono text-[var(--text-primary)]">
                       {repo.stargazersCount.toLocaleString()}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-slate-200">
+                    <td className="px-4 py-3.5 text-right font-mono text-[var(--text-primary)]">
                       {repo.forksCount.toLocaleString()}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-slate-400">
+                    <td className="px-4 py-3.5 text-right font-mono text-[var(--text-secondary)]">
                       {repo.openIssuesCount.toLocaleString()}
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-slate-400 whitespace-nowrap">
+                    <td className="px-4 py-3.5 font-mono text-[var(--text-secondary)] whitespace-nowrap">
                       {new Date(repo.updatedAt).toLocaleDateString()}
                     </td>
                     <td className="px-4 py-3.5">
                       <div className="flex flex-wrap gap-1">
                         {repo.fork ? (
-                          <span className="rounded border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-1.5 py-0.5 font-mono text-[10px] text-violet-300">
+                          <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--accent-text)]">
                             Fork
                           </span>
                         ) : (
-                          <span className="rounded border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-1.5 py-0.5 font-mono text-[10px] text-blue-300">
+                          <span className="rounded border border-[var(--accent-text)] bg-[var(--accent-mint)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--accent-text)]">
                             Original
                           </span>
                         )}
@@ -238,26 +238,26 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
             {paginatedRepos.map((repo) => (
               <article
                 key={repo.id}
-                className="rounded-xl border border-white/[0.08] bg-[#111827]/70 p-4"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <a
                     href={repo.htmlUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F8FAFC]"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--text-primary)]"
                   >
                     <span>{repo.name}</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
+                    <ExternalLink className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                   </a>
-                  <span className="rounded border border-white/[0.08] bg-[#080B12] px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+                  <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
                     {repo.archived ? "Archived" : repo.fork ? "Fork" : "Original"}
                   </span>
                 </div>
-                <p className="mt-1.5 text-xs text-slate-400">
+                <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
                   {repo.description ?? "No description"}
                 </p>
-                <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-400">
+                <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-[var(--text-secondary)]">
                   <span>{repo.language ?? "Unknown"}</span>
                   <span className="inline-flex items-center gap-1">
                     <Star className="h-3.5 w-3.5" />
@@ -274,7 +274,7 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
 
           {/* Pagination */}
           {totalPages > 1 ? (
-            <div className="flex items-center justify-between border-t border-white/[0.06] pt-4 text-xs text-slate-400">
+            <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-secondary)]">
               <span>
                 Page {safePage} of {totalPages}
               </span>
@@ -283,7 +283,7 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/[0.08] bg-[#111827] px-2.5 text-slate-200 disabled:opacity-40 cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-[var(--text-primary)] disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   <span>Prev</span>
@@ -292,7 +292,7 @@ export function RepositoryExplorer({ repositories }: RepositoryExplorerProps) {
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-white/[0.08] bg-[#111827] px-2.5 text-slate-200 disabled:opacity-40 cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-[var(--text-primary)] disabled:opacity-40 cursor-pointer"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-3.5 w-3.5" />

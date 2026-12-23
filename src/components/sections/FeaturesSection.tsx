@@ -1,135 +1,75 @@
+import Link from "next/link";
 import {
-  Activity,
-  Briefcase,
+  ArrowRight,
   Code2,
+  FileText,
   FolderGit2,
+  GitCompare,
   History,
   Sparkles,
 } from "lucide-react";
-import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const FEATURES = [
+const CAPABILITIES = [
   {
-    title: "Professional Overview",
+    id: "github-intelligence",
+    eyebrow: "GitHub Intelligence",
+    title: "Repository & Language Signal Without Vanity Metrics",
     description:
-      "Synthesize role titles, domain focus, and key credentials into a clear executive summary.",
-    icon: <Briefcase className="h-4 w-4 text-[#3B82F6]" />,
-    className: "md:col-span-2",
-    header: (
-      <div className="flex h-24 items-center justify-between rounded-lg border border-white/[0.06] bg-[#080B12]/90 px-5">
-        <div className="space-y-2">
-          <div className="h-2.5 w-36 rounded bg-slate-700/70" />
-          <div className="h-2 w-52 rounded bg-slate-800" />
-        </div>
-        <div className="flex gap-2">
-          <span className="rounded border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-2.5 py-1 font-mono text-[11px] text-blue-300">
-            Role Focus
-          </span>
-          <span className="rounded border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-400">
-            Credentials
-          </span>
-        </div>
-      </div>
-    ),
+      "Inspect original versus forked repositories, language byte distributions, top starred projects, and recent public events without mistaking star counts for expertise.",
+    icon: FolderGit2,
+    href: "/#profile-url-input",
+    cta: "Analyze a GitHub profile",
   },
   {
-    title: "Technical Skill Intelligence",
+    id: "linkedin-analysis",
+    eyebrow: "LinkedIn Analysis",
+    title: "Consented PDF Import, Manual Entry & Official OAuth",
     description:
-      "Map declared skills against observed languages, frameworks, and tooling.",
-    icon: <Code2 className="h-4 w-4 text-[#8B5CF6]" />,
-    className: "md:col-span-1",
-    header: (
-      <div className="flex h-24 flex-wrap content-center gap-1.5 rounded-lg border border-white/[0.06] bg-[#080B12]/90 p-4">
-        {["TypeScript", "Python", "Next.js", "Go", "PostgreSQL", "Docker"].map(
-          (skill) => (
-            <span
-              key={skill}
-              className="rounded border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-slate-300"
-            >
-              {skill}
-            </span>
-          ),
-        )}
-      </div>
-    ),
+      "Extract work history, education, skills, and certifications from LinkedIn PDF exports into an editable preview—never relying on brittle scraping.",
+    icon: History,
+    href: "/dashboard/linkedin/import",
+    cta: "Import a LinkedIn profile",
   },
   {
-    title: "Project & Repository Analysis",
+    id: "ai-skills",
+    eyebrow: "AI-Powered Skills Assessment",
+    title: "Evidence-Backed Confidence Labels Across 8 Domains",
     description:
-      "Inspect repository structure, documentation quality, stars, forks, and maintenance.",
-    icon: <FolderGit2 className="h-4 w-4 text-[#3B82F6]" />,
-    className: "md:col-span-1",
-    header: (
-      <div className="flex h-24 flex-col justify-center gap-2 rounded-lg border border-white/[0.06] bg-[#080B12]/90 px-4">
-        <div className="flex items-center justify-between font-mono text-[11px] text-slate-300">
-          <span>core-engine</span>
-          <span className="text-slate-500">public</span>
-        </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-          <div className="h-full w-3/4 rounded-full bg-[#3B82F6]" />
-        </div>
-      </div>
-    ),
+      "Every skill assessment cites concrete repository or employment evidence and assigns Strong, Moderate, Limited, or Not Enough Evidence labels.",
+    icon: Sparkles,
+    href: "/features",
+    cta: "Explore AI methodology",
   },
   {
-    title: "Career Timeline",
+    id: "unified-reports",
+    eyebrow: "Unified Professional Reports & PDF Export",
+    title: "One Assessment Document Ready for Hiring Teams",
     description:
-      "Follow progression across roles, organizations, and educational milestones in sequence.",
-    icon: <History className="h-4 w-4 text-[#8B5CF6]" />,
-    className: "md:col-span-2",
-    header: (
-      <div className="flex h-24 items-center gap-4 rounded-lg border border-white/[0.06] bg-[#080B12]/90 px-5">
-        <div className="flex flex-1 items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]" />
-          <div className="h-px flex-1 bg-white/[0.12]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]/70" />
-          <div className="h-px flex-1 bg-white/[0.12]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#8B5CF6]" />
-        </div>
-        <span className="font-mono text-[11px] text-slate-400">
-          Chronological View
-        </span>
-      </div>
-    ),
+      "Combine GitHub analytics, LinkedIn career timelines, and AI insights into a structured report with multi-page PDF export and full source disclosures.",
+    icon: FileText,
+    href: "/features",
+    cta: "View report structure",
   },
   {
-    title: "Developer Activity",
+    id: "profile-comparison",
+    eyebrow: "Profile Comparison",
+    title: "Balanced Side-by-Side Evaluation Without Fake Rankings",
     description:
-      "Observe contribution consistency, repository cadence, and recent engineering focus.",
-    icon: <Activity className="h-4 w-4 text-[#3B82F6]" />,
-    className: "md:col-span-1",
-    header: (
-      <div className="flex h-24 items-end gap-1.5 rounded-lg border border-white/[0.06] bg-[#080B12]/90 px-4 py-4">
-        {[35, 60, 45, 80, 55, 90, 65, 75, 50, 85].map((height, index) => (
-          <div
-            key={index}
-            style={{ height: `${height}%` }}
-            className="flex-1 rounded-sm bg-[#3B82F6]/35"
-          />
-        ))}
-      </div>
-    ),
+      "Compare two GitHub profiles, two LinkedIn profiles, or cross-platform profiles across common skills, unique strengths, and evidence coverage.",
+    icon: GitCompare,
+    href: "/dashboard/compare",
+    cta: "Open comparison workspace",
   },
   {
-    title: "AI-Powered Assessment",
+    id: "developer-insights",
+    eyebrow: "Deterministic & AI Insights",
+    title: "Transparent Facts Separated From Interpretation",
     description:
-      "Structured, source-grounded synthesis highlighting strengths and technical fit—always separated from raw facts.",
-    icon: <Sparkles className="h-4 w-4 text-[#8B5CF6]" />,
-    className: "md:col-span-2",
-    header: (
-      <div className="flex h-24 items-center justify-between rounded-lg border border-[#8B5CF6]/20 bg-[#080B12]/90 px-5">
-        <div className="space-y-1.5">
-          <span className="inline-block rounded bg-[#8B5CF6]/15 px-2 py-0.5 font-mono text-[10px] text-violet-300">
-            AI Synthesis
-          </span>
-          <div className="h-2 w-48 rounded bg-slate-800" />
-        </div>
-        <span className="rounded border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-400">
-          Source-Verified
-        </span>
-      </div>
-    ),
+      "Distinguish retrieved source records, user-provided imports, and AI-generated interpretations with zero fabricated scores.",
+    icon: Code2,
+    href: "/how-it-works",
+    cta: "See how it works",
   },
 ];
 
@@ -137,35 +77,54 @@ export function FeaturesSection() {
   return (
     <section
       id="features"
-      className="border-b border-white/[0.06] bg-[#080B12] py-20 sm:py-24"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Capabilities"
-          title="Everything you need to understand a professional profile."
-          description="Built to bring clarity to hiring evaluations, technical due diligence, and developer discovery."
+          title="Everything you need to evaluate a professional profile."
+          description="Structured developer analytics, consented career imports, and evidence-grounded AI synthesis in one cohesive workspace."
         />
 
-        <BentoGrid className="mt-14 max-w-6xl md:auto-rows-[16.5rem]">
-          {FEATURES.map((feature) => (
-            <BentoGridItem
-              key={feature.title}
-              title={
-                <span className="text-base font-semibold text-[#F8FAFC]">
-                  {feature.title}
-                </span>
-              }
-              description={
-                <span className="text-sm leading-relaxed text-slate-400">
-                  {feature.description}
-                </span>
-              }
-              header={feature.header}
-              icon={feature.icon}
-              className={`border-white/[0.08] bg-[#111827]/70 hover:border-white/[0.16] dark:border-white/[0.08] dark:bg-[#111827]/70 ${feature.className}`}
-            />
-          ))}
-        </BentoGrid>
+        <div className="mt-12 divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
+          {CAPABILITIES.map((cap) => {
+            const Icon = cap.icon;
+            return (
+              <div
+                key={cap.id}
+                className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-center md:gap-8"
+              >
+                <div className="flex items-center gap-3 md:col-span-4">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+                    <Icon className="h-4 w-4 text-[var(--accent-text)]" />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[11px] font-medium tracking-wider text-[var(--text-muted)] uppercase">
+                      {cap.eyebrow}
+                    </p>
+                    <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                      {cap.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)] md:col-span-5">
+                  {cap.description}
+                </p>
+
+                <div className="md:col-span-3 md:text-right">
+                  <Link
+                    href={cap.href}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-text)] hover:underline"
+                  >
+                    <span>{cap.cta}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

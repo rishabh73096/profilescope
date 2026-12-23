@@ -101,12 +101,12 @@ export function LinkedInProfileEditor({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
         <div>
-          <h2 className="text-lg font-semibold text-[#F8FAFC]">
+          <h2 className="text-lg font-semibold text-[var(--text-primary)]">
             Review & Edit Imported Profile
           </h2>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[var(--text-secondary)]">
             Correct any extracted fields or add missing details before confirming.
           </p>
         </div>
@@ -115,14 +115,14 @@ export function LinkedInProfileEditor({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-white/[0.1] bg-[#080B12] px-3.5 py-2 text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
+            className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             Start Over
           </button>
           <button
             type="button"
             onClick={handleConfirm}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#3B82F6] px-4 py-2 text-xs font-medium text-white hover:bg-[#2563EB] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-mint)] px-4 py-2 text-xs font-semibold text-[var(--accent-ink)] hover:opacity-90 cursor-pointer"
           >
             <Check className="h-3.5 w-3.5" />
             <span>Confirm & View Profile</span>
@@ -142,95 +142,95 @@ export function LinkedInProfileEditor({
       ) : null}
 
       {/* Basic Information */}
-      <section className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
-        <h3 className="text-sm font-semibold text-[#F8FAFC]">
+      <section className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <h3 className="text-sm font-semibold text-[var(--text-primary)]">
           Basic Information
         </h3>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-[var(--text-secondary)]">
               Full Name
             </label>
             <input
               type="text"
               value={profile.basic.fullName ?? ""}
               onChange={(e) => updateBasic("fullName", e.target.value)}
-              className="h-9 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-[var(--text-secondary)]">
               Headline
             </label>
             <input
               type="text"
               value={profile.basic.headline ?? ""}
               onChange={(e) => updateBasic("headline", e.target.value)}
-              className="h-9 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-[var(--text-secondary)]">
               Profile URL
             </label>
             <input
               type="url"
               value={profile.basic.profileUrl ?? ""}
               onChange={(e) => updateBasic("profileUrl", e.target.value)}
-              className="h-9 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-[var(--text-secondary)]">
               Location
             </label>
             <input
               type="text"
               value={profile.basic.location ?? ""}
               onChange={(e) => updateBasic("location", e.target.value)}
-              className="h-9 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-[var(--text-secondary)]">
               Current Position
             </label>
             <input
               type="text"
               value={profile.basic.currentPosition ?? ""}
               onChange={(e) => updateBasic("currentPosition", e.target.value)}
-              className="h-9 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-[var(--text-secondary)]">
               Current Company
             </label>
             <input
               type="text"
               value={profile.basic.currentCompany ?? ""}
               onChange={(e) => updateBasic("currentCompany", e.target.value)}
-              className="h-9 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
             />
           </div>
         </div>
         <div>
-          <label className="mb-1 block text-xs text-slate-400">
+          <label className="mb-1 block text-xs text-[var(--text-secondary)]">
             About / Summary
           </label>
           <textarea
             rows={3}
             value={profile.basic.about ?? ""}
             onChange={(e) => updateBasic("about", e.target.value)}
-            className="w-full rounded-lg border border-white/[0.1] bg-[#080B12] p-3 text-xs text-[#F8FAFC]"
+            className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs text-[var(--text-primary)]"
           />
         </div>
       </section>
 
       {/* Experience */}
-      <section className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
+      <section className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-[#F8FAFC]">Experience</h3>
+          <h3 className="text-sm font-semibold text-[var(--text-primary)]">Experience</h3>
           <button
             type="button"
             onClick={() =>
@@ -249,7 +249,7 @@ export function LinkedInProfileEditor({
                 ],
               }))
             }
-            className="inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#080B12] px-2.5 py-1 text-xs text-slate-300 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Role</span>
@@ -257,7 +257,7 @@ export function LinkedInProfileEditor({
         </div>
 
         {profile.experience.length === 0 ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[var(--text-muted)]">
             No experience entries extracted yet. Click &ldquo;Add Role&rdquo; to
             add one.
           </p>
@@ -266,7 +266,7 @@ export function LinkedInProfileEditor({
             {profile.experience.map((exp, idx) => (
               <div
                 key={idx}
-                className="space-y-3 rounded-xl border border-white/[0.08] bg-[#080B12]/60 p-4"
+                className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4"
               >
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <input
@@ -276,7 +276,7 @@ export function LinkedInProfileEditor({
                     onChange={(e) =>
                       updateExperience(idx, { jobTitle: e.target.value })
                     }
-                    className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+                    className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
                   />
                   <input
                     type="text"
@@ -285,7 +285,7 @@ export function LinkedInProfileEditor({
                     onChange={(e) =>
                       updateExperience(idx, { companyName: e.target.value })
                     }
-                    className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+                    className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
                   />
                   <input
                     type="text"
@@ -294,7 +294,7 @@ export function LinkedInProfileEditor({
                     onChange={(e) =>
                       updateExperience(idx, { startDate: e.target.value })
                     }
-                    className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+                    className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
                   />
                   <div className="flex items-center gap-2">
                     <input
@@ -305,9 +305,9 @@ export function LinkedInProfileEditor({
                       onChange={(e) =>
                         updateExperience(idx, { endDate: e.target.value })
                       }
-                      className="h-9 flex-1 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC] disabled:opacity-50"
+                      className="h-9 flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)] disabled:opacity-50"
                     />
-                    <label className="flex items-center gap-1.5 text-[11px] text-slate-300">
+                    <label className="flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
                       <input
                         type="checkbox"
                         checked={Boolean(exp.isCurrent)}
@@ -328,7 +328,7 @@ export function LinkedInProfileEditor({
                         }))
                       }
                       aria-label="Remove experience"
-                      className="p-1.5 text-slate-500 hover:text-red-400 cursor-pointer"
+                      className="p-1.5 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -341,7 +341,7 @@ export function LinkedInProfileEditor({
                   onChange={(e) =>
                     updateExperience(idx, { description: e.target.value })
                   }
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#111827] p-2.5 text-xs text-[#F8FAFC]"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 text-xs text-[var(--text-primary)]"
                 />
               </div>
             ))}
@@ -350,9 +350,9 @@ export function LinkedInProfileEditor({
       </section>
 
       {/* Education */}
-      <section className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
+      <section className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-[#F8FAFC]">Education</h3>
+          <h3 className="text-sm font-semibold text-[var(--text-primary)]">Education</h3>
           <button
             type="button"
             onClick={() =>
@@ -370,7 +370,7 @@ export function LinkedInProfileEditor({
                 ],
               }))
             }
-            className="inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#080B12] px-2.5 py-1 text-xs text-slate-300 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Education</span>
@@ -381,7 +381,7 @@ export function LinkedInProfileEditor({
           {profile.education.map((edu, idx) => (
             <div
               key={idx}
-              className="grid grid-cols-1 gap-3 rounded-xl border border-white/[0.08] bg-[#080B12]/60 p-4 sm:grid-cols-5"
+              className="grid grid-cols-1 gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 sm:grid-cols-5"
             >
               <input
                 type="text"
@@ -390,7 +390,7 @@ export function LinkedInProfileEditor({
                 onChange={(e) =>
                   updateEducation(idx, { institutionName: e.target.value })
                 }
-                className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC] sm:col-span-2"
+                className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)] sm:col-span-2"
               />
               <input
                 type="text"
@@ -399,7 +399,7 @@ export function LinkedInProfileEditor({
                 onChange={(e) =>
                   updateEducation(idx, { degree: e.target.value })
                 }
-                className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+                className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
               />
               <input
                 type="text"
@@ -408,7 +408,7 @@ export function LinkedInProfileEditor({
                 onChange={(e) =>
                   updateEducation(idx, { fieldOfStudy: e.target.value })
                 }
-                className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+                className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
               />
               <div className="flex items-center gap-2">
                 <input
@@ -426,7 +426,7 @@ export function LinkedInProfileEditor({
                       endYear: end?.trim() ?? null,
                     });
                   }}
-                  className="h-9 flex-1 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+                  className="h-9 flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
                 />
                 <button
                   type="button"
@@ -437,7 +437,7 @@ export function LinkedInProfileEditor({
                     }))
                   }
                   aria-label="Remove education"
-                  className="p-1.5 text-slate-500 hover:text-red-400 cursor-pointer"
+                  className="p-1.5 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -448,26 +448,26 @@ export function LinkedInProfileEditor({
       </section>
 
       {/* Skills, Certifications & Additional */}
-      <section className="space-y-4 rounded-2xl border border-white/[0.08] bg-[#111827]/70 p-6">
-        <h3 className="text-sm font-semibold text-[#F8FAFC]">
+      <section className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <h3 className="text-sm font-semibold text-[var(--text-primary)]">
           Skills, Certifications & Additional Info
         </h3>
 
         <div>
-          <label className="mb-1 block text-xs text-slate-400">
+          <label className="mb-1 block text-xs text-[var(--text-secondary)]">
             Skills (comma-separated)
           </label>
           <input
             type="text"
             value={skillsInput}
             onChange={(e) => setSkillsInput(e.target.value)}
-            className="h-9 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+            className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
           />
         </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400">Certifications</span>
+            <span className="text-xs text-[var(--text-secondary)]">Certifications</span>
             <button
               type="button"
               onClick={() =>
@@ -479,7 +479,7 @@ export function LinkedInProfileEditor({
                   ],
                 }))
               }
-              className="inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#080B12] px-2 py-1 text-[11px] text-slate-300 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px] text-[var(--text-secondary)] cursor-pointer"
             >
               <Plus className="h-3 w-3" />
               <span>Add Certification</span>
@@ -494,7 +494,7 @@ export function LinkedInProfileEditor({
                 onChange={(e) =>
                   updateCertification(idx, { name: e.target.value })
                 }
-                className="h-9 rounded-lg border border-white/[0.08] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+                className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
               />
               <input
                 type="text"
@@ -505,7 +505,7 @@ export function LinkedInProfileEditor({
                     issuingOrganization: e.target.value,
                   })
                 }
-                className="h-9 rounded-lg border border-white/[0.08] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+                className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
               />
               <input
                 type="text"
@@ -514,7 +514,7 @@ export function LinkedInProfileEditor({
                 onChange={(e) =>
                   updateCertification(idx, { issueDate: e.target.value })
                 }
-                className="h-9 rounded-lg border border-white/[0.08] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+                className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
               />
             </div>
           ))}
@@ -522,25 +522,25 @@ export function LinkedInProfileEditor({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-[var(--text-secondary)]">
               Languages (comma-separated)
             </label>
             <input
               type="text"
               value={languagesInput}
               onChange={(e) => setLanguagesInput(e.target.value)}
-              className="h-9 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-400">
+            <label className="mb-1 block text-xs text-[var(--text-secondary)]">
               Projects (comma-separated)
             </label>
             <input
               type="text"
               value={projectsInput}
               onChange={(e) => setProjectsInput(e.target.value)}
-              className="h-9 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs text-[var(--text-primary)]"
             />
           </div>
         </div>

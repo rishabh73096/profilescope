@@ -122,7 +122,7 @@ export function LinkedInManualForm({
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
             Full Name *
           </label>
           <input
@@ -130,11 +130,11 @@ export function LinkedInManualForm({
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="e.g. Jane Doe"
-            className="h-10 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
             Profile Headline
           </label>
           <input
@@ -142,11 +142,11 @@ export function LinkedInManualForm({
             value={headline}
             onChange={(e) => setHeadline(e.target.value)}
             placeholder="e.g. Senior Staff Software Engineer"
-            className="h-10 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
             LinkedIn Profile URL
           </label>
           <input
@@ -154,11 +154,11 @@ export function LinkedInManualForm({
             value={profileUrl}
             onChange={(e) => setProfileUrl(e.target.value)}
             placeholder="https://www.linkedin.com/in/username"
-            className="h-10 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
             Location
           </label>
           <input
@@ -166,11 +166,11 @@ export function LinkedInManualForm({
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="e.g. San Francisco, CA"
-            className="h-10 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
             Current Position
           </label>
           <input
@@ -178,11 +178,11 @@ export function LinkedInManualForm({
             value={currentPosition}
             onChange={(e) => setCurrentPosition(e.target.value)}
             placeholder="e.g. Principal Engineer"
-            className="h-10 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
             Current Company
           </label>
           <input
@@ -190,13 +190,13 @@ export function LinkedInManualForm({
             value={currentCompany}
             onChange={(e) => setCurrentCompany(e.target.value)}
             placeholder="e.g. Acme Corp"
-            className="h-10 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+            className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
           />
         </div>
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-slate-300">
+        <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
           About / Summary
         </label>
         <textarea
@@ -204,14 +204,14 @@ export function LinkedInManualForm({
           value={about}
           onChange={(e) => setAbout(e.target.value)}
           placeholder="Paste professional summary..."
-          className="w-full rounded-lg border border-white/[0.1] bg-[#080B12] p-3 text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+          className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
         />
       </div>
 
       {/* Experience */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold tracking-wider text-slate-300 uppercase">
+          <span className="text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
             Experience
           </span>
           <button
@@ -229,7 +229,7 @@ export function LinkedInManualForm({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 rounded-md border border-white/[0.1] bg-[#080B12] px-2.5 py-1 text-xs text-slate-300 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Role</span>
@@ -239,7 +239,7 @@ export function LinkedInManualForm({
         {experiences.map((exp, idx) => (
           <div
             key={idx}
-            className="grid grid-cols-1 gap-3 rounded-xl border border-white/[0.08] bg-[#080B12]/60 p-4 sm:grid-cols-2"
+            className="grid grid-cols-1 gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 sm:grid-cols-2"
           >
             <input
               type="text"
@@ -252,7 +252,7 @@ export function LinkedInManualForm({
                   ),
                 )
               }
-              className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
             />
             <input
               type="text"
@@ -265,7 +265,7 @@ export function LinkedInManualForm({
                   ),
                 )
               }
-              className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
             />
             <input
               type="text"
@@ -278,7 +278,7 @@ export function LinkedInManualForm({
                   ),
                 )
               }
-              className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
             />
             <div className="flex items-center gap-2">
               <input
@@ -293,7 +293,7 @@ export function LinkedInManualForm({
                     ),
                   )
                 }
-                className="h-9 flex-1 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC] disabled:opacity-50"
+                className="h-9 flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)] disabled:opacity-50"
               />
               {experiences.length > 1 ? (
                 <button
@@ -302,7 +302,7 @@ export function LinkedInManualForm({
                     setExperiences((prev) => prev.filter((_, i) => i !== idx))
                   }
                   aria-label="Remove experience"
-                  className="p-2 text-slate-500 hover:text-red-400 cursor-pointer"
+                  className="p-2 text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -314,13 +314,13 @@ export function LinkedInManualForm({
 
       {/* Education */}
       <div className="space-y-3">
-        <span className="block text-xs font-semibold tracking-wider text-slate-300 uppercase">
+        <span className="block text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
           Education
         </span>
         {education.map((edu, idx) => (
           <div
             key={idx}
-            className="grid grid-cols-1 gap-3 rounded-xl border border-white/[0.08] bg-[#080B12]/60 p-4 sm:grid-cols-3"
+            className="grid grid-cols-1 gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 sm:grid-cols-3"
           >
             <input
               type="text"
@@ -335,7 +335,7 @@ export function LinkedInManualForm({
                   ),
                 )
               }
-              className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
             />
             <input
               type="text"
@@ -348,7 +348,7 @@ export function LinkedInManualForm({
                   ),
                 )
               }
-              className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
             />
             <input
               type="text"
@@ -361,7 +361,7 @@ export function LinkedInManualForm({
                   ),
                 )
               }
-              className="h-9 rounded-lg border border-white/[0.08] bg-[#111827] px-3 text-xs text-[#F8FAFC]"
+              className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--text-primary)]"
             />
           </div>
         ))}
@@ -369,7 +369,7 @@ export function LinkedInManualForm({
 
       {/* Skills */}
       <div>
-        <label className="mb-1.5 block text-xs font-medium text-slate-300">
+        <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
           Skills (comma-separated)
         </label>
         <input
@@ -377,17 +377,17 @@ export function LinkedInManualForm({
           value={skillsText}
           onChange={(e) => setSkillsText(e.target.value)}
           placeholder="TypeScript, System Design, Product Strategy"
-          className="h-10 w-full rounded-lg border border-white/[0.1] bg-[#080B12] px-3 text-sm text-[#F8FAFC] focus:border-[#3B82F6] focus:outline-none"
+          className="h-10 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-sm text-[var(--text-primary)] focus:border-[var(--accent-text)] focus:outline-none"
         />
       </div>
 
       {/* Consent */}
-      <label className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#080B12]/60 p-4 text-xs leading-relaxed text-slate-300 cursor-pointer">
+      <label className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 text-xs leading-relaxed text-[var(--text-secondary)] cursor-pointer">
         <input
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#111827] accent-[#3B82F6]"
+          className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[var(--bg-surface)] accent-[#3B82F6]"
         />
         <span>
           I confirm this profile information is user-provided and consent to
@@ -409,7 +409,7 @@ export function LinkedInManualForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#3B82F6] px-5 text-sm font-medium text-white transition-colors hover:bg-[#2563EB] disabled:opacity-50 cursor-pointer"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--accent-mint)] px-5 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:opacity-90 disabled:opacity-50 cursor-pointer"
         >
           {isSubmitting ? (
             <>

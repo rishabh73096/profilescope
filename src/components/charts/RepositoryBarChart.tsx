@@ -34,7 +34,7 @@ export function RepositoryBarChart({
 }: RepositoryBarChartProps) {
   if (data.length === 0) {
     return (
-      <div className="flex h-60 items-center justify-center rounded-xl border border-dashed border-white/[0.1] bg-[#080B12]/50 p-6 text-center text-sm text-slate-400">
+      <div className="flex h-60 items-center justify-center rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6 text-center text-sm text-[var(--text-secondary)]">
         {emptyMessage}
       </div>
     );
@@ -51,17 +51,17 @@ export function RepositoryBarChart({
           margin={{ top: 8, right: 16, left: isVertical ? 16 : 0, bottom: 4 }}
         >
           <CartesianGrid
-            stroke="rgba(255,255,255,0.06)"
+            stroke="var(--border-subtle)"
             strokeDasharray="3 3"
             vertical={!isVertical}
-            horizontal={isVertical || true}
+            horizontal
           />
           {isVertical ? (
             <>
               <XAxis
                 type="number"
-                stroke="#64748B"
-                tick={{ fill: "#94A3B8", fontSize: 11 }}
+                stroke="var(--text-muted)"
+                tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
                 tickFormatter={(val: number) =>
                   val >= 1000 ? `${(val / 1000).toFixed(0)}k` : String(val)
                 }
@@ -70,41 +70,41 @@ export function RepositoryBarChart({
                 type="category"
                 dataKey="name"
                 width={90}
-                stroke="#64748B"
-                tick={{ fill: "#CBD5E1", fontSize: 12 }}
+                stroke="var(--text-muted)"
+                tick={{ fill: "var(--text-primary)", fontSize: 12 }}
               />
             </>
           ) : (
             <>
               <XAxis
                 dataKey="name"
-                stroke="#64748B"
-                tick={{ fill: "#CBD5E1", fontSize: 12 }}
+                stroke="var(--text-muted)"
+                tick={{ fill: "var(--text-primary)", fontSize: 12 }}
               />
               <YAxis
                 allowDecimals={false}
-                stroke="#64748B"
-                tick={{ fill: "#94A3B8", fontSize: 11 }}
+                stroke="var(--text-muted)"
+                tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
               />
             </>
           )}
           <Tooltip
-            cursor={{ fill: "rgba(255,255,255,0.04)" }}
+            cursor={{ fill: "var(--bg-elevated)" }}
             formatter={(val) => [Number(val ?? 0).toLocaleString(), valueLabel]}
             contentStyle={{
-              backgroundColor: "#0F172A",
-              borderColor: "rgba(255,255,255,0.12)",
-              borderRadius: "10px",
-              color: "#F8FAFC",
+              backgroundColor: "var(--bg-surface)",
+              borderColor: "var(--border-subtle)",
+              borderRadius: "8px",
+              color: "var(--text-primary)",
               fontSize: "12px",
             }}
-            itemStyle={{ color: "#E2E8F0" }}
+            itemStyle={{ color: "var(--text-primary)" }}
           />
           <Bar dataKey="value" radius={[6, 6, 6, 6]} maxBarSize={44}>
             {data.map((entry, idx) => (
               <Cell
                 key={entry.name}
-                fill={entry.fill ?? (idx % 2 === 0 ? "#3B82F6" : "#8B5CF6")}
+                fill={entry.fill ?? (idx % 2 === 0 ? "#2E7D32" : "#0284C7")}
               />
             ))}
           </Bar>

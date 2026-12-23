@@ -103,18 +103,18 @@ export function LinkedInPdfUpload({
         className={cn(
           "flex flex-col items-center justify-center rounded-2xl border border-dashed p-8 text-center transition-colors",
           isDragging
-            ? "border-[#3B82F6] bg-[#3B82F6]/10"
-            : "border-white/[0.14] bg-[#080B12]/60 hover:border-white/[0.25]",
+            ? "border-[var(--accent-text)] bg-[var(--accent-mint)]"
+            : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--border-subtle)]",
         )}
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.1] bg-[#111827]">
-          <UploadCloud className="h-6 w-6 text-[#3B82F6]" />
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+          <UploadCloud className="h-6 w-6 text-[var(--accent-text)]" />
         </div>
 
-        <p className="mt-4 text-sm font-medium text-[#F8FAFC]">
+        <p className="mt-4 text-sm font-medium text-[var(--text-primary)]">
           Drag and drop your LinkedIn PDF export here
         </p>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-[var(--text-secondary)]">
           Supports standard text-based LinkedIn &ldquo;Save to PDF&rdquo; exports (max 5 MB)
         </p>
 
@@ -130,16 +130,16 @@ export function LinkedInPdfUpload({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="mt-4 rounded-lg border border-white/[0.12] bg-[#111827] px-4 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-white/[0.25] hover:text-white cursor-pointer"
+          className="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-subtle)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           Browse Files
         </button>
 
         {file ? (
-          <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-3 py-1.5 text-xs text-blue-200">
-            <FileText className="h-3.5 w-3.5 text-[#3B82F6]" />
+          <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[var(--accent-text)] bg-[var(--accent-mint)] px-3 py-1.5 text-xs text-blue-200">
+            <FileText className="h-3.5 w-3.5 text-[var(--accent-text)]" />
             <span>{file.name}</span>
-            <span className="font-mono text-[11px] text-slate-400">
+            <span className="font-mono text-[11px] text-[var(--text-secondary)]">
               ({(file.size / 1024).toFixed(1)} KB)
             </span>
           </div>
@@ -147,7 +147,7 @@ export function LinkedInPdfUpload({
       </div>
 
       {/* Consent Checkbox */}
-      <label className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#080B12]/60 p-4 text-xs leading-relaxed text-slate-300 cursor-pointer">
+      <label className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 text-xs leading-relaxed text-[var(--text-secondary)] cursor-pointer">
         <input
           type="checkbox"
           checked={consent}
@@ -155,7 +155,7 @@ export function LinkedInPdfUpload({
             setConsent(e.target.checked);
             if (error) setError(null);
           }}
-          className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#111827] accent-[#3B82F6]"
+          className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[var(--bg-surface)] accent-[#3B82F6]"
         />
         <span>
           I confirm that I am authorized to upload this document and consent to
@@ -177,10 +177,10 @@ export function LinkedInPdfUpload({
       {statusMessage && !error ? (
         <div
           role="status"
-          className="flex items-center gap-2.5 rounded-xl border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-4 py-3 text-xs text-blue-200"
+          className="flex items-center gap-2.5 rounded-xl border border-[var(--accent-text)] bg-[var(--accent-mint)] px-4 py-3 text-xs text-blue-200"
         >
           {isUploading ? (
-            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[#3B82F6]" />
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--accent-text)]" />
           ) : (
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
           )}
@@ -193,7 +193,7 @@ export function LinkedInPdfUpload({
           type="button"
           onClick={handleUpload}
           disabled={isUploading || !file}
-          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#3B82F6] px-5 text-sm font-medium text-white transition-colors hover:bg-[#2563EB] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+          className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--accent-mint)] px-5 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
         >
           {isUploading ? (
             <>
