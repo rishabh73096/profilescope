@@ -24,7 +24,7 @@ export default function BlogIndexPage() {
         ])}
       />
       <Navbar />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-16 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-16 sm:px-6 lg:px-8">
         <p className="font-mono text-xs tracking-[0.18em] text-[var(--accent-text)] uppercase">
           Resources &amp; Guides
         </p>

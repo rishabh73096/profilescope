@@ -3,21 +3,18 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const STEPS = [
   {
     number: "01",
-    title: "Enter Profile",
-    description:
-      "Paste a public GitHub URL or start a consented LinkedIn PDF or manual import.",
+    title: "Add a Profile",
+    description: "Paste a GitHub URL or upload a LinkedIn PDF export.",
   },
   {
     number: "02",
-    title: "Analyze Information",
-    description:
-      "Review repository analytics, language distribution, and normalized career history.",
+    title: "Review the Data",
+    description: "Explore repositories, languages, and career history.",
   },
   {
     number: "03",
-    title: "Discover Insights",
-    description:
-      "Generate evidence-backed AI skill assessments, unified reports, PDFs, and comparisons.",
+    title: "Export or Compare",
+    description: "Save the unified report, download a PDF, or compare two profiles.",
   },
 ];
 
@@ -25,28 +22,27 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-14 sm:py-16"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="How ProfileScope Works"
-          title="From profile URL to structured clarity."
-          description="A transparent three-step workflow built on official APIs and user-consented data."
+          eyebrow="How It Works"
+          title="Three straightforward steps."
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {STEPS.map((step) => (
             <div
               key={step.number}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-6"
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5"
             >
               <span className="font-mono text-xs font-semibold tracking-widest text-[var(--accent-text)]">
                 {step.number}
               </span>
-              <h3 className="mt-4 text-base font-semibold text-[var(--text-primary)]">
+              <h3 className="mt-3 text-base font-semibold text-[var(--text-primary)]">
                 {step.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
                 {step.description}
               </p>
             </div>

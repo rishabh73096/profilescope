@@ -125,7 +125,7 @@ export default function UserDashboardPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
       <Navbar />
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-10 px-4 py-10 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-10 px-4 py-10 sm:px-6 lg:px-8">
         {/* Welcome Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
           <div>

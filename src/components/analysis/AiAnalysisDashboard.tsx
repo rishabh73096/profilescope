@@ -275,7 +275,7 @@ export function AiAnalysisDashboard({ profileId }: AiAnalysisDashboardProps) {
       : result.skillsAssessment.filter((s) => s.category === selectedCategory);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
       {/* Top Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-center">
         <div>

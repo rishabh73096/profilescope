@@ -7,7 +7,7 @@ export function FaqSection() {
       id="faq"
       className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Frequently Asked Questions"
           title="Clear answers about ProfileScope."

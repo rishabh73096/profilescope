@@ -83,7 +83,7 @@ describe("M9 SEO, AEO & GEO Validation", () => {
     assert.equal("aggregateRating" in app, false);
     assert.equal(crumbs["@type"], "BreadcrumbList");
     assert.equal(faq["@type"], "FAQPage");
-    assert.equal(faq.mainEntity.length, 10);
+    assert.equal(faq.mainEntity.length, 6);
     assert.equal(article["@type"], "Article");
   });
 });

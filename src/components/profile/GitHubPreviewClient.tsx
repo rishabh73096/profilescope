@@ -67,7 +67,7 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
 
   if (isLoading) {
     return (
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-center px-4 py-28 text-center sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-center px-4 py-28 text-center sm:px-6 lg:px-8">
         <Loader2 className="h-8 w-8 animate-spin text-[var(--accent-text)]" />
         <p className="mt-4 text-sm text-[var(--text-secondary)]">
           Fetching public GitHub profile data for{" "}
@@ -117,7 +117,7 @@ export function GitHubPreviewClient({ username }: GitHubPreviewClientProps) {
   );
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Top bar */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link

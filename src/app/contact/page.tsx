@@ -45,10 +45,13 @@ export default function ContactPage() {
             </h2>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
               Email us at{" "}
-              <span className="font-mono text-[var(--text-primary)]">
-                support@profilescope.example.com
-              </span>{" "}
-              (update with your production support address before launch).
+              <a
+                href="mailto:rishabhtiwari73096@gmail.com"
+                className="font-mono text-[var(--accent-text)] hover:underline"
+              >
+                rishabhtiwari73096@gmail.com
+              </a>
+              .
             </p>
           </div>
 

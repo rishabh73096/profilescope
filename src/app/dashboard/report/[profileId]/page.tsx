@@ -23,7 +23,7 @@ export default function UnifiedReportPage({ params }: UnifiedReportPageProps) {
       <main className="flex-1">
         <Suspense
           fallback={
-            <div className="mx-auto max-w-6xl px-4 py-24 text-center text-sm text-[var(--text-secondary)]">
+            <div className="mx-auto max-w-7xl px-4 py-24 text-center text-sm text-[var(--text-secondary)]">
               Loading unified professional profile report...
             </div>
           }
