@@ -7,4 +7,7 @@ export declare const env: {
     githubApiBaseUrl: string;
     githubApiTimeoutMs: number;
     cacheTtlSeconds: number;
+    linkedinClientId: string;
+    linkedinClientSecret: string;
+    linkedinRedirectUri: string;
 };

@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Clock, Link2, Loader2, X, AlertCircle } from "lucide-react";
+import { ArrowRight, Link2, Loader2, ShieldAlert, X, AlertCircle } from "lucide-react";
 import { detectProfileUrl } from "@/lib/profile-detector";
 import {
   fetchGitHubProfileAnalysis,
@@ -228,7 +229,7 @@ export function ProfileUrlInput() {
         )}
       </div>
 
-      {/* LinkedIn Placeholder Notice (LinkedIn integration is outside M2) */}
+      {/* LinkedIn Import Options Notice */}
       {linkedInPlaceholder ? (
         <div
           role="status"
@@ -244,8 +245,8 @@ export function ProfileUrlInput() {
                   <span className="text-sm font-semibold text-[#F8FAFC]">
                     LinkedIn Profile Detected
                   </span>
-                  <span className="rounded-full border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-2 py-0.5 font-mono text-[11px] text-violet-300">
-                    Upcoming Milestone
+                  <span className="rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-2 py-0.5 font-mono text-[11px] text-blue-300">
+                    Authorized Import
                   </span>
                 </div>
                 <p className="mt-0.5 font-mono text-xs text-slate-400">
@@ -254,19 +255,28 @@ export function ProfileUrlInput() {
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-xs text-slate-300">
-              <Clock className="h-3.5 w-3.5 text-[#3B82F6]" />
-              GitHub live in M2
-            </span>
+            <Link
+              href={`/dashboard/linkedin/import?url=${encodeURIComponent(
+                linkedInPlaceholder.normalizedUrl ?? "",
+              )}&username=${encodeURIComponent(
+                linkedInPlaceholder.username ?? "",
+              )}`}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#3B82F6] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#2563EB]"
+            >
+              <span>Continue to LinkedIn Import</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            LinkedIn URL validation succeeded for{" "}
-            <span className="font-mono text-white">
-              @{linkedInPlaceholder.username}
+          <p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#8B5CF6]" />
+            <span>
+              A public LinkedIn URL alone does not grant automated access to
+              complete profile data. Continue to import via{" "}
+              <strong className="text-white">LinkedIn PDF export</strong>,{" "}
+              <strong className="text-white">Manual entry</strong>, or{" "}
+              <strong className="text-white">Official LinkedIn OAuth</strong>.
             </span>
-            . Live LinkedIn profile integrations are scheduled for an upcoming
-            milestone; GitHub profiles are live now.
           </p>
         </div>
       ) : null}

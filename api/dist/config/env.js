@@ -16,4 +16,7 @@ export const env = {
         "https://api.github.com",
     githubApiTimeoutMs: parsePositiveInt(process.env.GITHUB_API_TIMEOUT_MS, 8000),
     cacheTtlSeconds: parsePositiveInt(process.env.CACHE_TTL_SECONDS, 120),
+    linkedinClientId: process.env.LINKEDIN_CLIENT_ID?.trim() || "",
+    linkedinClientSecret: process.env.LINKEDIN_CLIENT_SECRET?.trim() || "",
+    linkedinRedirectUri: process.env.LINKEDIN_REDIRECT_URI?.trim() || "",
 };
