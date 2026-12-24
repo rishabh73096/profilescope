@@ -18,7 +18,7 @@ authRouter.post("/register", authRateLimitMiddleware, registerUser);
 authRouter.post("/login", authRateLimitMiddleware, loginUser);
 authRouter.post("/logout", logoutUser);
 authRouter.post("/logout-all", requireAuth, logoutAllSessions);
-authRouter.post("/refresh", refreshUserSession);
+authRouter.post("/refresh", authRateLimitMiddleware, refreshUserSession);
 authRouter.post("/forgot-password", authRateLimitMiddleware, forgotPassword);
 authRouter.post("/reset-password", authRateLimitMiddleware, resetPassword);
 authRouter.get("/me", requireAuth, getMe);

@@ -20,6 +20,7 @@ import { StatCard } from "@/components/dashboard/StatCard";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import {
+  AuthApiError,
   deletePdfHistoryItem,
   deleteSavedComparison,
   deleteSavedProfile,
@@ -65,10 +66,14 @@ export default function UserDashboardPage() {
       setComparisons(cRes.items);
       setPdfs(pdfRes.items);
       setActivity(actRes.items);
+    } catch (err) {
+      if (err instanceof AuthApiError && err.statusCode === 401) {
+        router.replace("/login?next=/dashboard");
+      }
     } finally {
       setIsLoadingData(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -92,6 +97,12 @@ export default function UserDashboardPage() {
         setComparisons(cRes.items);
         setPdfs(pdfRes.items);
         setActivity(actRes.items);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        if (err instanceof AuthApiError && err.statusCode === 401) {
+          router.replace("/login?next=/dashboard");
+        }
       })
       .finally(() => {
         if (!cancelled) setIsLoadingData(false);

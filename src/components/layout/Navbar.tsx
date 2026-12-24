@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LayoutDashboard, LogOut, Menu, Settings, X } from "lucide-react";
+import { LogoutConfirmModal } from "@/components/auth/LogoutConfirmModal";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { ProfileScopeLogo } from "@/components/profile/PlatformIcons";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
@@ -18,8 +19,10 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const router = useRouter();
-  const { user, logout } = useAuth();
+  const { user, isLoading: authLoading, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleGetStarted = () => {
     setMobileOpen(false);
@@ -34,10 +37,16 @@ export function Navbar() {
     }
   };
 
-  const handleLogout = async () => {
-    setMobileOpen(false);
-    await logout();
-    router.push("/");
+  const handleLogoutConfirm = async () => {
+    setIsLoggingOut(true);
+    try {
+      await logout();
+      setLogoutModalOpen(false);
+      setMobileOpen(false);
+      router.replace("/");
+    } finally {
+      setIsLoggingOut(false);
+    }
   };
 
   return (
@@ -71,7 +80,9 @@ export function Navbar() {
         <div className="hidden items-center gap-2.5 md:flex">
           <ThemeSwitcher />
 
-          {user ? (
+          {authLoading ? (
+            <div className="h-8 w-28 animate-pulse rounded-lg bg-[var(--bg-surface)]" />
+          ) : user ? (
             <>
               <Link
                 href="/dashboard"
@@ -89,7 +100,7 @@ export function Navbar() {
               </Link>
               <button
                 type="button"
-                onClick={handleLogout}
+                onClick={() => setLogoutModalOpen(true)}
                 aria-label="Sign out"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-colors hover:text-red-500 cursor-pointer"
               >
@@ -145,7 +156,9 @@ export function Navbar() {
           </nav>
 
           <div className="mt-4 flex flex-col gap-2 border-t border-[var(--border-subtle)] pt-4">
-            {user ? (
+            {authLoading ? (
+            <div className="h-8 w-28 animate-pulse rounded-lg bg-[var(--bg-surface)]" />
+          ) : user ? (
               <>
                 <Link
                   href="/dashboard"
@@ -163,8 +176,11 @@ export function Navbar() {
                 </Link>
                 <button
                   type="button"
-                  onClick={handleLogout}
-                  className="w-full rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-medium text-red-500"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setLogoutModalOpen(true);
+                  }}
+                  className="w-full rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-medium text-red-700 dark:text-red-300"
                 >
                   Sign Out
                 </button>
@@ -190,6 +206,13 @@ export function Navbar() {
           </div>
         </div>
       ) : null}
+
+      <LogoutConfirmModal
+        open={logoutModalOpen}
+        isLoading={isLoggingOut}
+        onCancel={() => setLogoutModalOpen(false)}
+        onConfirm={handleLogoutConfirm}
+      />
     </header>
   );
 }

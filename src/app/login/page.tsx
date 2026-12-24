@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react";
@@ -8,12 +8,19 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { ProfileScopeLogo } from "@/components/profile/PlatformIcons";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 import { AuthApiError, loginUser } from "@/lib/auth/api";
+import { getSafeRedirectPath } from "@/lib/auth/redirect";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { setUser } = useAuth();
-  const nextUrl = searchParams.get("next") || "/dashboard";
+  const { user, isLoading: authLoading, setUser } = useAuth();
+  const nextUrl = getSafeRedirectPath(searchParams.get("next"), "/dashboard");
+
+  useEffect(() => {
+    if (!authLoading && user) {
+      router.replace(nextUrl);
+    }
+  }, [authLoading, user, nextUrl, router]);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,9 +39,9 @@ function LoginForm() {
 
     setIsLoading(true);
     try {
-      const user = await loginUser({ email, password });
-      setUser(user);
-      router.push(nextUrl.startsWith("/") ? nextUrl : "/dashboard");
+      const loggedInUser = await loginUser({ email, password });
+      setUser(loggedInUser);
+      router.replace(nextUrl);
     } catch (err) {
       setError(
         err instanceof AuthApiError ? err.message : "Unable to sign in.",
@@ -43,6 +50,15 @@ function LoginForm() {
       setIsLoading(false);
     }
   };
+
+  if (authLoading || user) {
+    return (
+      <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+        <Loader2 className="h-4 w-4 animate-spin text-[var(--accent-text)]" />
+        <span>{user ? "Redirecting to dashboard..." : "Checking session..."}</span>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-md">

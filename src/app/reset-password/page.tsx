@@ -1,16 +1,25 @@
 "use client";
 
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowLeft, CheckCircle2, Eye, EyeOff, Loader2 } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { ProfileScopeLogo } from "@/components/profile/PlatformIcons";
 import { ThemeSwitcher } from "@/components/theme/ThemeSwitcher";
 import { AuthApiError, resetPassword } from "@/lib/auth/api";
 
 function ResetPasswordForm() {
+  const router = useRouter();
   const searchParams = useSearchParams();
+  const { user, isLoading: authLoading } = useAuth();
   const token = searchParams.get("token") || "";
+
+  useEffect(() => {
+    if (!authLoading && user) {
+      router.replace("/dashboard");
+    }
+  }, [authLoading, user, router]);
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -48,6 +57,15 @@ function ResetPasswordForm() {
       setIsLoading(false);
     }
   };
+
+  if (authLoading || user) {
+    return (
+      <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+        <Loader2 className="h-4 w-4 animate-spin text-[var(--accent-text)]" />
+        <span>{user ? "Redirecting to dashboard..." : "Checking session..."}</span>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-md">

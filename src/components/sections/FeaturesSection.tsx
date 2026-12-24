@@ -1,11 +1,13 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  BadgeCheck,
   FileText,
   FolderGit2,
+  Gauge,
   GitCompare,
   History,
-  BadgeCheck,
+  Wrench,
 } from "lucide-react";
 import { MotionReveal } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -50,6 +52,26 @@ const CAPABILITIES = [
     icon: FileText,
     href: "/features",
     cta: "View report format",
+  },
+  {
+    id: "resume-fixer",
+    eyebrow: "Resume Fixer",
+    title: "Spelling, Section & Bullet Rewriter",
+    description:
+      "Get overall and section-wise % ratings, spelling & grammar fixes, and copy-ready Before/After bullet rewrites.",
+    icon: Wrench,
+    href: "/dashboard/resume",
+    cta: "Fix my resume",
+  },
+  {
+    id: "ats-score",
+    eyebrow: "ATS Score",
+    title: "ATS Compatibility & JD Match %",
+    description:
+      "Check your ATS score %, matched vs. missing keywords against a job description, and formatting readiness.",
+    icon: Gauge,
+    href: "/dashboard/ats",
+    cta: "Check ATS score",
   },
   {
     id: "profile-comparison",

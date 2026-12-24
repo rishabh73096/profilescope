@@ -12,6 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { LogoutConfirmModal } from "@/components/auth/LogoutConfirmModal";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import {
@@ -39,6 +40,8 @@ export default function AccountSettingsPage() {
 
   const [deleteConfirmText, setDeleteConfirmText] = useState("");
   const [deleteErr, setDeleteErr] = useState<string | null>(null);
+  const [logoutModalOpen, setLogoutModalOpen] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   useEffect(() => {
     if (isLoading) return;
@@ -240,10 +243,7 @@ export default function AccountSettingsPage() {
               </button>
               <button
                 type="button"
-                onClick={async () => {
-                  await logout();
-                  router.push("/");
-                }}
+                onClick={() => setLogoutModalOpen(true)}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <LogOut className="h-3.5 w-3.5" />
@@ -298,6 +298,21 @@ export default function AccountSettingsPage() {
         </section>
       </main>
       <Footer />
+      <LogoutConfirmModal
+        open={logoutModalOpen}
+        isLoading={isLoggingOut}
+        onCancel={() => setLogoutModalOpen(false)}
+        onConfirm={async () => {
+          setIsLoggingOut(true);
+          try {
+            await logout();
+            setLogoutModalOpen(false);
+            router.replace("/");
+          } finally {
+            setIsLoggingOut(false);
+          }
+        }}
+      />
     </div>
   );
 }
