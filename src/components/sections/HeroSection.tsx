@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, FileText, GitBranch } from "lucide-react";
 import { ProfileUrlInput } from "@/components/profile/ProfileUrlInput";
-import { MotionButton, MotionHover } from "@/components/ui/MotionPrimitives";
+import { MotionButton, MotionHover, MotionSlide } from "@/components/ui/MotionPrimitives";
 
 export function HeroSection() {
   return (
@@ -15,7 +15,7 @@ export function HeroSection() {
       />
 
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
-        <div className="lg:col-span-7">
+        <MotionSlide className="lg:col-span-7">
           <p className="font-mono text-xs font-medium tracking-[0.14em] text-[var(--accent-text)] uppercase">
             Profile Intelligence
           </p>
@@ -52,7 +52,7 @@ export function HeroSection() {
           <div className="mt-7">
             <ProfileUrlInput />
           </div>
-        </div>
+        </MotionSlide>
 
         <MotionHover className="lg:col-span-5">
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--border-strong)]">

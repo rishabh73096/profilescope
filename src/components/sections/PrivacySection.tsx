@@ -1,4 +1,5 @@
 import { ShieldCheck } from "lucide-react";
+import { MotionReveal } from "@/components/ui/MotionPrimitives";
 
 const PRINCIPLES = [
   "Only public GitHub data and user-consented imports are processed.",
@@ -15,7 +16,7 @@ export function PrivacySection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
+          <MotionReveal className="lg:col-span-5">
             <p className="mb-2 font-mono text-xs font-medium tracking-[0.14em] text-[var(--accent-text)] uppercase">
               Privacy &amp; Trust
             </p>
@@ -26,9 +27,9 @@ export function PrivacySection() {
               Every report shows where each detail came from and what was
               unavailable.
             </p>
-          </div>
+          </MotionReveal>
 
-          <div className="lg:col-span-7">
+          <MotionReveal delay={0.08} className="lg:col-span-7">
             <div className="divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
               {PRINCIPLES.map((principle) => (
                 <div
@@ -42,7 +43,7 @@ export function PrivacySection() {
                 </div>
               ))}
             </div>
-          </div>
+          </MotionReveal>
         </div>
       </div>
     </section>

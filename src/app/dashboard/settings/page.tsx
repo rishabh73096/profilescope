@@ -124,7 +124,7 @@ export default function AccountSettingsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)]">
       <Navbar />
-      <main className="mx-auto w-full max-w-3xl flex-1 space-y-8 px-4 py-10 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-10 px-4 py-10 sm:px-6 lg:px-8">
         <div>
           <Link
             href="/dashboard"

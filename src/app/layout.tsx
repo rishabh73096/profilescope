@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { GoogleAnalytics } from "@/components/seo/GoogleAnalytics";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
-import { MotionProvider } from "@/components/ui/MotionPrimitives";
+import { MotionProvider, PageTransition } from "@/components/ui/MotionPrimitives";
 import { seoConfig } from "@/lib/seo/config";
 import "./globals.css";
 
@@ -81,7 +81,9 @@ export default function RootLayout({
         <GoogleAnalytics />
         <ThemeProvider>
           <MotionProvider>
-            <AuthProvider>{children}</AuthProvider>
+            <AuthProvider>
+              <PageTransition>{children}</PageTransition>
+            </AuthProvider>
           </MotionProvider>
         </ThemeProvider>
       </body>
