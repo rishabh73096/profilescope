@@ -141,21 +141,21 @@ export async function fetchLinkedInOAuthStatus(): Promise<{
   configured: boolean;
   message: string;
 }> {
-  let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}/api/linkedin/oauth/status`, {
+    const response = await fetch(`${API_BASE_URL}/api/linkedin/oauth/status`, {
       method: "GET",
       signal: AbortSignal.timeout(6000),
     });
+    return await parseApiResponse<{ configured: boolean; message: string }>(
+      response,
+    );
   } catch {
     return {
       configured: false,
       message:
-        "Unable to check LinkedIn OAuth status because the API server is unreachable.",
+        "LinkedIn OAuth is not available right now. Use Upload LinkedIn PDF or Manual Profile Import instead.",
     };
   }
-
-  return parseApiResponse<{ configured: boolean; message: string }>(response);
 }
 
 function parseMonthYear(raw: string | null | undefined): number | null {

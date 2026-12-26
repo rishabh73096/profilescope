@@ -40,7 +40,23 @@ export function LinkedInImportClient({
   } | null>(null);
 
   useEffect(() => {
-    fetchLinkedInOAuthStatus().then(setOAuthStatus);
+    let cancelled = false;
+    fetchLinkedInOAuthStatus()
+      .then((status) => {
+        if (!cancelled) setOAuthStatus(status);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setOAuthStatus({
+            configured: false,
+            message:
+              "LinkedIn OAuth is not available right now. Use Upload LinkedIn PDF or Manual Profile Import instead.",
+          });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleImported = (profile: NormalizedLinkedInProfile) => {
